@@ -4,10 +4,6 @@
 
 My own lint config, for any of my projects: no other user to protect. Every project is TypeScript, so a strict preset and a breaking change cost little. The consumer gets fixed.
 
-- [petit-meme](https://github.com/viclafouch/petit-meme): TanStack Start.
-- [multifus](https://github.com/viclafouch/multifus): a monorepo, a Tauri desktop app and a TanStack Start website.
-- [Portfolio](https://github.com/viclafouch/Portfolio): Next.js.
-
 ## Rules
 
 - Every rule of each loaded plugin is declared, at `'error'` or `'off'`: a rule never runs through `categories` alone, and `tests/declared-rules.test.ts` names a missing one of a native plugin. A JS plugin has no such list: compare its docs. `react-doctor` is the exception: it holds more than 900 rules, and a rule that no preset lists stays off.

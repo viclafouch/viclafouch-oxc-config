@@ -1,5 +1,9 @@
 import type { ESTree } from '@oxlint/plugins'
-import { getTypeReferenceName, type TypeBindings } from './type-bindings'
+import {
+  getTypeReferenceName,
+  resolveTypeArguments,
+  type TypeBindings
+} from './type-bindings'
 
 export type WideningTarget =
   | 'anonymous object'
@@ -45,6 +49,16 @@ const BROAD_KEY_TYPES = new Set([
   'TSStringKeyword',
   'TSNumberKeyword',
   'TSSymbolKeyword'
+])
+
+const WIDENING_KEYWORDS = new Map<string, 'object' | 'unknown'>([
+  ['TSUnknownKeyword', 'unknown'],
+  ['TSObjectKeyword', 'object']
+])
+
+const UNSAFE_KEYWORDS = new Map<string, UnsafeValue>([
+  ...WIDENING_KEYWORDS,
+  ['TSAnyKeyword', 'any']
 ])
 
 const KNOWN_EVIDENCE_TYPES = new Set([
@@ -163,15 +177,13 @@ function substituteTypeParameters(
   reference: ESTree.TSTypeReference,
   base: Substitutions
 ) {
-  const parameters = alias.typeParameters?.params ?? []
-  const typeArguments = reference.typeArguments?.params ?? []
+  const typeArguments = resolveTypeArguments(alias, reference)
+  if (!typeArguments) {
+    return null
+  }
   const next = new Map(base)
-  for (const [index, parameter] of parameters.entries()) {
-    const argument = typeArguments[index] ?? parameter.default
-    if (!argument) {
-      return null
-    }
-    next.set(parameter.name.name, resolveSubstitution(argument, next))
+  for (const { name, type } of typeArguments) {
+    next.set(name, resolveSubstitution(type, next))
   }
   return next
 }
@@ -206,22 +218,27 @@ function startResolution(environment: TypeEnvironment): Resolution {
   return { environment, substitutions: new Map(), resolving: new Set() }
 }
 
+function findUnsafeIntersection(
+  intersection: ESTree.TSIntersectionType,
+  resolution: Resolution
+) {
+  const unsafeMembers = intersection.types.map((member) => {
+    return findUnsafeValue(member, resolution)
+  })
+  if (unsafeMembers.includes('any')) {
+    return 'any'
+  }
+  return unsafeMembers.includes(null) ? null : (unsafeMembers[0] ?? null)
+}
+
 function findUnsafeValue(
   type: ESTree.TSType,
   resolution: Resolution
 ): UnsafeValue | null {
   const unwrapped = unwrapTransparentType(type)
-  const findMember = (member: ESTree.TSType) => {
-    return findUnsafeValue(member, resolution)
-  }
-  if (unwrapped.type === 'TSUnknownKeyword') {
-    return 'unknown'
-  }
-  if (unwrapped.type === 'TSAnyKeyword') {
-    return 'any'
-  }
-  if (unwrapped.type === 'TSObjectKeyword') {
-    return 'object'
+  const keyword = UNSAFE_KEYWORDS.get(unwrapped.type)
+  if (keyword) {
+    return keyword
   }
   if (unwrapped.type === 'TSTypeLiteral') {
     return unwrapped.members.every(matchIsEffectivelyEmptyMember)
@@ -230,21 +247,13 @@ function findUnsafeValue(
   }
   if (unwrapped.type === 'TSUnionType') {
     return unwrapped.types.some((member) => {
-      return findMember(member) !== null
+      return findUnsafeValue(member, resolution) !== null
     })
       ? 'union'
       : null
   }
   if (unwrapped.type === 'TSIntersectionType') {
-    const unsafeMembers = unwrapped.types.map(findMember)
-    if (unsafeMembers.includes('any')) {
-      return 'any'
-    }
-    return unsafeMembers.every((member) => {
-      return member !== null
-    })
-      ? (unsafeMembers[0] ?? null)
-      : null
+    return findUnsafeIntersection(unwrapped, resolution)
   }
   return unwrapped.type === 'TSTypeReference'
     ? findUnsafeReference(unwrapped, resolution)
@@ -331,23 +340,23 @@ function matchIsOpenRecord(
   return !key || matchIsBroadKey(key, { ...resolution, resolving: new Set() })
 }
 
+function matchHasIndexSignature(literal: ESTree.TSTypeLiteral) {
+  return literal.members.some((member) => {
+    return member.type === 'TSIndexSignature'
+  })
+}
+
 function classifyAliasTarget(
   type: ESTree.TSType,
   resolution: Resolution
 ): WideningTarget | null {
   const unwrapped = unwrapTransparentType(type)
-  if (unwrapped.type === 'TSUnknownKeyword') {
-    return 'unknown'
-  }
-  if (unwrapped.type === 'TSObjectKeyword') {
-    return 'object'
+  const keyword = WIDENING_KEYWORDS.get(unwrapped.type)
+  if (keyword) {
+    return keyword
   }
   if (unwrapped.type === 'TSTypeLiteral') {
-    return unwrapped.members.some((member) => {
-      return member.type === 'TSIndexSignature'
-    })
-      ? 'open dictionary'
-      : null
+    return matchHasIndexSignature(unwrapped) ? 'open dictionary' : null
   }
   if (unwrapped.type === 'TSMappedType') {
     return matchIsBroadKey(unwrapped.constraint, {
@@ -357,10 +366,16 @@ function classifyAliasTarget(
       ? 'open dictionary'
       : null
   }
-  if (unwrapped.type !== 'TSTypeReference') {
-    return null
-  }
-  const name = getTypeReferenceName(unwrapped)
+  return unwrapped.type === 'TSTypeReference'
+    ? classifyAliasReference(unwrapped, resolution)
+    : null
+}
+
+function classifyAliasReference(
+  reference: ESTree.TSTypeReference,
+  resolution: Resolution
+): WideningTarget | null {
+  const name = getTypeReferenceName(reference)
   if (!name) {
     return null
   }
@@ -371,14 +386,14 @@ function classifyAliasTarget(
       ? null
       : classifyAliasTarget(substitution, resolution)
   }
-  if (matchIsTransparentWrapper(name, unwrapped, environment)) {
-    const wrapped = unwrapped.typeArguments?.params[0]
+  if (matchIsTransparentWrapper(name, reference, environment)) {
+    const wrapped = reference.typeArguments?.params[0]
     return wrapped ? classifyAliasTarget(wrapped, resolution) : null
   }
-  if (name === 'Record' && matchIsBuiltIn(name, unwrapped, environment)) {
-    return matchIsOpenRecord(unwrapped, resolution) ? 'open dictionary' : null
+  if (name === 'Record' && matchIsBuiltIn(name, reference, environment)) {
+    return matchIsOpenRecord(reference, resolution) ? 'open dictionary' : null
   }
-  const resolved = resolveAlias(unwrapped, name, resolution)
+  const resolved = resolveAlias(reference, name, resolution)
   return resolved
     ? classifyAliasTarget(resolved.alias.typeAnnotation, resolved.resolution)
     : null
@@ -389,18 +404,12 @@ export function classifyWideningTarget(
   environment: TypeEnvironment
 ): WideningTarget | null {
   const unwrapped = unwrapTransparentType(type)
-  if (unwrapped.type === 'TSUnknownKeyword') {
-    return 'unknown'
-  }
-  if (unwrapped.type === 'TSObjectKeyword') {
-    return 'object'
+  const keyword = WIDENING_KEYWORDS.get(unwrapped.type)
+  if (keyword) {
+    return keyword
   }
   if (unwrapped.type === 'TSTypeLiteral') {
-    if (
-      unwrapped.members.some((member) => {
-        return member.type === 'TSIndexSignature'
-      })
-    ) {
+    if (matchHasIndexSignature(unwrapped)) {
       return 'open dictionary'
     }
     return unwrapped.members.length > 0 ? 'anonymous object' : null
@@ -408,23 +417,29 @@ export function classifyWideningTarget(
   if (unwrapped.type === 'TSMappedType') {
     return 'open dictionary'
   }
-  if (unwrapped.type !== 'TSTypeReference') {
-    return null
-  }
-  const name = getTypeReferenceName(unwrapped)
+  return unwrapped.type === 'TSTypeReference'
+    ? classifyWideningReference(unwrapped, environment)
+    : null
+}
+
+function classifyWideningReference(
+  reference: ESTree.TSTypeReference,
+  environment: TypeEnvironment
+): WideningTarget | null {
+  const name = getTypeReferenceName(reference)
   if (!name) {
     return null
   }
-  if (matchIsTransparentWrapper(name, unwrapped, environment)) {
-    const wrapped = unwrapped.typeArguments?.params[0]
+  if (matchIsTransparentWrapper(name, reference, environment)) {
+    const wrapped = reference.typeArguments?.params[0]
     return wrapped ? classifyWideningTarget(wrapped, environment) : null
   }
-  if (name === 'Record' && matchIsBuiltIn(name, unwrapped, environment)) {
-    return matchIsOpenRecord(unwrapped, startResolution(environment))
+  if (name === 'Record' && matchIsBuiltIn(name, reference, environment)) {
+    return matchIsOpenRecord(reference, startResolution(environment))
       ? 'open dictionary'
       : null
   }
-  const resolved = resolveAlias(unwrapped, name, startResolution(environment))
+  const resolved = resolveAlias(reference, name, startResolution(environment))
   if (!resolved) {
     return null
   }
