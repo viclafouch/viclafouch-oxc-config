@@ -12,6 +12,12 @@ type Substitution = {
 
 type Substitutions = ReadonlyMap<string, Substitution>
 
+type TypeArgument = {
+  name: string
+  type: ESTree.TSType
+  isDefault: boolean
+}
+
 export type TypeMatcher = (
   type: ESTree.TSType,
   matches: (child: ESTree.TSType) => boolean
@@ -53,24 +59,40 @@ function matchIsDescendant(node: ESTree.Node, ancestor: ESTree.Node) {
   return measureAncestorDistance(ancestor, node) !== null
 }
 
+export function resolveTypeArguments(
+  alias: ESTree.TSTypeAliasDeclaration,
+  reference: ESTree.TSTypeReference
+) {
+  const parameters = alias.typeParameters?.params ?? []
+  const explicitArguments = reference.typeArguments?.params ?? []
+  const typeArguments: TypeArgument[] = []
+  for (const [index, parameter] of parameters.entries()) {
+    const explicitArgument = explicitArguments[index]
+    const type = explicitArgument ?? parameter.default
+    if (!type) {
+      return null
+    }
+    typeArguments.push({
+      name: parameter.name.name,
+      type,
+      isDefault: !explicitArgument
+    })
+  }
+  return typeArguments
+}
+
 function substituteTypeParameters(
   alias: ESTree.TSTypeAliasDeclaration,
   reference: ESTree.TSTypeReference,
   base: Substitutions
 ) {
-  const parameters = alias.typeParameters?.params ?? []
-  const typeArguments = reference.typeArguments?.params ?? []
+  const typeArguments = resolveTypeArguments(alias, reference)
+  if (!typeArguments) {
+    return null
+  }
   const next = new Map(base)
-  for (const [index, parameter] of parameters.entries()) {
-    const explicitArgument = typeArguments[index]
-    const argument = explicitArgument ?? parameter.default
-    if (!argument) {
-      return null
-    }
-    next.set(parameter.name.name, {
-      type: argument,
-      substitutions: new Map(explicitArgument ? base : next)
-    })
+  for (const { name, type, isDefault } of typeArguments) {
+    next.set(name, { type, substitutions: new Map(isDefault ? next : base) })
   }
   return next
 }
@@ -79,6 +101,14 @@ export function getTypeReferenceName(type: ESTree.TSType) {
   return type.type === 'TSTypeReference' && type.typeName.type === 'Identifier'
     ? type.typeName.name
     : null
+}
+
+function getDeclaredTypeParameterNames(node: ESTree.Node) {
+  const parameters =
+    'typeParameters' in node ? (node.typeParameters?.params ?? []) : []
+  return parameters.map((parameter) => {
+    return parameter.name.name
+  })
 }
 
 export function createTypeBindings() {
@@ -109,30 +139,29 @@ export function createTypeBindings() {
       })
   }
 
+  const collectImplicitNames = (node: ESTree.Node, child: ESTree.Node) => {
+    if (
+      node.type === 'TSMappedType' &&
+      (child === node.nameType || child === node.typeAnnotation)
+    ) {
+      return [node.key.name]
+    }
+    if (node.type === 'TSConditionalType' && child === node.trueType) {
+      return collectInferNames(node.extendsType)
+    }
+    return []
+  }
+
   const collectTypeParameterNames = (use: ESTree.Node) => {
     const names = new Set<string>()
     let descendant = use
     let current: ESTree.Node | null = use
     while (current && current.type !== 'Program') {
-      if ('typeParameters' in current) {
-        for (const parameter of current.typeParameters?.params ?? []) {
-          names.add(parameter.name.name)
-        }
-      }
-      if (
-        current.type === 'TSMappedType' &&
-        (descendant === current.nameType ||
-          descendant === current.typeAnnotation)
-      ) {
-        names.add(current.key.name)
-      }
-      if (
-        current.type === 'TSConditionalType' &&
-        descendant === current.trueType
-      ) {
-        for (const name of collectInferNames(current.extendsType)) {
-          names.add(name)
-        }
+      for (const name of [
+        ...getDeclaredTypeParameterNames(current),
+        ...collectImplicitNames(current, descendant)
+      ]) {
+        names.add(name)
       }
       descendant = current
       current = current.parent
