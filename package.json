@@ -1,6 +1,6 @@
 {
   "name": "@viclafouch/oxc-config",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Oxlint and Oxfmt configuration for modern TypeScript, React, Next.js, TanStack Start, and React Native projects.",
   "keywords": [
     "config",
@@ -45,7 +45,7 @@
   "scripts": {
     "build": "tsdown",
     "test": "tsdown && vitest run",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsrs --noEmit",
     "lint": "tsdown && oxlint && oxfmt --check",
     "lint:fix": "tsdown && oxlint --fix && oxfmt",
     "knip": "knip && knip --strict",
@@ -54,7 +54,7 @@
     "release": "pnpm publish"
   },
   "dependencies": {
-    "@oxlint/plugins": "~1.93.0",
+    "@oxlint/plugins": "~1.99.0",
     "oxlint-plugin-react-doctor": "^0.9.22"
   },
   "devDependencies": {
@@ -65,15 +65,16 @@
     "@types/node": "^26.6.12",
     "eslint-plugin-playwright": "^2.12.1",
     "eslint-plugin-react-native": "^5.0.0",
+    "eslint-plugin-storybook": "^11.1.0",
     "eslint-plugin-testing-library": "^7.16.2",
     "eslint-plugin-turbo": "^2.11.10",
-    "knip": "^6.45.1",
-    "oxfmt": "~0.78.0",
-    "oxlint": "~1.93.0",
-    "oxlint-tsgolint": "^7.0.2006",
+    "knip": "^6.57.0",
+    "oxfmt": "~0.84.0",
+    "oxlint": "~1.99.0",
     "publint": "^0.3.25",
-    "tsdown": "^0.23.4",
-    "typescript": "7.1.0-beta",
+    "tsdown": "^0.23.11",
+    "tsrs": "^7.1.0",
+    "unplugin-unused": "^0.6.0",
     "vitest": "^5.1.0"
   },
   "peerDependencies": {
@@ -82,12 +83,12 @@
     "@tanstack/eslint-plugin-router": ">= 1.162",
     "eslint-plugin-playwright": ">= 2",
     "eslint-plugin-react-native": ">= 5",
+    "eslint-plugin-storybook": ">= 11.1",
     "eslint-plugin-testing-library": ">= 7",
     "eslint-plugin-turbo": ">= 2",
-    "oxfmt": "~0.78.0",
-    "oxlint": "~1.93.0",
-    "oxlint-tsgolint": ">= 7.0.2006",
-    "typescript": ">= 5"
+    "oxfmt": "~0.84.0",
+    "oxlint": "~1.99.0",
+    "tsrs": ">= 7.1.0"
   },
   "peerDependenciesMeta": {
     "@inlang/paraglide-js": {
@@ -103,6 +104,9 @@
       "optional": true
     },
     "eslint-plugin-react-native": {
+      "optional": true
+    },
+    "eslint-plugin-storybook": {
       "optional": true
     },
     "eslint-plugin-testing-library": {

@@ -44,9 +44,9 @@ export default {
     // https://github.com/testing-library/eslint-plugin-testing-library/blob/main/docs/rules/no-dom-import.md
     'testing-library/no-dom-import': ['error', 'react'],
 
-    // Disallow the use of cleanup
+    // The automatic cleanup needs a global afterEach, and the vitest config asks for explicit imports: the setup file calls cleanup itself
     // https://github.com/testing-library/eslint-plugin-testing-library/blob/main/docs/rules/no-manual-cleanup.md
-    'testing-library/no-manual-cleanup': 'error',
+    'testing-library/no-manual-cleanup': 'off',
 
     // Disallow the use of render in testing frameworks setup functions
     // https://github.com/testing-library/eslint-plugin-testing-library/blob/main/docs/rules/no-render-in-lifecycle.md

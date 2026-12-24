@@ -78,9 +78,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/label-has-associated-control.md
     'jsx-a11y/label-has-associated-control': 'error',
 
-    // Disallow requiring captions for video / audio
+    // Require a captions track on audio and video
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/media-has-caption.md
-    'jsx-a11y/media-has-caption': 'off',
+    'jsx-a11y/media-has-caption': 'error',
 
     // Enforce mouse events have key events
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/mouse-events-have-key-events.md

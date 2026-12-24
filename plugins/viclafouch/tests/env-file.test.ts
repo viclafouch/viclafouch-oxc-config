@@ -1,4 +1,5 @@
 import { RuleTester } from 'oxlint/plugins-dev'
+import { describe, it } from 'vitest'
 import { envFile } from '../rules/env-file'
 
 // oxlint-disable-next-line typescript/strict-void-return -- the oxlint RuleTester docs assign the vitest describe as is
@@ -25,9 +26,20 @@ ruleTester.run('env-file', envFile, {
       name: 'the parsed env of the app',
       filename: '/app/src/lib/api.ts',
       code: "import { env } from '#/env'\nexport const apiUrl = env.VITE_API_URL"
+    },
+    {
+      name: 'a build constant of Vite',
+      filename: '/app/src/lib/api.ts',
+      code: 'export const isDev = import.meta.env.DEV'
     }
   ],
   invalid: [
+    {
+      name: 'the whole env',
+      filename: '/app/src/lib/api.ts',
+      code: 'export const values = import.meta.env',
+      errors: [{ messageId: 'envFile' }]
+    },
     {
       name: 'a read in a component',
       filename: '/app/src/components/event/event-map.tsx',

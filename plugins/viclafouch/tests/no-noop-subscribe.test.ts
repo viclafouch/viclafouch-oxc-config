@@ -1,4 +1,5 @@
 import { RuleTester } from 'oxlint/plugins-dev'
+import { describe, it } from 'vitest'
 import { noNoopSubscribe } from '../rules/no-noop-subscribe'
 
 // oxlint-disable-next-line typescript/strict-void-return -- the oxlint RuleTester docs assign the vitest describe as is

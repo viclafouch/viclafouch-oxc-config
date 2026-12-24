@@ -7,7 +7,7 @@ Oxlint and oxfmt configuration for my TypeScript projects.
 1. Install the packages:
 
    ```bash
-   pnpm add -D @viclafouch/oxc-config oxlint oxfmt oxlint-tsgolint
+   pnpm add -D @viclafouch/oxc-config oxlint oxfmt tsrs
    ```
 
 2. Set `"type": "module"` in `package.json`.
@@ -24,14 +24,16 @@ Oxlint and oxfmt configuration for my TypeScript projects.
 
    Add the config of each tool that the project uses, before `imports`:
 
-   | Tool            | Config           | Plugin to install               |
-   | --------------- | ---------------- | ------------------------------- |
-   | TanStack Query  | `tanstackQuery`  | `@tanstack/eslint-plugin-query` |
-   | Paraglide JS    | `paraglide`      | `@inlang/paraglide-js`          |
-   | Turborepo       | `turbo`          | `eslint-plugin-turbo`           |
-   | Vitest          | `vitest`         |                                 |
-   | Testing Library | `testingLibrary` | `eslint-plugin-testing-library` |
-   | Playwright      | `playwright`     | `eslint-plugin-playwright`      |
+   | Tool                         | Config                              | Plugin to install               |
+   | ---------------------------- | ----------------------------------- | ------------------------------- |
+   | TanStack Query               | `tanstackQuery`                     | `@tanstack/eslint-plugin-query` |
+   | Paraglide JS                 | `paraglide`                         | `@inlang/paraglide-js`          |
+   | Turborepo                    | `turbo`                             | `eslint-plugin-turbo`           |
+   | Vitest                       | `vitest`                            |                                 |
+   | Testing Library              | `testingLibrary`                    | `eslint-plugin-testing-library` |
+   | Playwright                   | `playwright`                        | `eslint-plugin-playwright`      |
+   | Vitest with `isolate: false` | `vitestSharedGraph`, after `vitest` |                                 |
+   | Storybook                    | `storybook`                         | `eslint-plugin-storybook`       |
 
    `tanstackStart` needs `@tanstack/eslint-plugin-router`, and `reactNative` needs `eslint-plugin-react-native`.
 
@@ -55,6 +57,16 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    })
    ```
 
+   A project that runs some of its TypeScript files with Node.js, with no bundler, names them:
+
+   ```typescript
+   import { createNodeFilesOverride } from '@viclafouch/oxc-config'
+
+   export default defineConfig({
+     overrides: [createNodeFilesOverride(['scripts/**'])]
+   })
+   ```
+
 5. Create `oxfmt.config.ts`:
 
    ```typescript
@@ -69,6 +81,7 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    ```json
    {
      "scripts": {
+       "typecheck": "tsrs --noEmit",
        "lint": "oxlint",
        "lint:fix": "oxlint --fix && oxfmt",
        "format": "oxfmt",
@@ -77,10 +90,11 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    }
    ```
 
-Run `pnpm lint` to check the project.
+Run `pnpm typecheck` and `pnpm lint` to check the project.
 
 ## Requirements
 
 - Node.js >= 26
-- `oxlint` 1.93 and `oxfmt` 0.78
-- `oxlint-tsgolint` 7.0.2006 or later, for the type-aware rules
+- `oxlint` 1.99 and `oxfmt` 0.84
+- `tsrs` 7.1 or later, the Rust port of TypeScript: Oxlint runs the type-aware rules through it
+- `oxlint-disable` comments: an `eslint-disable` comment does nothing

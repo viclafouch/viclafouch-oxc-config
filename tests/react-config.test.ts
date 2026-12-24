@@ -1,4 +1,5 @@
 import { rmSync } from 'node:fs'
+import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { createLintWorkDir, lintFile } from './lint-file'
 
 const COMPONENT_PROPS_NAME = 'viclafouch(component-props-name)'

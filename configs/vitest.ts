@@ -154,9 +154,12 @@ export default {
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/require-to-throw-message.md
         'vitest/require-to-throw-message': 'error',
 
-        // Enforce setup/teardown code in hooks, not at scope level
+        // Enforce setup/teardown code in hooks, not at scope level. A rule tester declares its own tests
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/require-hook.md
-        'vitest/require-hook': 'error',
+        'vitest/require-hook': [
+          'error',
+          { allowedFunctionCalls: ['ruleTester.run'] }
+        ],
 
         // The vitest/require-hook rule moves the setup into a hook, so a let that beforeAll assigns has no initial value
         // https://oxc.rs/docs/guide/usage/linter/rules/eslint/init-declarations.md
@@ -166,16 +169,20 @@ export default {
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/prefer-lowercase-title.md
         'vitest/prefer-lowercase-title': 'error',
 
-        // Enforce *.test.ts or *.spec.ts naming: project-specific convention
+        // The files globs of this config already name the test files
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/consistent-test-filename.md
         'vitest/consistent-test-filename': 'off',
 
-        // Disallow importing vitest globals when globals: true: depends on vitest config
+        // The opposite of prefer-importing-vitest-globals, which is on
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/no-importing-vitest-globals.md
         'vitest/no-importing-vitest-globals': 'off',
 
-        // Require local test context for concurrent snapshots
-        'vitest/require-local-test-context-for-concurrent-snapshots': 'off',
+        // Require the expect of the test context for a snapshot in a concurrent test
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/require-local-test-context-for-concurrent-snapshots.md
+        'vitest/require-local-test-context-for-concurrent-snapshots': 'error',
 
-        // Enforce describe() title to match function name
+        // A title says what the tests cover, which is not always one function
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/prefer-describe-function-title.md
         'vitest/prefer-describe-function-title': 'off',
 
         // Enforce valid titles, and accept a function as the describe() title
@@ -285,13 +292,31 @@ export default {
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/no-restricted-matchers.md
         'vitest/no-restricted-matchers': 'off',
 
-        // Enforce blank line padding around afterAll blocks
-        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-after-all-blocks.md
-        'vitest/padding-around-after-all-blocks': 'error',
+        // Require a blank line around each hook, describe, test and expect group
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-all.md
+        'vitest/padding-around-all': 'error',
 
-        // Enforce blank line padding around test and it blocks
+        // Repeats padding-around-all for the afterAll blocks
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-after-all-blocks.md
+        'vitest/padding-around-after-all-blocks': 'off',
+        // Repeats padding-around-all for the afterEach blocks
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-after-each-blocks.md
+        'vitest/padding-around-after-each-blocks': 'off',
+        // Repeats padding-around-all for the beforeAll blocks
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-before-all-blocks.md
+        'vitest/padding-around-before-all-blocks': 'off',
+        // Repeats padding-around-all for the beforeEach blocks
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-before-each-blocks.md
+        'vitest/padding-around-before-each-blocks': 'off',
+        // Repeats padding-around-all for the describe blocks
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-describe-blocks.md
+        'vitest/padding-around-describe-blocks': 'off',
+        // Repeats padding-around-all for the test and it blocks
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-test-blocks.md
-        'vitest/padding-around-test-blocks': 'error',
+        'vitest/padding-around-test-blocks': 'off',
+        // Repeats padding-around-all for the expect groups
+        // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-expect-groups.md
+        'vitest/padding-around-expect-groups': 'off',
 
         // Ensure expect() is properly formed (arg + matcher called)
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/valid-expect.md
@@ -335,9 +360,9 @@ export default {
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/no-restricted-vi-methods.md
         'vitest/no-restricted-vi-methods': 'off',
 
-        // Prefer explicit vitest imports: depends on globals config
+        // Import describe, it and expect from vitest: the file says where they come from, and needs no global types
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/prefer-importing-vitest-globals.md
-        'vitest/prefer-importing-vitest-globals': 'off',
+        'vitest/prefer-importing-vitest-globals': 'error',
 
         // A test attaches catch() to a pending promise, then drives the promise with act() before the promise settles
         // https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-then.md

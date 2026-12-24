@@ -8,8 +8,10 @@ export default {
     '@tanstack/eslint-plugin-router',
     'eslint-plugin-playwright',
     'eslint-plugin-react-native',
+    'eslint-plugin-storybook',
     'eslint-plugin-testing-library',
-    'eslint-plugin-turbo'
+    'eslint-plugin-turbo',
+    'tsrs!'
   ],
   treatConfigHintsAsErrors: true
 } satisfies KnipConfig

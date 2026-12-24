@@ -11,15 +11,21 @@ export const STORY_FILES = [
   '**/*.stories.{ts,tsx}'
 ] as const satisfies readonly string[]
 
-export const NEXT_ROUTE_FILES = [
-  'app/**',
-  'src/app/**',
-  'pages/**',
-  'src/pages/**'
+// The router of Next.js and Expo Router read the same folder, in an app or in each app of a monorepo
+export const APP_ROUTE_FILES = [
+  '{,apps/*/}{,src/}app/**'
 ] as const satisfies readonly string[]
 
-export const COMMONJS_CONFIG_FILES = [
-  '**/*.config.{js,cjs}'
+export const LINT_PLUGIN_FILES = [
+  '**/scripts/oxlint/plugin.ts'
+] as const satisfies readonly string[]
+
+export const TERMINAL_FILES = [
+  '**/scripts/**'
+] as const satisfies readonly string[]
+
+export const ENVIRONMENT_FILES = [
+  '**/src/env.ts'
 ] as const satisfies readonly string[]
 
 export const TEST_FILES: OxlintOverride['files'] = [
@@ -28,6 +34,12 @@ export const TEST_FILES: OxlintOverride['files'] = [
   '**/__tests__/**',
   '**/__mocks__/**'
 ]
+
+export const TEST_FOLDERS = [
+  '**/tests/**',
+  '**/__tests__/**',
+  '**/e2e/**'
+] as const satisfies readonly string[]
 
 export const E2E_FILES: OxlintOverride['files'] = [
   '**/*.spec.{ts,tsx,mts,cts}',

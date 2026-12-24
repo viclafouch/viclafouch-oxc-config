@@ -119,9 +119,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/react/no-danger.md
     'react/no-danger': 'error',
 
-    // Enforce sandbox attribute on iframe elements (disabled)
+    // Require the sandbox attribute on an iframe
     // https://oxc.rs/docs/guide/usage/linter/rules/react/iframe-missing-sandbox.md
-    'react/iframe-missing-sandbox': 'off',
+    'react/iframe-missing-sandbox': 'error',
 
     // Prevent usage of button elements without an explicit type attribute
     // https://oxc.rs/docs/guide/usage/linter/rules/react/button-has-type.md
@@ -225,12 +225,8 @@ export default {
           'generateStaticParams',
           'loader',
           'action',
-          'revalidate',
-          'dynamic',
           'dynamicParams',
-          'fetchCache',
-          'runtime',
-          'preferredRegion',
+          'ensureStatic',
           'maxDuration',
           'generateViewport',
           'viewport'
@@ -405,13 +401,13 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/react/capitalized-calls.md
     'react/capitalized-calls': 'error',
 
-    // Only meaningful when the React Compiler runs at build time: it reports code that the compiler declines to optimize, not runtime bugs
+    // Report a useMemo or a useCallback that the React Compiler cannot keep. Silent in oxlint 1.99, even on the example of its docs
     // https://oxc.rs/docs/guide/usage/linter/rules/react/preserve-manual-memoization.md
-    'react/preserve-manual-memoization': 'off',
+    'react/preserve-manual-memoization': 'error',
 
-    // Flags every legitimate use of TanStack Table/Virtual and react-hook-form watch()
+    // Report a library that the React Compiler cannot memoize, such as TanStack Virtual: its component stays unoptimized, and says so in an inline reason
     // https://oxc.rs/docs/guide/usage/linter/rules/react/incompatible-library.md
-    'react/incompatible-library': 'off',
+    'react/incompatible-library': 'error',
 
     // The hooks config declares react/hooks, exhaustive-effect-dependencies, memo-dependencies and no-deriving-state-in-effects
 
@@ -427,9 +423,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/react/syntax.md
     'react/syntax': 'error',
 
-    // Compiler bail-outs, not violations: upstream ships it off by default
+    // Report syntax that the React Compiler does not support yet: its component stays unoptimized
     // https://oxc.rs/docs/guide/usage/linter/rules/react/todo.md
-    'react/todo': 'off',
+    'react/todo': 'error',
 
     // Report syntax the React Compiler cannot optimize (eval and friends)
     // https://oxc.rs/docs/guide/usage/linter/rules/react/unsupported-syntax.md
@@ -506,7 +502,7 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/react/no-will-update-set-state.md
     'react/no-will-update-set-state': 'error',
 
-    // No class component, and the rule is in nursery
+    // In nursery, and the compiler already rejects a render() that returns nothing
     // https://oxc.rs/docs/guide/usage/linter/rules/react/require-render-return.md
     'react/require-render-return': 'off'
   },

@@ -291,7 +291,7 @@ export default {
         // https://github.com/mskelton/eslint-plugin-playwright/blob/main/docs/rules/require-annotation-reason.md
         'playwright/require-annotation-reason': 'error',
 
-        // Destructured fixtures, such as async ({ page }) => {}, need an object pattern
+        // A fixture with no dependency needs an empty pattern: async ({}, provide) => {}
         // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-empty-pattern.md
         'no-empty-pattern': 'off'
       }

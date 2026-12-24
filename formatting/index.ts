@@ -23,24 +23,9 @@ export const oxfmtConfig = {
   semi: false,
   singleQuote: true,
   printWidth: 80,
-  tabWidth: 2,
-  useTabs: false,
-  jsxSingleQuote: false,
   trailingComma: 'none',
-  endOfLine: 'lf',
-  bracketSpacing: true,
-  bracketSameLine: false,
-  arrowParens: 'always',
-  quoteProps: 'as-needed',
-  insertFinalNewline: true,
-  experimentalOperatorPosition: 'end',
-  sortPackageJson: {
-    sortScripts: false
-  },
   sortImports: {
     newlinesBetween: false,
-    ignoreCase: true,
-    order: 'asc',
     customGroups: [
       {
         groupName: 'react',

@@ -3,6 +3,7 @@ import { readdirSync } from 'node:fs'
 import { unlink, writeFile } from 'node:fs/promises'
 import { resolve, basename } from 'node:path'
 import { promisify } from 'node:util'
+import { describe, it, expect } from 'vitest'
 import { matchIsProcessOutput } from './lint-file'
 
 // oxlint-disable-next-line typescript/strict-void-return -- promisify reads the custom promisified execFile, as the Node docs show
@@ -125,6 +126,7 @@ describe('presets after typescript', () => {
     '%s leaves categories to typescript',
     async (name) => {
       const preset = import(`../configs/${name}.ts`)
+
       await expect(preset).resolves.toHaveProperty('default')
       await expect(preset).resolves.not.toHaveProperty('default.categories')
     }

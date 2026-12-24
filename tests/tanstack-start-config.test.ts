@@ -1,5 +1,6 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { createLintWorkDir, lintFile } from './lint-file'
 
 const FILENAME_CASE = 'unicorn(filename-case)'
