@@ -34,7 +34,7 @@ const PLUGINS_WITHOUT_A_PRESET = ['eslint', 'oxc'] as const
 const RULES_OUTPUT_MAX_BYTES = 10_000_000
 
 function toScope(plugin: string): string {
-  return plugin.replace('@typescript-eslint', 'typescript').replace('-', '_')
+  return plugin.replace('-', '_')
 }
 
 function matchIsNativeRule(rule: unknown): rule is NativeRule {
