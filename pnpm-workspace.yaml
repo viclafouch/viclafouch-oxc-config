@@ -6,6 +6,9 @@ trustPolicyExcludePrune: true
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExcludePrune: true
 
+allowBuilds:
+  lefthook: true
+
 permissions:
   tsdown:
     skills: [tsdown]
