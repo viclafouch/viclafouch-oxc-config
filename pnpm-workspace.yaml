@@ -1,11 +1,14 @@
 minimumReleaseAgeExclude:
   - knip@6.45.1
-peerDependencyRules:
-  allowedVersions:
-    '@typescript-eslint/utils>typescript': '7'
-    '@typescript-eslint/typescript-estree>typescript': '7'
-    '@typescript-eslint/project-service>typescript': '7'
-    '@typescript-eslint/tsconfig-utils>typescript': '7'
 permissions:
   tsdown:
-    skills: true
+    skills: [tsdown]
+
+trustPolicy: no-downgrade
+trustPolicyExcludePrune: true
+minimumReleaseAgeStrict: true
+minimumReleaseAgeExcludePrune: true
+strictPeerDependencies: true
+
+overrides:
+  '@typescript-eslint/*>typescript:peer': '>=4.8.4'
