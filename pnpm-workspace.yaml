@@ -1,14 +1,16 @@
-minimumReleaseAgeExclude:
-  - knip@6.45.1
-permissions:
-  tsdown:
-    skills: [tsdown]
+strictPeerDependencies: true
 
 trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
+
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExcludePrune: true
-strictPeerDependencies: true
+minimumReleaseAgeExclude:
+  - 'knip@6.45.1'
+
+permissions:
+  tsdown:
+    skills: [tsdown]
 
 overrides:
   '@typescript-eslint/*>typescript:peer': '>=4.8.4'
