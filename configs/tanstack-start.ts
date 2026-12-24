@@ -42,7 +42,7 @@ export default {
 
     // Throw the redirect() and notFound() of TanStack Router, which the router catches
     // https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes.md
-    '@typescript-eslint/only-throw-error': [
+    'typescript/only-throw-error': [
       'error',
       {
         allow: [

@@ -101,7 +101,7 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-constant-binary-expression.md
     'no-constant-binary-expression': 'error',
 
-    // @typescript-eslint/switch-exhaustiveness-check makes each switch on a union list every member instead
+    // The typescript/switch-exhaustiveness-check rule makes each switch on a union list every member instead
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/default-case.md
     'default-case': 'off',
 
@@ -238,7 +238,7 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-self-compare.md
     'no-self-compare': 'error',
 
-    // @typescript-eslint/only-throw-error replaces it, and reads the type of the thrown value instead of its syntax
+    // The typescript/only-throw-error rule replaces it, and reads the type of the thrown value instead of its syntax
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-throw-literal.md
     'no-throw-literal': 'off',
 
@@ -294,7 +294,7 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-useless-assignment.md
     'no-useless-assignment': 'error',
 
-    // @typescript-eslint/prefer-promise-reject-errors replaces it, and also reports a rejected unknown or any value
+    // The typescript/prefer-promise-reject-errors rule replaces it, and also reports a rejected unknown or any value
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-promise-reject-errors.md
     'prefer-promise-reject-errors': 'off',
 
@@ -778,7 +778,7 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/throw-new-error.md
     'unicorn/throw-new-error': 'error',
 
-    // @typescript-eslint/prefer-includes replaces it, and also reports a simple regex test
+    // The typescript/prefer-includes rule replaces it, and also reports a simple regex test
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-includes.md
     'unicorn/prefer-includes': 'off',
 
@@ -1035,7 +1035,7 @@ export default {
 
     // Disallow @ts-<directive> comments or require descriptions after directives
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/ban-ts-comment.md
-    '@typescript-eslint/ban-ts-comment': [
+    'typescript/ban-ts-comment': [
       'error',
       {
         'ts-expect-error': 'allow-with-description',
@@ -1047,97 +1047,97 @@ export default {
 
     // Require consistently using T[] instead of Array<T>
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/array-type.md
-    '@typescript-eslint/array-type': ['error', { readonly: 'array' }],
+    'typescript/array-type': ['error', { readonly: 'array' }],
 
     // Enforce type definitions to consistently use type instead of interface
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-type-definitions.md
-    '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+    'typescript/consistent-type-definitions': ['error', 'type'],
 
     // Disallow the any type
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-explicit-any.md
-    '@typescript-eslint/no-explicit-any': 'error',
+    'typescript/no-explicit-any': 'error',
 
     // Disallow the {} type (matches any non-nullish value, not "empty object")
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-empty-object-type.md
-    '@typescript-eslint/no-empty-object-type': 'error',
+    'typescript/no-empty-object-type': 'error',
 
     // Disallow the Function type (no type safety)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-function-type.md
-    '@typescript-eslint/no-unsafe-function-type': 'error',
+    'typescript/no-unsafe-function-type': 'error',
 
     // Disallow explicit return type annotations on functions (trust inference)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.md
-    '@typescript-eslint/explicit-function-return-type': 'off',
+    'typescript/explicit-function-return-type': 'off',
 
     // Require import type on an import that only types use: verbatimModuleSyntax keeps a plain import in the emitted code
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-type-imports.md
-    '@typescript-eslint/consistent-type-imports': [
+    'typescript/consistent-type-imports': [
       'error',
       { disallowTypeAnnotations: false, fixStyle: 'inline-type-imports' }
     ],
 
     // Enforce export type { T } for type-only exports
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-type-exports.md
-    '@typescript-eslint/consistent-type-exports': [
+    'typescript/consistent-type-exports': [
       'error',
       { fixMixedExportsWithInlineTypeSpecifier: true }
     ],
 
     // Import/consistent-type-specifier-style already turns an import of inline types only into a top-level import type
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-import-type-side-effects.md
-    '@typescript-eslint/no-import-type-side-effects': 'off',
+    'typescript/no-import-type-side-effects': 'off',
 
     // Disallow unnecessarily defining types for simple inferred values
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-inferrable-types.md
-    '@typescript-eslint/no-inferrable-types': 'error',
+    'typescript/no-inferrable-types': 'error',
 
     // Disallow TypeScript namespaces
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-namespace.md
-    '@typescript-eslint/no-namespace': 'error',
+    'typescript/no-namespace': 'error',
 
     // Disallow non-null assertions after an optional chain expression
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-non-null-asserted-optional-chain.md
-    '@typescript-eslint/no-non-null-asserted-optional-chain': 'error',
+    'typescript/no-non-null-asserted-optional-chain': 'error',
 
     // Disallow non-null assertion with nullish coalescing (contradictory: ! + ??)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-non-null-asserted-nullish-coalescing.md
-    '@typescript-eslint/no-non-null-asserted-nullish-coalescing': 'error',
+    'typescript/no-non-null-asserted-nullish-coalescing': 'error',
 
     // Disallow require() imports in TypeScript (use ESM imports)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-require-imports.md
-    '@typescript-eslint/no-require-imports': ['error', { allow: [] }],
+    'typescript/no-require-imports': ['error', { allow: [] }],
 
     // Require class properties that are never reassigned to be readonly
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-readonly.md
-    '@typescript-eslint/prefer-readonly': 'error',
+    'typescript/prefer-readonly': 'error',
 
     // Enforce RegExp#exec() over String#match() when no global flag
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-regexp-exec.md
-    '@typescript-eslint/prefer-regexp-exec': 'error',
+    'typescript/prefer-regexp-exec': 'error',
 
     // Disallow dynamic delete on computed keys (use Map instead)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-dynamic-delete.md
-    '@typescript-eslint/no-dynamic-delete': 'error',
+    'typescript/no-dynamic-delete': 'error',
 
     // Disallow void type outside return types and generics
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-invalid-void-type.md
-    '@typescript-eslint/no-invalid-void-type': 'error',
+    'typescript/no-invalid-void-type': 'error',
 
     // Disallow non-null assertion operator (!)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-non-null-assertion.md
-    '@typescript-eslint/no-non-null-assertion': 'error',
+    'typescript/no-non-null-assertion': 'error',
 
     // Require literal values in enum members
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-literal-enum-member.md
-    '@typescript-eslint/prefer-literal-enum-member': 'error',
+    'typescript/prefer-literal-enum-member': 'error',
 
     // Merge overload signatures that can be unified
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/unified-signatures.md
-    '@typescript-eslint/unified-signatures': 'error',
+    'typescript/unified-signatures': 'error',
 
     // Require explicit accessibility modifiers on class members (no redundant public)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-member-accessibility.md
-    '@typescript-eslint/explicit-member-accessibility': [
+    'typescript/explicit-member-accessibility': [
       'error',
       { accessibility: 'no-public' }
     ],
@@ -1599,22 +1599,19 @@ export default {
 
     // Disallow unnecessary type constraints (extends any / extends unknown)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-type-constraint.md
-    '@typescript-eslint/no-unnecessary-type-constraint': 'error',
+    'typescript/no-unnecessary-type-constraint': 'error',
 
     // Disallow non-null assertion next to equality (a! == b looks like a !== b)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-confusing-non-null-assertion.md
-    '@typescript-eslint/no-confusing-non-null-assertion': 'error',
+    'typescript/no-confusing-non-null-assertion': 'error',
 
     // Disallow classes used as namespaces (static-only, empty, constructor-only)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-extraneous-class.md
-    '@typescript-eslint/no-extraneous-class': [
-      'error',
-      { allowWithDecorator: true }
-    ],
+    'typescript/no-extraneous-class': ['error', { allowWithDecorator: true }],
 
     // Enforce consistent type assertion style (as > angle-bracket)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-type-assertions.md
-    '@typescript-eslint/consistent-type-assertions': [
+    'typescript/consistent-type-assertions': [
       'error',
       {
         assertionStyle: 'as',
@@ -1669,50 +1666,47 @@ export default {
 
     // Enforce type argument on constructor call, not annotation
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-generic-constructors.md
-    '@typescript-eslint/consistent-generic-constructors': [
-      'error',
-      'constructor'
-    ],
+    'typescript/consistent-generic-constructors': ['error', 'constructor'],
 
     // Prefer for-of when index is only used for element access
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-for-of.md
-    '@typescript-eslint/prefer-for-of': 'error',
+    'typescript/prefer-for-of': 'error',
 
     // Prefer function type over interface with single call signature
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-function-type.md
-    '@typescript-eslint/prefer-function-type': 'error',
+    'typescript/prefer-function-type': 'error',
 
     // Require overload signatures to be adjacent
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/adjacent-overload-signatures.md
-    '@typescript-eslint/adjacent-overload-signatures': 'error',
+    'typescript/adjacent-overload-signatures': 'error',
 
     // Remove obsolete TSLint comments
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/ban-tslint-comment.md
-    '@typescript-eslint/ban-tslint-comment': 'error',
+    'typescript/ban-tslint-comment': 'error',
 
     // Enforce Record<K, V> over index signatures
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-indexed-object-style.md
-    '@typescript-eslint/consistent-indexed-object-style': 'error',
+    'typescript/consistent-indexed-object-style': 'error',
 
     // Prefer readonly fields over trivial getters for literals
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/class-literal-property-style.md
-    '@typescript-eslint/class-literal-property-style': 'error',
+    'typescript/class-literal-property-style': 'error',
 
     // Allow both parameter properties and explicit declarations
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/parameter-properties.md
-    '@typescript-eslint/parameter-properties': 'off',
+    'typescript/parameter-properties': 'off',
 
     // Require explicit initializers on all enum members
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-enum-initializers.md
-    '@typescript-eslint/prefer-enum-initializers': 'error',
+    'typescript/prefer-enum-initializers': 'error',
 
     // Prefer @ts-expect-error over @ts-ignore (detects stale suppressions)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-ts-expect-error.md
-    '@typescript-eslint/prefer-ts-expect-error': 'error',
+    'typescript/prefer-ts-expect-error': 'error',
 
     // Enforce property signature style over method signature for strictFunctionTypes safety
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/method-signature-style.md
-    '@typescript-eslint/method-signature-style': 'error',
+    'typescript/method-signature-style': 'error',
 
     // Prefer named capture groups in regexes: too noisy for simple alternation/grouping
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-named-capture-group.md
@@ -1792,47 +1786,47 @@ export default {
 
     // Disallow duplicate enum member values
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-duplicate-enum-values.md
-    '@typescript-eslint/no-duplicate-enum-values': 'error',
+    'typescript/no-duplicate-enum-values': 'error',
 
     // Disallow extra non-null assertions
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-extra-non-null-assertion.md
-    '@typescript-eslint/no-extra-non-null-assertion': 'error',
+    'typescript/no-extra-non-null-assertion': 'error',
 
     // Enforce valid definitions of new and constructor
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-misused-new.md
-    '@typescript-eslint/no-misused-new': 'error',
+    'typescript/no-misused-new': 'error',
 
     // Disallow aliasing this
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-this-alias.md
-    '@typescript-eslint/no-this-alias': 'error',
+    'typescript/no-this-alias': 'error',
 
     // Disallow an assignment that repeats a parameter property
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-parameter-property-assignment.md
-    '@typescript-eslint/no-unnecessary-parameter-property-assignment': 'error',
+    'typescript/no-unnecessary-parameter-property-assignment': 'error',
 
     // Disallow unsafe declaration merging
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-declaration-merging.md
-    '@typescript-eslint/no-unsafe-declaration-merging': 'error',
+    'typescript/no-unsafe-declaration-merging': 'error',
 
     // Disallow an empty export that changes nothing in a module
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-useless-empty-export.md
-    '@typescript-eslint/no-useless-empty-export': 'error',
+    'typescript/no-useless-empty-export': 'error',
 
     // Disallow the wrapper object types, such as String and Number
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-wrapper-object-types.md
-    '@typescript-eslint/no-wrapper-object-types': 'error',
+    'typescript/no-wrapper-object-types': 'error',
 
     // Prefer as const over a literal type
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-as-const.md
-    '@typescript-eslint/prefer-as-const': 'error',
+    'typescript/prefer-as-const': 'error',
 
     // Require the namespace keyword over module
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-namespace-keyword.md
-    '@typescript-eslint/prefer-namespace-keyword': 'error',
+    'typescript/prefer-namespace-keyword': 'error',
 
     // Disallow a triple-slash reference in favor of an import
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/triple-slash-reference.md
-    '@typescript-eslint/triple-slash-reference': 'error',
+    'typescript/triple-slash-reference': 'error',
 
     // Disallow await in the parameters of the Promise methods
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-await-in-promise-methods.md
@@ -1914,17 +1908,17 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/promise/always-return.md
     'promise/always-return': 'off',
 
-    // @typescript-eslint/no-floating-promises already reports an ignored promise
+    // The typescript/no-floating-promises rule already reports an ignored promise
     // https://oxc.rs/docs/guide/usage/linter/rules/promise/catch-or-return.md
     'promise/catch-or-return': 'off',
 
     // TypeScript infers the return types, and the react config bans JSX.Element as a return type
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-module-boundary-types.md
-    '@typescript-eslint/explicit-module-boundary-types': 'off',
+    'typescript/explicit-module-boundary-types': 'off',
 
-    // The old name of @typescript-eslint/no-require-imports, which is on
+    // The old name of typescript/no-require-imports, which is on
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-var-requires.md
-    '@typescript-eslint/no-var-requires': 'off',
+    'typescript/no-var-requires': 'off',
 
     // Repeats no-nested-ternary, which is on
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-nested-ternary.md
@@ -1934,156 +1928,156 @@ export default {
 
     // Reports an exhaustive switch that returns in every case; noImplicitReturns of TypeScript checks the return paths
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-return.md
-    '@typescript-eslint/consistent-return': 'off',
+    'typescript/consistent-return': 'off',
 
     // Enforce dot notation when type allows it
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/dot-notation.md
-    '@typescript-eslint/dot-notation': 'error',
+    'typescript/dot-notation': 'error',
 
     // Enforce return-await inside try/catch for proper stack traces
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/return-await.md
-    '@typescript-eslint/return-await': 'error',
+    'typescript/return-await': 'error',
 
     // Detect unhandled promises (void keyword opts out intentionally)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises.md
-    '@typescript-eslint/no-floating-promises': 'error',
+    'typescript/no-floating-promises': 'error',
 
     // Forbid a promise where the code expects a boolean or a void callback, such as an async onClick: its rejection goes unhandled
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-misused-promises.md
-    '@typescript-eslint/no-misused-promises': 'error',
+    'typescript/no-misused-promises': 'error',
 
     // Require a .catch() callback to type its error as unknown, as a catch clause of TypeScript does
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/use-unknown-in-catch-callback-variable.md
-    '@typescript-eslint/use-unknown-in-catch-callback-variable': 'error',
+    'typescript/use-unknown-in-catch-callback-variable': 'error',
 
     // Require an Error as a rejection reason. A reject() with no argument stays allowed
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-promise-reject-errors.md
-    '@typescript-eslint/prefer-promise-reject-errors': [
+    'typescript/prefer-promise-reject-errors': [
       'error',
       { allowEmptyReject: true }
     ],
 
     // Require an Error as a thrown value, an any or unknown value included: any other value carries no stack trace
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/only-throw-error.md
-    '@typescript-eslint/only-throw-error': [
+    'typescript/only-throw-error': [
       'error',
       { allowThrowingAny: false, allowThrowingUnknown: false }
     ],
 
     // Forbid delete on arrays (use splice instead)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-array-delete.md
-    '@typescript-eslint/no-array-delete': 'error',
+    'typescript/no-array-delete': 'error',
 
     // Prefer .find() over .filter()[0]
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-find.md
-    '@typescript-eslint/prefer-find': 'error',
+    'typescript/prefer-find': 'error',
 
     // Prefer .startsWith()/.endsWith() over regex or slice comparisons
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-string-starts-ends-with.md
-    '@typescript-eslint/prefer-string-starts-ends-with': 'error',
+    'typescript/prefer-string-starts-ends-with': 'error',
 
     // Prefer .includes() to .indexOf() !== -1 and to a regex test of a plain string
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-includes.md
-    '@typescript-eslint/prefer-includes': 'error',
+    'typescript/prefer-includes': 'error',
 
     // Prefer explicit type parameter on reduce over casting accumulator
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-reduce-type-parameter.md
-    '@typescript-eslint/prefer-reduce-type-parameter': 'error',
+    'typescript/prefer-reduce-type-parameter': 'error',
 
     // Prefer ?? to a null check, and to || on an object, an array or a function. A primitive keeps ||, where '', 0 or false can mean "absent" on purpose
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-nullish-coalescing.md
-    '@typescript-eslint/prefer-nullish-coalescing': [
+    'typescript/prefer-nullish-coalescing': [
       'error',
       { ignorePrimitives: true }
     ],
 
     // Forbid duplicate members in union/intersection types
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-duplicate-type-constituents.md
-    '@typescript-eslint/no-duplicate-type-constituents': 'error',
+    'typescript/no-duplicate-type-constituents': 'error',
 
     // Flag usage of deprecated APIs
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-deprecated.md
-    '@typescript-eslint/no-deprecated': 'error',
+    'typescript/no-deprecated': 'error',
 
     // Forbid spreading non-iterable values or objects into wrong context
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-misused-spread.md
-    '@typescript-eslint/no-misused-spread': 'error',
+    'typescript/no-misused-spread': 'error',
 
     // Forbid passing an any value to a typed parameter
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-argument.md
-    '@typescript-eslint/no-unsafe-argument': 'error',
+    'typescript/no-unsafe-argument': 'error',
 
     // Forbid assigning an any value to a variable, a property or a destructured binding
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-assignment.md
-    '@typescript-eslint/no-unsafe-assignment': 'error',
+    'typescript/no-unsafe-assignment': 'error',
 
     // Forbid calling an any value
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-call.md
-    '@typescript-eslint/no-unsafe-call': 'error',
+    'typescript/no-unsafe-call': 'error',
 
     // Forbid reading a member of an any value
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-member-access.md
-    '@typescript-eslint/no-unsafe-member-access': 'error',
+    'typescript/no-unsafe-member-access': 'error',
 
     // Forbid returning an any value from a function
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-return.md
-    '@typescript-eslint/no-unsafe-return': 'error',
+    'typescript/no-unsafe-return': 'error',
 
     // Forbid comparing an enum to a value outside it, such as the same enum declared twice
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-enum-comparison.md
-    '@typescript-eslint/no-unsafe-enum-comparison': 'error',
+    'typescript/no-unsafe-enum-comparison': 'error',
 
     // Forbid a raw number or string where an enum is expected: use the enum member
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-enum-assignment.md
-    '@typescript-eslint/no-unsafe-enum-assignment': 'error',
+    'typescript/no-unsafe-enum-assignment': 'error',
 
     // Reports valid code, such as once(process, 'SIGTERM'), where the library types a class and accepts its shape
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-class-instance-assignment.md
-    '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
+    'typescript/no-unsafe-class-instance-assignment': 'off',
 
     // Forbid an `as` that narrows a type: a type guard proves what the assertion only claims
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-type-assertion.md
-    '@typescript-eslint/no-unsafe-type-assertion': 'error',
+    'typescript/no-unsafe-type-assertion': 'error',
 
     // Flag default assignments that duplicate the parameter default
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-useless-default-assignment.md
-    '@typescript-eslint/no-useless-default-assignment': 'error',
+    'typescript/no-useless-default-assignment': 'error',
 
     // Forbid type conversions that don't change the runtime type
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-type-conversion.md
-    '@typescript-eslint/no-unnecessary-type-conversion': 'error',
+    'typescript/no-unnecessary-type-conversion': 'error',
 
     // Forbid an assertion to the type that the value or its receiver already has
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-type-assertion.md
-    '@typescript-eslint/no-unnecessary-type-assertion': 'error',
+    'typescript/no-unnecessary-type-assertion': 'error',
 
     // Forbid a type argument equal to the default of its type parameter
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-type-arguments.md
-    '@typescript-eslint/no-unnecessary-type-arguments': 'error',
+    'typescript/no-unnecessary-type-arguments': 'error',
 
     // Forbid comparing a boolean to true or false. A nullable boolean keeps its comparison
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-boolean-literal-compare.md
-    '@typescript-eslint/no-unnecessary-boolean-literal-compare': 'error',
+    'typescript/no-unnecessary-boolean-literal-compare': 'error',
 
     // Forbid a template literal that wraps one expression and adds no text
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-template-expression.md
-    '@typescript-eslint/no-unnecessary-template-expression': 'error',
+    'typescript/no-unnecessary-template-expression': 'error',
 
     // Forbid type parameters that could be inferred or are only used once
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-type-parameters.md
-    '@typescript-eslint/no-unnecessary-type-parameters': 'error',
+    'typescript/no-unnecessary-type-parameters': 'error',
 
     // Forbid unnecessary namespace qualifiers when the name is already in scope
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-qualifier.md
-    '@typescript-eslint/no-unnecessary-qualifier': 'error',
+    'typescript/no-unnecessary-qualifier': 'error',
 
     // Forbid utility types that resolve to {}, for example Omit of every key: {} accepts any non-nullish value
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-generated-empty-object-type.md
-    '@typescript-eslint/no-generated-empty-object-type': 'error',
+    'typescript/no-generated-empty-object-type': 'error',
 
     // Require a switch on a union to list every member. A default case stays allowed for an assertNever or a fallback
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/switch-exhaustiveness-check.md
-    '@typescript-eslint/switch-exhaustiveness-check': [
+    'typescript/switch-exhaustiveness-check': [
       'error',
       {
         defaultCaseCommentPattern: 'no default',
@@ -2093,39 +2087,39 @@ export default {
 
     // Too invasive, requires readonly on all params including third-party types
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-readonly-parameter-types.md
-    '@typescript-eslint/prefer-readonly-parameter-types': 'off',
+    'typescript/prefer-readonly-parameter-types': 'off',
 
     // Forbid returning non-void values where void is expected
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/strict-void-return.md
-    '@typescript-eslint/strict-void-return': 'error',
+    'typescript/strict-void-return': 'error',
 
     // Async without await is valid when conforming to an interface or type signature
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/require-await.md
-    '@typescript-eslint/require-await': 'off',
+    'typescript/require-await': 'off',
 
-    // The typescript-eslint project removed it in v8, @typescript-eslint/no-empty-object-type and no-restricted-types replace it
+    // The typescript-eslint project removed it in v8, typescript/no-empty-object-type and no-restricted-types replace it
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/ban-types.md
-    '@typescript-eslint/ban-types': 'off',
+    'typescript/ban-types': 'off',
 
-    // The old name of @typescript-eslint/no-empty-object-type, which is on
+    // The old name of typescript/no-empty-object-type, which is on
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-empty-interface.md
-    '@typescript-eslint/no-empty-interface': 'off',
+    'typescript/no-empty-interface': 'off',
 
     // The truthiness of a primitive is a convention here: if (title) reads as "there is a title"
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/strict-boolean-expressions.md
-    '@typescript-eslint/strict-boolean-expressions': 'off',
+    'typescript/strict-boolean-expressions': 'off',
 
     // Disallow a void expression in a confusing position, such as return setCount(1)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-confusing-void-expression.md
-    '@typescript-eslint/no-confusing-void-expression': 'error',
+    'typescript/no-confusing-void-expression': 'error',
 
     // Disallow an enum that mixes string and number members
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-mixed-enums.md
-    '@typescript-eslint/no-mixed-enums': 'error',
+    'typescript/no-mixed-enums': 'error',
 
     // Disallow + between operands of different types, such as string + number
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/restrict-plus-operands.md
-    '@typescript-eslint/restrict-plus-operands': [
+    'typescript/restrict-plus-operands': [
       'error',
       {
         allowAny: false,
@@ -2138,67 +2132,67 @@ export default {
 
     // Require the setter of a property to accept what its getter returns
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/related-getter-setter-pairs.md
-    '@typescript-eslint/related-getter-setter-pairs': 'error',
+    'typescript/related-getter-setter-pairs': 'error',
 
     // In nursery, and wrong on a value that changes during an await, such as signal.aborted
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-condition.md
-    '@typescript-eslint/no-unnecessary-condition': 'off',
+    'typescript/no-unnecessary-condition': 'off',
 
     // In nursery, and its docs warn that the fix can change the logic
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-optional-chain.md
-    '@typescript-eslint/prefer-optional-chain': 'off',
+    'typescript/prefer-optional-chain': 'off',
 
     // Require a this return type on a chainable method, instead of the class name
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-return-this-type.md
-    '@typescript-eslint/prefer-return-this-type': 'error',
+    'typescript/prefer-return-this-type': 'error',
 
     // Prefer value! over value as T, which no-non-null-assertion forbids
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/non-nullable-type-assertion-style.md
-    '@typescript-eslint/non-nullable-type-assertion-style': 'off',
+    'typescript/non-nullable-type-assertion-style': 'off',
 
     // Require async on each function that returns a Promise: a plain function may return one
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/promise-function-async.md
-    '@typescript-eslint/promise-function-async': 'off',
+    'typescript/promise-function-async': 'off',
 
     // Disallow awaiting a value that is not a Thenable
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/await-thenable.md
-    '@typescript-eslint/await-thenable': 'error',
+    'typescript/await-thenable': 'error',
 
     // Require a useful toString() on each value converted to a string
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-base-to-string.md
-    '@typescript-eslint/no-base-to-string': 'error',
+    'typescript/no-base-to-string': 'error',
 
     // Disallow for...in on an array
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-for-in-array.md
-    '@typescript-eslint/no-for-in-array': 'error',
+    'typescript/no-for-in-array': 'error',
 
     // Disallow the eval-like methods
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-implied-eval.md
-    '@typescript-eslint/no-implied-eval': 'error',
+    'typescript/no-implied-eval': 'error',
 
     // Disallow void on a value that is already void or undefined
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-meaningless-void-operator.md
-    '@typescript-eslint/no-meaningless-void-operator': 'error',
+    'typescript/no-meaningless-void-operator': 'error',
 
     // Disallow redundant constituents of a union or an intersection
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-redundant-type-constituents.md
-    '@typescript-eslint/no-redundant-type-constituents': 'error',
+    'typescript/no-redundant-type-constituents': 'error',
 
     // Disallow the unary minus on a value that is not a number or a bigint
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-unary-minus.md
-    '@typescript-eslint/no-unsafe-unary-minus': 'error',
+    'typescript/no-unsafe-unary-minus': 'error',
 
     // Require a compare function in Array#sort()
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/require-array-sort-compare.md
-    '@typescript-eslint/require-array-sort-compare': 'error',
+    'typescript/require-array-sort-compare': 'error',
 
     // Restrict the types allowed in a template literal
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/restrict-template-expressions.md
-    '@typescript-eslint/restrict-template-expressions': 'error',
+    'typescript/restrict-template-expressions': 'error',
 
     // Require each unbound method to keep its expected this
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/unbound-method.md
-    '@typescript-eslint/unbound-method': 'error'
+    'typescript/unbound-method': 'error'
   },
   overrides: [
     {

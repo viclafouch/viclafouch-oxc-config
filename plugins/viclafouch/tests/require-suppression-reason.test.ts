@@ -19,10 +19,6 @@ ruleTester.run('require-suppression-reason', requireSuppressionReason, {
       code: '/* oxlint-disable no-console -- the CLI prints its report */\nconsole.log(report)'
     },
     {
-      name: 'an eslint directive with its reason',
-      code: '// eslint-disable-next-line no-console -- the CLI prints its report\nconsole.log(report)'
-    },
-    {
       name: 'an enable directive, which suppresses nothing',
       code: '/* oxlint-disable no-console -- the CLI prints its report */\nconsole.log(report)\n/* oxlint-enable no-console */'
     },
@@ -45,11 +41,6 @@ ruleTester.run('require-suppression-reason', requireSuppressionReason, {
     {
       name: 'a file directive without a reason',
       code: '/* oxlint-disable no-console */\nconsole.log(report)',
-      errors: [{ messageId: 'missingReason', line: 1 }]
-    },
-    {
-      name: 'an eslint directive without a reason',
-      code: '// eslint-disable-next-line no-console\nconsole.log(report)',
       errors: [{ messageId: 'missingReason', line: 1 }]
     },
     {

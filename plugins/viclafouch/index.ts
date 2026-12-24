@@ -1,4 +1,4 @@
-import { eslintCompatPlugin } from '@oxlint/plugins'
+import { definePlugin } from '@oxlint/plugins'
 import { appFolders } from './rules/app-folders'
 import { booleanFunctionName } from './rules/boolean-function-name'
 import { booleanName } from './rules/boolean-name'
@@ -28,7 +28,7 @@ import { queryNaming } from './rules/query-naming'
 import { requireSuppressionReason } from './rules/require-suppression-reason'
 import { serverFunctionFile } from './rules/server-function-file'
 
-export default eslintCompatPlugin({
+export default definePlugin({
   meta: { name: 'viclafouch' },
   rules: {
     'app-folders': appFolders,

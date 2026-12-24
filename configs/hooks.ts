@@ -6,7 +6,7 @@ import { VICLAFOUCH_PLUGIN } from './js-plugins/index.ts'
  * React Hooks rules, powered by the React Compiler since oxlint 1.79.0.
  * In oxlint, hooks rules are part of the `react` plugin.
  *
- * The legacy ESLint ports (`rules-of-hooks`, `exhaustive-deps`) are off:
+ * The older rules (`rules-of-hooks`, `exhaustive-deps`) are off:
  * the React Compiler equivalents supersede them and running both would
  * report every violation twice.
  *

@@ -437,7 +437,7 @@ export default {
 
     // Type the props parameter of a component, never the component through `FC`
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-restricted-types.md
-    '@typescript-eslint/no-restricted-types': [
+    'typescript/no-restricted-types': [
       'error',
       { types: restrictedComponentTypes }
     ],

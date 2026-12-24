@@ -97,4 +97,4 @@ Run `pnpm typecheck` and `pnpm lint` to check the project.
 - Node.js >= 26
 - `oxlint` 1.99 and `oxfmt` 0.84
 - `tsrs` 7.1 or later, the Rust port of TypeScript: Oxlint runs the type-aware rules through it
-- `oxlint-disable` comments: an `eslint-disable` comment does nothing
+- `oxlint-disable` comments: no other disable comment counts
