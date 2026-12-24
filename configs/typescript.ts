@@ -1,5 +1,5 @@
 import type { OxlintConfig } from 'oxlint'
-import { COMMONJS_CONFIG_FILES } from './globs/index.ts'
+import { ENVIRONMENT_FILES, TERMINAL_FILES } from './globs/index.ts'
 import { VICLAFOUCH_PLUGIN } from './js-plugins/index.ts'
 
 /**
@@ -13,11 +13,6 @@ import { VICLAFOUCH_PLUGIN } from './js-plugins/index.ts'
 export default {
   plugins: ['typescript', 'unicorn', 'node', 'promise'],
   jsPlugins: [VICLAFOUCH_PLUGIN],
-  env: {
-    browser: true,
-    node: true,
-    es2024: true
-  },
   categories: {
     correctness: 'error',
     suspicious: 'off',
@@ -29,12 +24,24 @@ export default {
   },
   options: {
     reportUnusedDisableDirectives: 'error',
+    respectEslintDisableDirectives: false,
     denyWarnings: true,
-    maxWarnings: 0,
     typeAware: true,
     typeCheck: false
   },
   rules: {
+    // The compiler already reports it
+    // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-obj-calls.md
+    'no-obj-calls': 'off',
+
+    // The compiler already reports it
+    // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-setter-return.md
+    'no-setter-return': 'off',
+
+    // The compiler already reports it
+    // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-with.md
+    'no-with': 'off',
+
     // Force curly braces in all control flow
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/curly.md
     curly: 'error',
@@ -47,9 +54,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/for-direction.md
     'for-direction': 'error',
 
-    // Enforce return statements in getters
+    // The compiler already reports it: Enforce return statements in getters
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/getter-return.md
-    'getter-return': 'error',
+    'getter-return': 'off',
 
     // Treat var statements as if they were block scoped
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/block-scoped-var.md
@@ -150,13 +157,13 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-implicit-coercion.md
     'no-implicit-coercion': ['error', { allow: [] }],
 
-    // Disallow reassigning function declarations
+    // The compiler already reports it: Disallow reassigning function declarations
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-func-assign.md
-    'no-func-assign': 'error',
+    'no-func-assign': 'off',
 
-    // Disallow assigning to imported bindings
+    // The compiler already reports it: Disallow assigning to imported bindings
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-import-assign.md
-    'no-import-assign': 'error',
+    'no-import-assign': 'off',
 
     // Disallow function declarations in nested blocks: no-var already rejects a var, and a declare global needs one
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-inner-declarations.md
@@ -243,9 +250,9 @@ export default {
       { checkConditionalExpressions: true }
     ],
 
-    // Disallow negating the left operand of relational operators
+    // The compiler already reports it: Disallow negating the left operand of relational operators
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unsafe-negation.md
-    'no-unsafe-negation': 'error',
+    'no-unsafe-negation': 'off',
 
     // Enforce comparing typeof expressions against valid strings
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/valid-typeof.md
@@ -255,9 +262,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/use-isnan.md
     'use-isnan': 'error',
 
-    // Disallow unreachable code after return, throw, continue, and break statements
+    // The compiler reports it (TS7027): @viclafouch/tsconfig sets allowUnreachableCode to false
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unreachable.md
-    'no-unreachable': 'error',
+    'no-unreachable': 'off',
 
     // Disallow loops whose body allows only one iteration (usually accidental)
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unreachable-loop.md
@@ -327,9 +334,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-shadow-restricted-names.md
     'no-shadow-restricted-names': 'error',
 
-    // Disallow use of undeclared variables unless mentioned in a /*global */ block
+    // The compiler reports an unknown name (TS2304)
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-undef.md
-    'no-undef': ['error', { typeof: true }],
+    'no-undef': 'off',
 
     // Enforce shorthand syntax for object properties and methods
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/object-shorthand.md
@@ -343,25 +350,25 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/arrow-body-style.md
     'arrow-body-style': ['error', 'always'],
 
-    // Verify super() callings in constructors
+    // The compiler already reports it: Verify super() callings in constructors
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/constructor-super.md
-    'constructor-super': 'error',
+    'constructor-super': 'off',
 
-    // Disallow modifying variables of class declarations
+    // The compiler already reports it: Disallow modifying variables of class declarations
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-class-assign.md
-    'no-class-assign': 'error',
+    'no-class-assign': 'off',
 
-    // Disallow duplicate class members
+    // The compiler already reports it: Disallow duplicate class members
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-dupe-class-members.md
-    'no-dupe-class-members': 'error',
+    'no-dupe-class-members': 'off',
 
-    // Disallow modifying variables that are declared using const
+    // The compiler already reports it: Disallow modifying variables that are declared using const
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-const-assign.md
-    'no-const-assign': 'error',
+    'no-const-assign': 'off',
 
-    // Disallow new operators with global non-constructor functions
+    // The compiler already reports it: Disallow new operators with global non-constructor functions
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-new-native-nonconstructor.md
-    'no-new-native-nonconstructor': 'error',
+    'no-new-native-nonconstructor': 'off',
 
     // Disallow returning values from Promise executor functions
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-promise-executor-return.md
@@ -371,9 +378,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-invalid-regexp.md
     'no-invalid-regexp': 'error',
 
-    // Disallow this/super before calling super() in constructors
+    // The compiler already reports it: Disallow this/super before calling super() in constructors
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-this-before-super.md
-    'no-this-before-super': 'error',
+    'no-this-before-super': 'off',
 
     // Disallow use of optional chaining in contexts where undefined is not allowed
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unsafe-optional-chaining.md
@@ -487,9 +494,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-duplicate-case.md
     'no-duplicate-case': 'error',
 
-    // Disallow duplicate keys when creating object literals
+    // The compiler already reports it: Disallow duplicate keys when creating object literals
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-dupe-keys.md
-    'no-dupe-keys': 'error',
+    'no-dupe-keys': 'off',
 
     // Disallow reassigning exceptions in catch clauses
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-ex-assign.md
@@ -608,7 +615,7 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/func-names.md
     'func-names': 'error',
 
-    // The tsc compiler already rejects a read before the definition (TS2448, TS2449)
+    // A helper sits under the function that calls it. The compiler rejects a direct read before the definition (TS2448, TS2449)
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-use-before-define.md
     'no-use-before-define': 'off',
 
@@ -620,9 +627,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-void.md
     'no-void': ['error', { allowAsStatement: true }],
 
-    // The fix a[i] -= d fails the typecheck under noUncheckedIndexedAccess, and the rule only checks style
+    // Require x += y over x = x + y
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/operator-assignment.md
-    'operator-assignment': 'off',
+    'operator-assignment': 'error',
 
     // A family of error classes or of test doubles belongs in one file
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/max-classes-per-file.md
@@ -996,9 +1003,9 @@ export default {
       { allow: ['arrowFunctions', 'functions', 'methods'] }
     ],
 
-    // Disallow variable redeclaration
+    // The compiler already reports it: Disallow variable redeclaration
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-redeclare.md
-    'no-redeclare': 'error',
+    'no-redeclare': 'off',
 
     // Disallow variable declarations from shadowing variables declared in the outer scope
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-shadow.md
@@ -1008,12 +1015,13 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unused-expressions.md
     'no-unused-expressions': 'error',
 
-    // Disallow unused variables
+    // Disallow unused variables. A using declaration is used by its disposal
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unused-vars.md
     'no-unused-vars': [
       'error',
       {
         vars: 'all',
+        ignoreUsingDeclarations: true,
         args: 'after-used',
         caughtErrors: 'none',
         argsIgnorePattern: '^_',
@@ -1061,9 +1069,12 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.md
     '@typescript-eslint/explicit-function-return-type': 'off',
 
-    // Enforce type-only imports: disabled, both forms acceptable
+    // Require import type on an import that only types use: verbatimModuleSyntax keeps a plain import in the emitted code
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-type-imports.md
-    '@typescript-eslint/consistent-type-imports': 'off',
+    '@typescript-eslint/consistent-type-imports': [
+      'error',
+      { disallowTypeAnnotations: false, fixStyle: 'inline-type-imports' }
+    ],
 
     // Enforce export type { T } for type-only exports
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-type-exports.md
@@ -1072,7 +1083,7 @@ export default {
       { fixMixedExportsWithInlineTypeSpecifier: true }
     ],
 
-    // Disabled: no enforcement on type import style
+    // Import/consistent-type-specifier-style already turns an import of inline types only into a top-level import type
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-import-type-side-effects.md
     '@typescript-eslint/no-import-type-side-effects': 'off',
 
@@ -1135,7 +1146,7 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/func-name-matching.md
     'func-name-matching': 'error',
 
-    // Enforce identifier naming via regex: cannot target by type, use naming-convention with tsgolint
+    // Enforce identifier naming via regex: it cannot target a kind of identifier, and no type-aware backend has naming-convention
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/id-match.md
     'id-match': 'off',
 
@@ -1333,7 +1344,7 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/consistent-existence-index-check.md
     'unicorn/consistent-existence-index-check': 'error',
 
-    // Enforce consistent import styles per module: conflicts with import/no-namespace
+    // Wants the default import of node:path, where the code imports the names it uses
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/import-style.md
     'unicorn/import-style': 'off',
 
@@ -1369,9 +1380,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/consistent-empty-array-spread.md
     'unicorn/consistent-empty-array-spread': 'error',
 
-    // Allow catch parameter even if unused
+    // Drop the binding of a catch that never reads it: no-unused-vars leaves caught errors alone
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-optional-catch-binding.md
-    'unicorn/prefer-optional-catch-binding': 'off',
+    'unicorn/prefer-optional-catch-binding': 'error',
 
     // Disallow leading/trailing spaces in console.log
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-console-spaces.md
@@ -1481,9 +1492,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-await-expression-member.md
     'unicorn/no-await-expression-member': 'error',
 
-    // Allow objects as default parameters
+    // Disallow an object as a default parameter: a caller that passes one key loses the others
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-object-as-default-parameter.md
-    'unicorn/no-object-as-default-parameter': 'off',
+    'unicorn/no-object-as-default-parameter': 'error',
 
     // Disallow const self = this: use arrow functions
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-this-assignment.md
@@ -1517,13 +1528,13 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-process-exit.md
     'unicorn/no-process-exit': 'off',
 
-    // Allow document.cookie
+    // Disallow document.cookie, where a typo in the string drops an attribute in silence: use the Cookie Store API
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-document-cookie.md
-    'unicorn/no-document-cookie': 'off',
+    'unicorn/no-document-cookie': 'error',
 
-    // Prefer ESM: already covered by import/no-commonjs
+    // Require ESM, __dirname and __filename included, which import/no-commonjs leaves alone
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-module.md
-    'unicorn/prefer-module': 'off',
+    'unicorn/prefer-module': 'error',
 
     // Enforce explicit arr.length > 0 over truthy check
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/explicit-length-check.md
@@ -1545,9 +1556,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/empty-brace-spaces.md
     'unicorn/empty-brace-spaces': 'error',
 
-    // Allow .flat(2) without named variable
+    // Require a name or a comment on the depth of .flat(2)
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-magic-array-flat-depth.md
-    'unicorn/no-magic-array-flat-depth': 'off',
+    'unicorn/no-magic-array-flat-depth': 'error',
 
     // Disabled: false positives with Zod .catch()
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-top-level-await.md
@@ -1627,6 +1638,10 @@ export default {
     // Require the reason of each disable directive: `// oxlint-disable-next-line <rule> -- <reason>`
     // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#require-suppression-reason
     'viclafouch/require-suppression-reason': 'error',
+
+    // Write each file in TypeScript: no compiler reads a JavaScript file
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-javascript
+    'viclafouch/no-javascript': 'error',
 
     // Ship zero comments, and disable a rule on one line, never on a whole file: the naming carries the intent
     // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#comment-policy
@@ -1915,7 +1930,7 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-nested-ternary.md
     'unicorn/no-nested-ternary': 'off',
 
-    // ─── Type-aware rules (run through oxlint-tsgolint) ───
+    // ─── Type-aware rules (run through tsrs, the Rust port of TypeScript) ───
 
     // Reports an exhaustive switch that returns in every case; noImplicitReturns of TypeScript checks the return paths
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-return.md
@@ -2022,6 +2037,10 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-enum-assignment.md
     '@typescript-eslint/no-unsafe-enum-assignment': 'error',
 
+    // Reports valid code, such as once(process, 'SIGTERM'), where the library types a class and accepts its shape
+    // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-class-instance-assignment.md
+    '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
+
     // Forbid an `as` that narrows a type: a type guard proves what the assertion only claims
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-type-assertion.md
     '@typescript-eslint/no-unsafe-type-assertion': 'error',
@@ -2092,37 +2111,46 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-empty-interface.md
     '@typescript-eslint/no-empty-interface': 'off',
 
-    // Force explicit boolean conditions, such as str !== '' instead of if (str)
+    // The truthiness of a primitive is a convention here: if (title) reads as "there is a title"
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/strict-boolean-expressions.md
     '@typescript-eslint/strict-boolean-expressions': 'off',
 
-    // Disallow a void expression in a confusing position, such as a returned console.log()
+    // Disallow a void expression in a confusing position, such as return setCount(1)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-confusing-void-expression.md
-    '@typescript-eslint/no-confusing-void-expression': 'off',
+    '@typescript-eslint/no-confusing-void-expression': 'error',
 
     // Disallow an enum that mixes string and number members
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-mixed-enums.md
-    '@typescript-eslint/no-mixed-enums': 'off',
+    '@typescript-eslint/no-mixed-enums': 'error',
 
     // Disallow + between operands of different types, such as string + number
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/restrict-plus-operands.md
-    '@typescript-eslint/restrict-plus-operands': 'off',
+    '@typescript-eslint/restrict-plus-operands': [
+      'error',
+      {
+        allowAny: false,
+        allowBoolean: false,
+        allowNullish: false,
+        allowNumberAndString: false,
+        allowRegExp: false
+      }
+    ],
 
-    // Require the getter and the setter of a property to share one type
+    // Require the setter of a property to accept what its getter returns
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/related-getter-setter-pairs.md
-    '@typescript-eslint/related-getter-setter-pairs': 'off',
+    '@typescript-eslint/related-getter-setter-pairs': 'error',
 
-    // Disallow a condition that the types make always truthy or always falsy
+    // In nursery, and wrong on a value that changes during an await, such as signal.aborted
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-condition.md
     '@typescript-eslint/no-unnecessary-condition': 'off',
 
-    // Prefer a?.b over a && a.b
+    // In nursery, and its docs warn that the fix can change the logic
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-optional-chain.md
     '@typescript-eslint/prefer-optional-chain': 'off',
 
     // Require a this return type on a chainable method, instead of the class name
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-return-this-type.md
-    '@typescript-eslint/prefer-return-this-type': 'off',
+    '@typescript-eslint/prefer-return-this-type': 'error',
 
     // Prefer value! over value as T, which no-non-null-assertion forbids
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/non-nullable-type-assertion-style.md
@@ -2174,41 +2202,18 @@ export default {
   },
   overrides: [
     {
-      // Disable rules already checked by the TypeScript compiler
-      files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
+      // A script talks to the person who runs it. A src/scripts folder holds code of the app
+      files: [...TERMINAL_FILES],
+      excludeFiles: ['**/src/**'],
       rules: {
-        'constructor-super': 'off',
-        'getter-return': 'off',
-        'no-class-assign': 'off',
-        'no-const-assign': 'off',
-        'no-dupe-class-members': 'off',
-        'no-dupe-keys': 'off',
-        'no-func-assign': 'off',
-        'no-import-assign': 'off',
-        'no-new-native-nonconstructor': 'off',
-        'no-obj-calls': 'off',
-        'no-setter-return': 'off',
-        'no-this-before-super': 'off',
-        'no-undef': 'off',
-        'no-unreachable': 'off',
-        'no-unsafe-negation': 'off',
-        'no-with': 'off',
-        'no-redeclare': 'off'
+        'no-console': 'off'
       }
     },
     {
-      files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
-      env: {
-        node: true,
-        browser: true
-      }
-    },
-    {
-      // A tool still loads some JavaScript config files as CommonJS, with require() calls
-      files: [...COMMONJS_CONFIG_FILES],
+      // The one module that reads and validates the environment
+      files: [...ENVIRONMENT_FILES],
       rules: {
-        '@typescript-eslint/no-require-imports': 'off',
-        'node/global-require': 'off'
+        'node/no-process-env': 'off'
       }
     }
   ]

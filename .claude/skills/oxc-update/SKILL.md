@@ -11,24 +11,24 @@ Audit oxlint and oxfmt for updates. If the user provides a release URL, start fr
 
 Read these files in parallel:
 
-- `package.json`: current `devDependencies` versions of `oxlint` and `oxfmt`
+- `package.json`: current `devDependencies` versions of `oxlint`, `oxfmt` and `tsrs`, the type-aware backend
 - All files in `configs/`: to know exactly which rules and options are currently enabled
 
 ## Step 2: Detect updates
 
-Run `pnpm dlx taze` to check for available updates on `oxlint` and `oxfmt`.
+Run `pnpm dlx taze` to check for available updates on `oxlint`, `oxfmt` and `tsrs`. `tsrs` releases on its own schedule, in `oxc-project/tsrs`: a new `tsrs` alone goes to Step 6, with the lint findings of the consumers compared before and after.
 
-**Important:** taze may not detect oxfmt updates even when a new version exists. Always cross-check with `gh release list --repo oxc-project/oxc` because oxlint and oxfmt are released together in the same tag (e.g. `apps_v1.60.0` bundles both).
+**Important:** taze may not detect oxfmt updates even when a new version exists. Always cross-check with `gh release list --repo oxc-project/oxc` where each has its own tags (`oxlint_v1.99.0`, `oxfmt_v0.84.0`; one `apps_v` tag for both up to `apps_v1.84.0`).
 
 **If the user provided a release URL:** skip this step, go straight to Step 3.
 
-**If both are already up to date (confirmed by both taze AND gh release list):** report it and stop.
+**If all three are already up to date (confirmed by both taze AND gh release list):** report it and stop.
 
 ## Step 3: Fetch changelogs
 
 Use `gh release list` to identify missed releases, then `gh release view <tag>` for each one.
 
-- **Both oxlint and oxfmt** live in repo `oxc-project/oxc`. Releases are bundled under a single tag (e.g. `apps_v1.60.0`). One `gh release view` call gives you both changelogs.
+- **Both oxlint and oxfmt** live in repo `oxc-project/oxc`. Read the notes of each missed `oxlint_v*` tag and of each missed `oxfmt_v*` tag.
 
 Keep it compact: only extract linter and formatter changes, skip parser/transformer noise.
 
@@ -105,6 +105,7 @@ Order matters: bump versions first, install, then edit configs, then verify.
 ### 1. Versions
 
 - Bump `oxlint` and `oxfmt` to the new minor in `devDependencies` and `peerDependencies` of `package.json`, and `@oxlint/plugins` in `dependencies`, keeping the `~` range
+- Bump `tsrs` in `devDependencies`, and in `peerDependencies` when a preset needs the new version
 - Run `pnpm install`
 
 ### 2. Configs
@@ -147,4 +148,4 @@ Check that each new doc URL answers `200` with `curl -s -o /dev/null -w '%{http_
 - **Match the user's language.**
 - **One rule at a time.** Never bulk-activate.
 - **Check for duplicates.** Before adding a rule, verify it doesn't overlap with an existing rule in another plugin.
-- **Type-aware rules go in the type-aware section of `typescript.ts`.** For every new or graduated rule, read the rule source on GitHub (`gh api repos/oxc-project/oxc/contents/crates/oxc_linter/src/rules/{plugin}/{rule_name}.rs --jq '.content' | base64 -d`): a `(tsgolint)` marker in `declare_oxc_lint!` makes it type-aware. The interview of a type-aware rule names the first `oxlint-tsgolint` release that ships it.
+- **Type-aware rules go in the type-aware section of `typescript.ts`.** For every new or graduated rule, read the rule source on GitHub (`gh api repos/oxc-project/oxc/contents/crates/oxc_linter/src/rules/{plugin}/{rule_name}.rs --jq '.content' | base64 -d`): a `(tsgolint)` marker in `declare_oxc_lint!` makes it type-aware. The interview of a type-aware rule names the first `tsrs` release that ships it.

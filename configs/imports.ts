@@ -1,7 +1,8 @@
 import type { OxlintConfig } from 'oxlint'
 import {
-  COMMONJS_CONFIG_FILES,
+  LINT_PLUGIN_FILES,
   STORY_FILES,
+  TEST_FOLDERS,
   TOOL_CONFIG_FILES
 } from './globs/index.ts'
 
@@ -87,15 +88,22 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/import/no-relative-parent-imports.md
     'import/no-relative-parent-imports': 'error',
 
-    // Disallow the extension of a script import, and require it on an asset import (styles, images, fonts, JSON), except an import with a Vite suffix such as ?raw or ?url. The extensions sit at the root of the options: under pattern, oxlint drops pathGroupOverrides
+    // Disallow the extension of a script import, and require it on an asset import (styles, images, videos, fonts, JSON, MDX, translations), except an import with a Vite suffix such as ?raw or ?url.
     // https://oxc.rs/docs/guide/usage/linter/rules/import/extensions.md
     'import/extensions': [
       'error',
       'never',
       {
+        avif: 'always',
         css: 'always',
+        gif: 'always',
+        jpeg: 'always',
+        jpg: 'always',
         json: 'always',
+        mdx: 'always',
+        mp4: 'always',
         png: 'always',
+        po: 'always',
         scss: 'always',
         svg: 'always',
         webp: 'always',
@@ -147,11 +155,11 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/import/no-amd.md
     'import/no-amd': 'error',
 
-    // Verify imports exist in package.json: TypeScript checks
+    // Verify that a named import exists: the compiler reports it (TS2305)
     // https://oxc.rs/docs/guide/usage/linter/rules/import/named.md
     'import/named': 'off',
 
-    // Verify default export exists: TypeScript checks
+    // Verify that a default import exists: the compiler reports it (TS1192)
     // https://oxc.rs/docs/guide/usage/linter/rules/import/default.md
     'import/default': 'off',
 
@@ -173,17 +181,17 @@ export default {
   },
   overrides: [
     {
-      // A tool loads its config file, and Storybook loads a story, through the default export
-      files: [...TOOL_CONFIG_FILES, ...STORY_FILES],
+      // A tool loads its config file, Oxlint its plugin, and Storybook a story, through the default export
+      files: [...TOOL_CONFIG_FILES, ...LINT_PLUGIN_FILES, ...STORY_FILES],
       rules: {
         'import/no-default-export': 'off'
       }
     },
     {
-      // A tool still loads some JavaScript config files as CommonJS
-      files: [...COMMONJS_CONFIG_FILES],
+      // A test in its own folder imports the module next to that folder
+      files: [...TEST_FOLDERS],
       rules: {
-        'import/no-commonjs': 'off'
+        'import/no-relative-parent-imports': 'off'
       }
     }
   ]

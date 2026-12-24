@@ -1,4 +1,5 @@
 import type { OxlintConfig } from 'oxlint'
+import { APP_ROUTE_FILES } from './globs/index.ts'
 
 /**
  * React Native rules (styles, platform splits, raw text).
@@ -119,5 +120,15 @@ export default {
     // An alphabetical order of the style keys adds noise and no value
     // https://github.com/Intellicode/eslint-plugin-react-native/blob/master/docs/rules/sort-styles.md
     'react-native/sort-styles': 'off'
-  }
+  },
+  overrides: [
+    {
+      // Expo Router loads a route through the default export
+      // https://docs.expo.dev/router/basics/notation.md
+      files: [...APP_ROUTE_FILES],
+      rules: {
+        'import/no-default-export': 'off'
+      }
+    }
+  ]
 } satisfies OxlintConfig

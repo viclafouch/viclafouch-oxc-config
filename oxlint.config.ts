@@ -6,10 +6,8 @@ import vitest from './configs/vitest.ts'
 export default defineConfig({
   extends: [typescript, imports, vitest],
   options: {
-    reportUnusedDisableDirectives: 'error',
-    maxWarnings: 0
+    typeAware: true
   },
-  ignorePatterns: ['dist/**', 'node_modules/**'],
   rules: {
     'import/no-default-export': 'off',
     'import/extensions': 'off'
@@ -25,19 +23,7 @@ export default defineConfig({
     {
       files: ['tests/**'],
       rules: {
-        'import/no-relative-parent-imports': 'off',
         'node/no-process-env': 'off'
-      }
-    },
-    {
-      files: ['plugins/*/tests/**'],
-      plugins: ['vitest'],
-      rules: {
-        'import/no-relative-parent-imports': 'off',
-        'vitest/require-hook': [
-          'error',
-          { allowedFunctionCalls: ['ruleTester.run'] }
-        ]
       }
     }
   ]

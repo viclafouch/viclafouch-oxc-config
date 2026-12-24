@@ -13,6 +13,7 @@ import { noContextProvider } from './rules/no-context-provider'
 import { noDomTestEnvironment } from './rules/no-dom-test-environment'
 import { noForwardRef } from './rules/no-forward-ref'
 import { noHooklessUseFunction } from './rules/no-hookless-use-function'
+import { noJavascript } from './rules/no-javascript'
 import { noKnownValueWidening } from './rules/no-known-value-widening'
 import { noLeakedRender } from './rules/no-leaked-render'
 import { noModuleStore } from './rules/no-module-store'
@@ -44,6 +45,7 @@ export default eslintCompatPlugin({
     'no-dom-test-environment': noDomTestEnvironment,
     'no-forward-ref': noForwardRef,
     'no-hookless-use-function': noHooklessUseFunction,
+    'no-javascript': noJavascript,
     'no-known-value-widening': noKnownValueWidening,
     'no-leaked-render': noLeakedRender,
     'no-module-store': noModuleStore,

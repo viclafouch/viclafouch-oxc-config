@@ -21,6 +21,7 @@ The `viclafouch` plugin holds the frontend conventions that no native oxlint rul
 | `no-dom-test-environment`            | `vitest`        | Test files          |
 | `no-forward-ref`                     | `react`         | All files           |
 | `no-hookless-use-function`           | `hooks`         | All files           |
+| `no-javascript`                      | `typescript`    | All files           |
 | `no-known-value-widening`            | `typescript`    | All files           |
 | `no-leaked-render`                   | `react`         | All files, with JSX |
 | `no-module-store`                    | `tanstackStart` | All files           |
@@ -129,7 +130,7 @@ function getPrice({ id, currency }: GetPriceParams) {
 
 ## env-file
 
-A file reads `import.meta.env` in `src/env.ts` only, where one schema checks each variable of the client.
+A file reads `import.meta.env` in `src/env.ts` only, where one schema checks each variable of the client. The build constants of Vite, such as `import.meta.env.DEV`, pass anywhere.
 
 ```ts
 // Fails, in src/lib/api.ts
@@ -240,6 +241,22 @@ const useFullName = (user: User) => `${user.first} ${user.last}`
 const getFullName = (user: User) => `${user.first} ${user.last}`
 const useCurrentUser = () => useQuery(currentUserQuery)
 ```
+
+## no-javascript
+
+Each file is TypeScript. No compiler reads a JavaScript file, so a wrong import or a missing case goes unseen until the code runs.
+
+```text
+Fails
+postcss.config.cjs
+scripts/seed.mjs
+
+Passes
+postcss.config.ts
+scripts/seed.ts
+```
+
+A generated or a vendored file goes in the `ignorePatterns` of the project.
 
 ## no-known-value-widening
 

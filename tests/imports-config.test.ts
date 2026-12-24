@@ -1,4 +1,5 @@
 import { rmSync } from 'node:fs'
+import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { createLintWorkDir, lintFile } from './lint-file'
 
 const NO_UNASSIGNED_IMPORT = 'import(no-unassigned-import)'
