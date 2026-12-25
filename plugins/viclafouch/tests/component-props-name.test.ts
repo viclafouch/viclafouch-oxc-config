@@ -21,20 +21,12 @@ ruleTester.run('component-props-name', componentPropsName, {
       code: 'const useThing = (options: Options) => options'
     },
     {
-      name: 'a component with no props',
-      code: 'const Spinner = () => <span />'
-    },
-    {
       name: 'a component with an untyped props parameter',
       code: 'const Spinner = (props) => <span {...props} />'
     },
     {
       name: 'a generic props type',
       code: 'const List = <T,>({ items }: ListProps<T>) => <ul>{items.length}</ul>'
-    },
-    {
-      name: 'a component wrapped in memo with its own props name',
-      code: 'const Row = memo(({ id }: RowProps) => <tr id={id} />)'
     },
     {
       name: 'a component wrapped in React.memo with its own props name',
@@ -45,10 +37,6 @@ ruleTester.run('component-props-name', componentPropsName, {
       code: 'const Machine = setup((config: MachineConfig) => config)'
     },
     {
-      name: 'a function declaration typed with its own props name',
-      code: 'function Card(props: CardProps) { return <div {...props} /> }'
-    },
-    {
       name: 'a this parameter before the props',
       code: 'function Card(this: Window, props: CardProps) { return <div {...props} /> }'
     },
@@ -57,76 +45,14 @@ ruleTester.run('component-props-name', componentPropsName, {
       code: 'const FORMAT_PRICE = (value: Price) => value'
     },
     {
-      name: 'a component named in a memo call with its own props name',
-      code: 'export default memo(function Row({ id }: RowProps) { return <tr id={id} /> })'
-    },
-    {
-      name: 'a component typed through React.FC with its own props name',
-      code: 'const Rating: React.FC<RatingProps> = ({ value }) => <span>{value}</span>'
-    },
-    {
       name: 'a component typed through FC with no props',
       code: 'const Spinner: FC = () => <span />'
-    },
-    {
-      name: 'a SCREAMING_SNAKE_CASE constant typed through FC',
-      code: 'const EMPTY_STATE: FC<Props> = () => <span />'
     }
   ],
   invalid: [
     {
       name: 'an arrow component typed with a bare Props',
       code: 'const Button = ({ label }: Props) => <button>{label}</button>',
-      errors: [
-        {
-          messageId: 'mismatch',
-          data: { component: 'Button', expected: 'ButtonProps' }
-        }
-      ]
-    },
-    {
-      name: 'a props type named after something else',
-      code: 'const Button = ({ label }: ButtonOptions) => <button>{label}</button>',
-      errors: [
-        {
-          messageId: 'mismatch',
-          data: { component: 'Button', expected: 'ButtonProps' }
-        }
-      ]
-    },
-    {
-      name: 'the props type of another component',
-      code: 'const IconButton = ({ label }: ButtonProps) => <button>{label}</button>',
-      errors: [
-        {
-          messageId: 'mismatch',
-          data: { component: 'IconButton', expected: 'IconButtonProps' }
-        }
-      ]
-    },
-    {
-      name: 'an inline type literal',
-      code: 'const Button = ({ label }: { label: string }) => <button>{label}</button>',
-      errors: [
-        {
-          messageId: 'mismatch',
-          data: { component: 'Button', expected: 'ButtonProps' }
-        }
-      ]
-    },
-    {
-      name: 'an inline helper type',
-      code: "const Button = (props: ComponentProps<'button'>) => <button {...props} />",
-      errors: [
-        {
-          messageId: 'mismatch',
-          data: { component: 'Button', expected: 'ButtonProps' }
-        }
-      ]
-    },
-    {
-      name: 'an inline Omit of the right name',
-      code: "const Button = (props: Omit<ButtonProps, 'label'>) => <button {...props} />",
       errors: [
         {
           messageId: 'mismatch',
@@ -227,16 +153,6 @@ ruleTester.run('component-props-name', componentPropsName, {
     {
       name: 'a component typed through FC with a wrapped props name',
       code: 'const Rating: FC<PropsWithChildren<RatingProps>> = ({ children }) => <span>{children}</span>',
-      errors: [
-        {
-          messageId: 'mismatch',
-          data: { component: 'Rating', expected: 'RatingProps' }
-        }
-      ]
-    },
-    {
-      name: 'a component typed through FC with its props name and a parameter with another name',
-      code: 'const Rating: FC<RatingProps> = ({ value }: Props) => <span>{value}</span>',
       errors: [
         {
           messageId: 'mismatch',

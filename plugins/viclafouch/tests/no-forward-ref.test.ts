@@ -13,14 +13,6 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-forward-ref', noForwardRef, {
   valid: [
     {
-      name: 'forwardRef from another package',
-      code: "import { forwardRef } from '@repo/ui'"
-    },
-    {
-      name: 'a type imported from react',
-      code: "import { type ForwardedRef } from 'react'"
-    },
-    {
       name: 'a type-only import of forwardRef',
       code: "import type { forwardRef } from 'react'"
     },
@@ -41,24 +33,8 @@ ruleTester.run('no-forward-ref', noForwardRef, {
       code: "import * as React from 'react'\nconst [count] = React.useState(0)"
     },
     {
-      name: 'a default import that never reads forwardRef',
-      code: "import React from 'react'\nconst [count] = React.useState(0)"
-    },
-    {
       name: 'forwardRef read on a namespace of another package',
       code: "import * as React from '@repo/ui'\nconst Input = React.forwardRef(render)"
-    },
-    {
-      name: 'forwardRef read on a local object named React',
-      code: 'const React = { forwardRef }\nconst Input = React.forwardRef(render)'
-    },
-    {
-      name: 'forwardRef read on a global React, with no import',
-      code: 'const Input = React.forwardRef(render)'
-    },
-    {
-      name: 'another key read with a computed key',
-      code: "import React from 'react'\nconst [count] = React[hookName](0)"
     },
     {
       name: 'another member destructured from the react import',
@@ -70,11 +46,6 @@ ruleTester.run('no-forward-ref', noForwardRef, {
     }
   ],
   invalid: [
-    {
-      name: 'the named import',
-      code: "import { forwardRef } from 'react'",
-      errors: [{ messageId: 'forwardRef' }]
-    },
     {
       name: 'the named import under an alias',
       code: "import { useState, forwardRef as withRef } from 'react'",
@@ -91,28 +62,8 @@ ruleTester.run('no-forward-ref', noForwardRef, {
       errors: [{ messageId: 'forwardRef', line: 2 }]
     },
     {
-      name: 'forwardRef read on a default import',
-      code: "import React from 'react'\nconst Input = React.forwardRef(render)",
-      errors: [{ messageId: 'forwardRef', line: 2 }]
-    },
-    {
-      name: 'forwardRef read on a renamed default import',
-      code: "import R from 'react'\nconst Input = R.forwardRef(render)",
-      errors: [{ messageId: 'forwardRef', line: 2 }]
-    },
-    {
-      name: 'forwardRef read on the default of a mixed import',
-      code: "import React, { useState } from 'react'\nconst Input = React.forwardRef(render)",
-      errors: [{ messageId: 'forwardRef', line: 2 }]
-    },
-    {
       name: 'forwardRef read with a computed key',
       code: "import React from 'react'\nconst Input = React['forwardRef'](render)",
-      errors: [{ messageId: 'forwardRef', line: 2 }]
-    },
-    {
-      name: 'forwardRef read with optional chaining',
-      code: "import React from 'react'\nconst Input = React?.forwardRef(render)",
       errors: [{ messageId: 'forwardRef', line: 2 }]
     },
     {

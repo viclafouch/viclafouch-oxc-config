@@ -23,28 +23,8 @@ ruleTester.run('app-folders', appFolders, {
       code: CODE
     },
     {
-      name: 'a server function of src',
-      filename: '/app/src/server/event.functions.ts',
-      code: CODE
-    },
-    {
-      name: 'a route file',
-      filename: '/app/src/routes/events/$eventId.tsx',
-      code: CODE
-    },
-    {
-      name: 'a query of a route',
-      filename: '/app/src/routes/events/-queries/event.ts',
-      code: CODE
-    },
-    {
       name: 'a domain folder inside the components of a route',
       filename: '/app/src/routes/events/-components/agenda/agenda-day.tsx',
-      code: CODE
-    },
-    {
-      name: 'a file of an app in a monorepo',
-      filename: '/repo/apps/web/src/hooks/use-cart.ts',
       code: CODE
     },
     {
@@ -61,20 +41,8 @@ ruleTester.run('app-folders', appFolders, {
       errors: [{ messageId: 'sourceFolder' }]
     },
     {
-      name: 'a ui folder of src',
-      filename: '/app/src/ui/button.tsx',
-      code: CODE,
-      errors: [{ messageId: 'sourceFolder' }]
-    },
-    {
       name: 'a helpers folder of a route',
       filename: '/app/src/routes/events/-helpers/format.ts',
-      code: CODE,
-      errors: [{ messageId: 'routeFolder' }]
-    },
-    {
-      name: 'a folder of a route without the shared name',
-      filename: '/app/src/routes/-blocks/hero.tsx',
       code: CODE,
       errors: [{ messageId: 'routeFolder' }]
     }

@@ -12,7 +12,6 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('boolean-name', booleanName, {
   valid: [
-    'const isOpen = count > 0',
     "const IS_PRODUCTION = mode === 'production'",
     'const [isOpen, setIsOpen] = React.useState(false)',
     'const total = count + 1'

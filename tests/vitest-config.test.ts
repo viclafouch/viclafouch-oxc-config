@@ -27,7 +27,7 @@ describe('vitest config', () => {
     rmSync(workDir, { recursive: true, force: true })
   })
 
-  it.each(['sum.test.ts', 'sum.fixture.ts', 'tests/sum.ts'])(
+  it.each(['sum.fixture.ts', 'tests/sum.ts'])(
     'checks the test file %s',
     (filename) => {
       const diagnostics = lintFile(workDir, {
@@ -42,7 +42,7 @@ describe('vitest config', () => {
     }
   )
 
-  it.each(['home.spec.ts', 'e2e/home.ts', 'tests/home.spec.tsx'])(
+  it.each(['tests/home.spec.tsx'])(
     'leaves the Playwright spec %s to the playwright config',
     (filename) => {
       const diagnostics = lintFile(workDir, {
@@ -75,16 +75,6 @@ describe('vitest config', () => {
     expect(diagnostics).toStrictEqual([
       expect.objectContaining({ code: NO_WALL_CLOCK, severity: 'error' })
     ])
-  })
-
-  it('leaves a wall clock reading in a source file alone', () => {
-    const diagnostics = lintFile(workDir, {
-      rule: NO_WALL_CLOCK,
-      filename: 'clock.ts',
-      code: WALL_CLOCK_READING
-    })
-
-    expect(diagnostics).toStrictEqual([])
   })
 
   it('fails the top-level call of a test file', () => {

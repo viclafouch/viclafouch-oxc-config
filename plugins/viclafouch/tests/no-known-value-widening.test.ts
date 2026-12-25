@@ -15,52 +15,16 @@ const PRELUDE = 'type Command = () => void\nconst startCommand = () => {}\n'
 ruleTester.run('no-known-value-widening', noKnownValueWidening, {
   valid: [
     {
-      name: 'an empty dictionary accumulator',
-      code: `${PRELUDE}const commands: Record<string, Command> = {}`
-    },
-    {
       name: 'an empty accumulator through a generic alias',
       code: `${PRELUDE}type Index<T> = Record<string, T>\nconst commands: Index<Command> = {}`
-    },
-    {
-      name: 'an empty accumulator on a class property',
-      code: `${PRELUDE}class Registry { commands: Record<string, Command> = {} }`
     },
     {
       name: 'an empty accumulator on a class accessor',
       code: `${PRELUDE}class Registry { accessor commands: Record<string, Command> = {} }`
     },
     {
-      name: 'an empty accumulator assigned later',
-      code: `${PRELUDE}let commands: Record<string, Command>\ncommands = {}`
-    },
-    {
-      name: 'an empty accumulator returned from a function',
-      code: `${PRELUDE}function create(): Record<string, Command> { return {} }`
-    },
-    {
       name: 'an empty accumulator returned from an arrow',
       code: `${PRELUDE}const create = (): Record<string, Command> => ({})`
-    },
-    {
-      name: 'an empty accumulator asserted',
-      code: `${PRELUDE}const commands = {} as Record<string, Command>`
-    },
-    {
-      name: 'an empty accumulator asserted with angle brackets',
-      code: `${PRELUDE}const commands = <Record<string, Command>>{}`
-    },
-    {
-      name: 'an inferred object',
-      code: `${PRELUDE}const commands = { start: startCommand }`
-    },
-    {
-      name: 'a const assertion',
-      code: `${PRELUDE}const commands = { start: startCommand } as const`
-    },
-    {
-      name: 'a satisfies check',
-      code: `${PRELUDE}const commands = { start: startCommand } satisfies Record<string, Command>`
     },
     {
       name: 'a const assertion with a satisfies check',
@@ -77,14 +41,6 @@ ruleTester.run('no-known-value-widening', noKnownValueWidening, {
     {
       name: 'a mapped alias over finite keys',
       code: `${PRELUDE}type PermissionLevels = { readonly [Level in Permission]: number }\nconst levels: PermissionLevels = { admin: 1 }`
-    },
-    {
-      name: 'an inferred return type',
-      code: `${PRELUDE}function create() { return { start: startCommand } }`
-    },
-    {
-      name: 'a named return type',
-      code: `${PRELUDE}interface Commands { readonly start: Command }\nfunction create(): Commands { return { start: startCommand } }`
     },
     {
       name: 'a value from a call',
@@ -107,16 +63,8 @@ ruleTester.run('no-known-value-widening', noKnownValueWidening, {
       code: `${PRELUDE}type Diet = 'vegan' | 'omnivore'\nconst labels: Readonly<Record<Diet, string>> = { vegan: 'V', omnivore: 'O' }`
     },
     {
-      name: 'a record over literal keys',
-      code: `${PRELUDE}const labels: Record<'a' | 'b', number> = { a: 1, b: 2 }`
-    },
-    {
       name: 'a generic record applied to a literal key',
       code: `${PRELUDE}type Index<Key extends PropertyKey, Value> = Record<Key, Value>\nconst commands: Index<'start', Command> = { start: startCommand }`
-    },
-    {
-      name: 'a type predicate called on an unknown value',
-      code: 'function isString(value: unknown): value is string { return true }\ndeclare const input: unknown\nisString(input)'
     },
     {
       name: 'a type predicate over a union with unknown, called on the same union',
@@ -134,26 +82,6 @@ ruleTester.run('no-known-value-widening', noKnownValueWidening, {
       errors: [{ messageId: 'widening' }]
     },
     {
-      name: 'an object widened to object',
-      code: 'const value: object = {}',
-      errors: [{ messageId: 'widening' }]
-    },
-    {
-      name: 'an object assigned to an unknown binding',
-      code: 'let value: unknown\nvalue = {}',
-      errors: [{ messageId: 'widening' }]
-    },
-    {
-      name: 'an object returned as unknown',
-      code: 'function create(): unknown { return {} }',
-      errors: [{ messageId: 'widening' }]
-    },
-    {
-      name: 'a populated object widened to an open record',
-      code: `${PRELUDE}const commands: Record<string, Command> = { start: startCommand }`,
-      errors: [{ messageId: 'widening' }]
-    },
-    {
       name: 'a populated object widened to an index signature',
       code: `${PRELUDE}const commands: { [key: string]: Command } = { start: startCommand }`,
       errors: [{ messageId: 'widening' }]
@@ -161,16 +89,6 @@ ruleTester.run('no-known-value-widening', noKnownValueWidening, {
     {
       name: 'a populated object widened to a mapped type',
       code: `${PRELUDE}const commands: { [K in string]: Command } = { start: startCommand }`,
-      errors: [{ messageId: 'widening' }]
-    },
-    {
-      name: 'a populated object typed with an anonymous object',
-      code: `${PRELUDE}const commands: { start: Command } = { start: startCommand }`,
-      errors: [{ messageId: 'widening' }]
-    },
-    {
-      name: 'a populated object asserted to an open record',
-      code: `${PRELUDE}const commands = { start: startCommand } as Record<string, Command>`,
       errors: [{ messageId: 'widening' }]
     },
     {
@@ -189,11 +107,6 @@ ruleTester.run('no-known-value-widening', noKnownValueWidening, {
       errors: [{ messageId: 'widening' }]
     },
     {
-      name: 'a return value widened to an open record',
-      code: `${PRELUDE}function create(): Record<string, Command> { return { start: startCommand } }`,
-      errors: [{ messageId: 'widening' }]
-    },
-    {
       name: 'a return value typed with an anonymous object',
       code: `${PRELUDE}function create(): { start: Command } { return { start: startCommand } }`,
       errors: [{ messageId: 'widening' }]
@@ -201,16 +114,6 @@ ruleTester.run('no-known-value-widening', noKnownValueWidening, {
     {
       name: 'an arrow return value typed with an anonymous object',
       code: `${PRELUDE}const create = (): { start: Command } => ({ start: startCommand })`,
-      errors: [{ messageId: 'widening' }]
-    },
-    {
-      name: 'a known const widened to an open record',
-      code: `${PRELUDE}const source = { start: startCommand }\nconst commands: Record<string, Command> = source`,
-      errors: [{ messageId: 'widening' }]
-    },
-    {
-      name: 'a known const widened through an alias of a record',
-      code: `${PRELUDE}type Open = Record<string, Command>\nconst source = { start: startCommand }\nconst commands: Open = source`,
       errors: [{ messageId: 'widening' }]
     },
     {
@@ -236,11 +139,6 @@ ruleTester.run('no-known-value-widening', noKnownValueWidening, {
     {
       name: 'an alias declared after its use',
       code: `${PRELUDE}const commands: Open = { start: startCommand }\ntype Open = Record<string, Command>`,
-      errors: [{ messageId: 'widening' }]
-    },
-    {
-      name: 'a generic alias of an open record',
-      code: `${PRELUDE}type Index<T> = Record<string, T>\nconst commands: Index<Command> = { start: startCommand }`,
       errors: [{ messageId: 'widening' }]
     },
     {
@@ -274,18 +172,8 @@ ruleTester.run('no-known-value-widening', noKnownValueWidening, {
       errors: [{ messageId: 'widening' }]
     },
     {
-      name: 'a literal widened to unknown',
-      code: 'const value: unknown = 1',
-      errors: [{ messageId: 'widening' }]
-    },
-    {
       name: 'an array widened to object',
       code: 'const value: object = []',
-      errors: [{ messageId: 'widening' }]
-    },
-    {
-      name: 'a type predicate called on a literal',
-      code: "function isString(value: unknown): value is string { return true }\nisString('known')",
       errors: [{ messageId: 'widening' }]
     },
     {

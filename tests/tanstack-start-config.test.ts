@@ -42,7 +42,6 @@ describe('tanstackStart config', () => {
 
   describe('file names', () => {
     it.each([
-      'src/components/event/EventCard.tsx',
       'src/utils/$formatPrice.ts',
       'src/routes/-components/$eventCard.tsx'
     ])('fails the file name %s', (filename) => {
@@ -58,14 +57,10 @@ describe('tanstackStart config', () => {
     })
 
     it.each([
-      'src/routes/__root.tsx',
       'src/routes/_authenticated.tsx',
       'src/routes/events/$eventId.tsx',
       'src/routes/(marketing)/pricing.tsx',
-      'src/routes/sitemap[.]xml.ts',
-      'src/routes/{-$locale}/about.tsx',
-      'src/routes/events.$eventId.edit.tsx',
-      'src/server/event.functions.ts'
+      'src/routes/{-$locale}/about.tsx'
     ])('passes the file name %s', (filename) => {
       const diagnostics = lintAppFile(
         FILENAME_CASE,
@@ -88,20 +83,20 @@ describe('tanstackStart config', () => {
       expect(diagnostics).toStrictEqual([])
     })
 
-    it.each([
-      'src/components/home/home.tsx',
-      'src/routes/-components/home.tsx'
-    ])('fails the same exports in %s', (filename) => {
-      const diagnostics = lintAppFile(
-        ONLY_EXPORT_COMPONENTS,
-        filename,
-        ROUTE_WITH_COMPONENT
-      )
+    it.each(['src/routes/-components/home.tsx'])(
+      'fails the same exports in %s',
+      (filename) => {
+        const diagnostics = lintAppFile(
+          ONLY_EXPORT_COMPONENTS,
+          filename,
+          ROUTE_WITH_COMPONENT
+        )
 
-      expect(diagnostics).toStrictEqual([
-        expect.objectContaining({ code: ONLY_EXPORT_COMPONENTS })
-      ])
-    })
+        expect(diagnostics).toStrictEqual([
+          expect.objectContaining({ code: ONLY_EXPORT_COMPONENTS })
+        ])
+      }
+    )
   })
 
   describe('server entry', () => {

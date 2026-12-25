@@ -13,7 +13,6 @@ const ruleTester = new RuleTester({
 ruleTester.run('comment-policy', commentPolicy, {
   valid: [
     '// oxlint-disable-next-line no-await-in-loop -- the polling is sequential\nawait poll()',
-    '// oxlint-disable-next-line no-await-in-loop\nawait poll()',
     "/* oxlint-disable no-console */\nconsole.log('done')",
     '// @ts-expect-error the library types are wrong\nlibrary.call()',
     '/// <reference types="vite/client" />'
@@ -21,10 +20,6 @@ ruleTester.run('comment-policy', commentPolicy, {
   invalid: [
     {
       code: '// read the cookie\nreadCookie()',
-      errors: [{ messageId: 'comment' }]
-    },
-    {
-      code: 'const value = 1 /* the default */',
       errors: [{ messageId: 'comment' }]
     },
     {

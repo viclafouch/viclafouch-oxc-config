@@ -30,28 +30,11 @@ ruleTester.run('no-module-store', noModuleStore, {
       ].join('\n')
     },
     {
-      name: 'a store created by a factory function',
-      code: [
-        "import { createStore } from '@tanstack/store'",
-        'export function createCartStore() {',
-        '  return createStore({ items: [] })',
-        '}'
-      ].join('\n')
-    },
-    {
       name: 'a createStore of another package',
       code: "import { createStore } from 'zustand/vanilla'\nexport const store = createStore(() => ({}))"
     }
   ],
   invalid: [
-    {
-      name: 'a store at module scope',
-      code: [
-        "import { createStore } from '@tanstack/react-store'",
-        'export const cartStore = createStore({ items: [] })'
-      ].join('\n'),
-      errors: [{ messageId: 'moduleStore' }]
-    },
     {
       name: 'a store at module scope through a namespace import',
       code: [

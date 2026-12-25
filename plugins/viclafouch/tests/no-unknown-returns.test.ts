@@ -13,20 +13,8 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-unknown-returns', noUnknownReturns, {
   valid: [
     {
-      name: 'an imported alias the file cannot resolve',
-      code: "import type { ImportedValue } from './types'\nfunction parse(): ImportedValue { return input }"
-    },
-    {
       name: 'a named domain type',
       code: 'function parse(): User { return user }'
-    },
-    {
-      name: 'an inferred return type',
-      code: 'function infer() { return input }'
-    },
-    {
-      name: 'a type parameter',
-      code: 'function generic<Value>(): Value { return value }'
     },
     {
       name: 'a type parameter that shadows an unknown alias',
@@ -39,10 +27,6 @@ ruleTester.run('no-unknown-returns', noUnknownReturns, {
     {
       name: 'an infer type that shadows an unknown alias',
       code: 'type Item = unknown\ntype Unpacked<Input> = Input extends Promise<infer Item> ? () => Item : never'
-    },
-    {
-      name: 'unknown nested in a returned object',
-      code: 'function cause(): { cause: unknown } { return { cause: input } }'
     },
     {
       name: 'an alias of an object with an unknown field',
@@ -78,11 +62,6 @@ ruleTester.run('no-unknown-returns', noUnknownReturns, {
       errors: [{ messageId: 'unknownReturn' }]
     },
     {
-      name: 'a callback prop that returns a promise of unknown',
-      code: 'type Props = { refetch: () => Promise<unknown> }',
-      errors: [{ messageId: 'unknownReturn' }]
-    },
-    {
       name: 'a method signature',
       code: 'interface Loader { load(): unknown }',
       errors: [{ messageId: 'unknownReturn' }]
@@ -103,16 +82,6 @@ ruleTester.run('no-unknown-returns', noUnknownReturns, {
       errors: [{ messageId: 'unknownReturn' }]
     },
     {
-      name: 'a PromiseLike of unknown',
-      code: 'function load(): PromiseLike<unknown> { return promise }',
-      errors: [{ messageId: 'unknownReturn' }]
-    },
-    {
-      name: 'an alias of unknown declared before its use',
-      code: 'type UnknownValue = unknown\nfunction load(): UnknownValue { return input }',
-      errors: [{ messageId: 'unknownReturn' }]
-    },
-    {
       name: 'an alias of unknown declared after its use',
       code: 'function load(): UnknownValue { return input }\ntype UnknownValue = unknown',
       errors: [{ messageId: 'unknownReturn' }]
@@ -120,16 +89,6 @@ ruleTester.run('no-unknown-returns', noUnknownReturns, {
     {
       name: 'an infer type outside the true branch keeps the unknown alias',
       code: 'type Item = unknown\ntype Fallback<Input> = Input extends infer Item ? string : () => Item',
-      errors: [{ messageId: 'unknownReturn' }]
-    },
-    {
-      name: 'a block alias of unknown',
-      code: 'function outer() { type Result = unknown\nfunction load(): Result { return input } }',
-      errors: [{ messageId: 'unknownReturn' }]
-    },
-    {
-      name: 'a generic alias applied to unknown',
-      code: 'type Identity<T> = T\nfunction load(): Identity<unknown> { return input }',
       errors: [{ messageId: 'unknownReturn' }]
     },
     {

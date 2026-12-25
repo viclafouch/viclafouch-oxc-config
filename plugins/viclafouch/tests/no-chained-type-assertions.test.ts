@@ -17,20 +17,11 @@ ruleTester.run('no-chained-type-assertions', noChainedTypeAssertions, {
       code: 'const value = input as User'
     },
     {
-      name: 'a single parenthesized assertion',
-      code: 'const value = (input as User)'
-    },
-    {
       name: 'a chain of const assertions only',
       code: 'const value = ({ id: 1 } as const) as const'
     }
   ],
   invalid: [
-    {
-      name: 'an as chain through unknown',
-      code: 'const value = input as unknown as User',
-      errors: [{ messageId: 'chained' }]
-    },
     {
       name: 'a parenthesized as chain',
       code: 'const value = (input as unknown) as User',

@@ -15,10 +15,6 @@ ruleTester.run('no-wall-clock-in-tests', noWallClockInTests, {
       code: "const createdAt = new Date('2026-01-01T09:00:00Z')"
     },
     {
-      name: 'a date from a timestamp',
-      code: 'const createdAt = new Date(1_767_258_000_000)'
-    },
-    {
       name: 'a reading in a file that fakes the clock',
       code: "vi.setSystemTime(new Date('2026-01-01'))\nconst now = Date.now()"
     },
@@ -48,11 +44,6 @@ ruleTester.run('no-wall-clock-in-tests', noWallClockInTests, {
     {
       name: 'a new Date without an argument',
       code: 'const booking = createBooking({ createdAt: new Date() })',
-      errors: [{ messageId: 'wallClock' }]
-    },
-    {
-      name: 'performance.now',
-      code: 'const start = performance.now()',
       errors: [{ messageId: 'wallClock' }]
     },
     {

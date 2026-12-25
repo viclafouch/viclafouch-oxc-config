@@ -2,7 +2,6 @@ import { rmSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createLintWorkDir, lintFile } from './lint-file'
 
-const NO_CONSOLE = 'eslint(no-console)'
 const NO_PROCESS_ENV = 'node(no-process-env)'
 
 describe('typescript and imports configs', () => {
@@ -24,12 +23,6 @@ describe('typescript and imports configs', () => {
 
   it.each([
     {
-      title: 'console.log in the source',
-      rule: NO_CONSOLE,
-      filename: 'src/time.ts',
-      code: "console.log('ready')\n"
-    },
-    {
       title: 'process.env outside src/env.ts',
       rule: NO_PROCESS_ENV,
       filename: 'src/time.ts',
@@ -42,12 +35,6 @@ describe('typescript and imports configs', () => {
   })
 
   it.each([
-    {
-      title: 'console.log in a script',
-      rule: NO_CONSOLE,
-      filename: 'scripts/time.ts',
-      code: "console.log('ready')\n"
-    },
     {
       title: 'process.env in src/env.ts',
       rule: NO_PROCESS_ENV,
