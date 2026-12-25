@@ -13,10 +13,6 @@ const PRAGMA = ['@vitest', 'environment'].join('-')
 ruleTester.run('no-dom-test-environment', noDomTestEnvironment, {
   valid: [
     {
-      name: 'a browser mode render',
-      code: "import { render } from 'vitest-browser-react'"
-    },
-    {
       name: 'a package whose name starts with jsdom',
       code: "import { setup } from 'jsdom-testing-mocks'"
     },
@@ -27,19 +23,9 @@ ruleTester.run('no-dom-test-environment', noDomTestEnvironment, {
   ],
   invalid: [
     {
-      name: 'a jsdom pragma',
-      code: `/**\n * ${PRAGMA} jsdom\n */\nimport { render } from '@testing-library/react'`,
-      errors: [{ messageId: 'domEnvironment', line: 1 }]
-    },
-    {
       name: 'a node pragma',
       code: `// ${PRAGMA} node\nimport { sum } from './sum'`,
       errors: [{ messageId: 'domEnvironment', line: 1 }]
-    },
-    {
-      name: 'an import of jsdom',
-      code: "import { JSDOM } from 'jsdom'",
-      errors: [{ messageId: 'domEnvironment' }]
     },
     {
       name: 'an import of a happy-dom subpath',

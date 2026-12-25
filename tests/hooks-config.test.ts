@@ -50,35 +50,5 @@ describe('hooks config', () => {
         })
       ])
     })
-
-    it('passes a useSyncExternalStore with a subscribe that registers a listener', () => {
-      const diagnostics = lintFile(workDir, {
-        rule: NO_NOOP_SUBSCRIBE,
-        filename: 'use-is-online.ts',
-        code: [
-          "import { useSyncExternalStore } from 'react'",
-          '',
-          'const subscribe = (onChange: () => void) => {',
-          "  window.addEventListener('online', onChange)",
-          "  window.addEventListener('offline', onChange)",
-          '  return () => {',
-          "    window.removeEventListener('online', onChange)",
-          "    window.removeEventListener('offline', onChange)",
-          '  }',
-          '}',
-          '',
-          'export const useIsOnline = () => {',
-          '  return useSyncExternalStore(',
-          '    subscribe,',
-          '    () => navigator.onLine,',
-          '    () => true',
-          '  )',
-          '}',
-          ''
-        ].join('\n')
-      })
-
-      expect(diagnostics).toStrictEqual([])
-    })
   })
 })

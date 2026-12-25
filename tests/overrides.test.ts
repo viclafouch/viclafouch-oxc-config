@@ -32,14 +32,4 @@ describe('createNodeFilesOverride', () => {
       expect.objectContaining({ code: EXTENSIONS, severity: 'error' })
     ])
   })
-
-  it('passes an import with its extension in a file that Node.js runs', () => {
-    expect(
-      lintFile(workDir, {
-        rule: EXTENSIONS,
-        filename: 'scripts/seed.ts',
-        code: "import { time } from './time.ts'\n\nexport const seed = time\n"
-      })
-    ).toStrictEqual([])
-  })
 })

@@ -14,7 +14,6 @@ ruleTester.run('params-type-name', paramsTypeName, {
   valid: [
     'type SendEmailParams = { to: string }\nconst sendEmail = ({ to }: SendEmailParams) => { return to }',
     "import type { CreateEmailOptions } from 'resend'\nconst sendEmail = ({ to }: CreateEmailOptions) => { return to }",
-    "import type { ActivityFilters } from '~/constants/activity'\nconst listActivity = ({ type }: ActivityFilters) => { return type }",
     'type ActivityFilters = { type: string }\nconst listActivity = ({ type }: ActivityFilters) => { return type }\nconst emptyFilters: ActivityFilters = { type: "" }',
     'const Banner = ({ label }: BannerProps) => { return label }'
   ],

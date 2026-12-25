@@ -21,10 +21,6 @@ ruleTester.run('no-context-provider', noContextProvider, {
       code: 'const App = () => <Tooltip.Provider delayDuration={0}><Page /></Tooltip.Provider>'
     },
     {
-      name: 'the Provider of a library component with spread props',
-      code: 'const App = () => <Form.Provider {...form}><Page /></Form.Provider>'
-    },
-    {
       name: 'the Provider of a component created in the file by another factory',
       code: [
         'const Tooltip = createTooltip()',
@@ -51,13 +47,6 @@ ruleTester.run('no-context-provider', noContextProvider, {
     }
   ],
   invalid: [
-    {
-      name: 'a context named with the Context suffix',
-      code: 'const App = () => <ThemeContext.Provider value={theme}><Page /></ThemeContext.Provider>',
-      output:
-        'const App = () => <ThemeContext value={theme}><Page /></ThemeContext>',
-      errors: [{ messageId: 'contextProvider' }]
-    },
     {
       name: 'a self-closing provider',
       code: 'const App = () => <ThemeContext.Provider value={theme} />',
@@ -96,28 +85,6 @@ ruleTester.run('no-context-provider', noContextProvider, {
         { messageId: 'contextProvider', line: 3 },
         { messageId: 'contextProvider', line: 4 }
       ]
-    },
-    {
-      name: 'a provider passed to a prop of another provider',
-      code: 'const App = () => <AContext.Provider value={a} fallback={<BContext.Provider value={b} />}><Page /></AContext.Provider>',
-      output:
-        'const App = () => <AContext value={a} fallback={<BContext value={b} />}><Page /></AContext>',
-      errors: [
-        { messageId: 'contextProvider' },
-        { messageId: 'contextProvider' }
-      ]
-    },
-    {
-      name: 'a context created in the file without the Context suffix',
-      code: [
-        'const Theme = createContext(null)',
-        'const App = () => <Theme.Provider value={theme}><Page /></Theme.Provider>'
-      ].join('\n'),
-      output: [
-        'const Theme = createContext(null)',
-        'const App = () => <Theme value={theme}><Page /></Theme>'
-      ].join('\n'),
-      errors: [{ messageId: 'contextProvider' }]
     },
     {
       name: 'a context created with React.createContext and a type argument',

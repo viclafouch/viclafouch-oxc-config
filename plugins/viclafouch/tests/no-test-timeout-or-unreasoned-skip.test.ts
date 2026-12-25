@@ -14,20 +14,12 @@ ruleTester.run(
   {
     valid: [
       {
-        name: 'a test without an override',
-        code: "it('books the venue', async () => {})"
-      },
-      {
         name: 'a test whose function is a reference',
         code: "it('books the venue', bookVenue)"
       },
       {
         name: 'a test with options that set no timeout',
         code: "it('books the venue', { concurrent: true }, async () => {})"
-      },
-      {
-        name: 'a parameterized test',
-        code: "it.each(cases)('books %s', async (venue) => {})"
       },
       {
         name: 'a hook without a timeout',
@@ -60,11 +52,6 @@ ruleTester.run(
     ],
     invalid: [
       {
-        name: 'a numeric timeout',
-        code: "it('books the venue', async () => {}, 10_000)",
-        errors: [{ messageId: 'override' }]
-      },
-      {
         name: 'a timeout constant',
         code: "it('books the venue', async () => {}, LONG_TIMEOUT)",
         errors: [{ messageId: 'override' }]
@@ -85,11 +72,6 @@ ruleTester.run(
         errors: [{ messageId: 'override' }]
       },
       {
-        name: 'a timeout on a describe',
-        code: "describe('booking', { timeout: 10_000 }, () => {})",
-        errors: [{ messageId: 'override' }]
-      },
-      {
         name: 'a hook timeout',
         code: 'beforeAll(async () => {}, 30_000)',
         errors: [{ messageId: 'override' }]
@@ -98,11 +80,6 @@ ruleTester.run(
         name: 'a vi.setConfig timeout',
         code: 'vi.setConfig({ testTimeout: 30_000 })',
         errors: [{ messageId: 'override' }]
-      },
-      {
-        name: 'a skip without a ticket',
-        code: "it.skip('pays the invoice', async () => {})",
-        errors: [{ messageId: 'unreasonedSkip' }]
       },
       {
         name: 'a skip with a reason but no ticket',

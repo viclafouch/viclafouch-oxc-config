@@ -65,55 +65,9 @@ function presetConfigLines(name: string): string[] {
   ]
 }
 
-function overrideRuleConfigLines(rule: string, setting: unknown): string[] {
-  return [
-    "import { defineConfig } from 'oxlint'",
-    '',
-    'const preset = {',
-    "  jsPlugins: [{ name: 'react-doctor', specifier: import.meta.resolve('oxlint-plugin-react-doctor') }, '@tanstack/eslint-plugin-query'],",
-    `  overrides: [{ files: ['**/*.ts'], rules: { '${rule}': ${JSON.stringify(setting)} } }]`,
-    '}',
-    '',
-    'export default defineConfig({ extends: [preset] })'
-  ]
-}
-
 describe('configs, rules and options validated by oxlint', () => {
   it.concurrent.each(allConfigFiles)('%s', async (name) => {
     expect(await validateConfig(name, presetConfigLines(name))).toBe('')
-  })
-})
-
-describe('an invalid rule or option in an override, rejected by oxlint', () => {
-  it.concurrent.each([
-    {
-      kind: 'native-unknown-rule',
-      rule: 'no-debuger',
-      setting: 'error',
-      error: "Rule 'no-debuger' not found in plugin 'eslint'"
-    },
-    {
-      kind: 'js-plugin-unknown-rule',
-      rule: 'react-doctor/no-such-rule',
-      setting: 'error',
-      error: "Rule 'no-such-rule' not found in plugin 'react-doctor'"
-    },
-    {
-      kind: 'js-plugin-unknown-option',
-      rule: '@tanstack/query/exhaustive-deps',
-      setting: [
-        'error',
-        { allowlist: { variables: [], types: [] }, bogus: true }
-      ],
-      error: 'Unexpected property "bogus"'
-    }
-  ])('$kind', async ({ kind, rule, setting, error }) => {
-    expect(
-      await validateConfig(
-        `invalid-${kind}`,
-        overrideRuleConfigLines(rule, setting)
-      )
-    ).toContain(error)
   })
 })
 

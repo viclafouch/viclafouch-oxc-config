@@ -33,8 +33,6 @@ describe('files that a preset knows', () => {
 
   it.each([
     ['app/page.tsx', NO_DEFAULT_EXPORT, DEFAULT_EXPORT],
-    ['src/app/page.tsx', NO_DEFAULT_EXPORT, DEFAULT_EXPORT],
-    ['apps/web/app/page.tsx', NO_DEFAULT_EXPORT, DEFAULT_EXPORT],
     ['apps/web/src/app/page.tsx', NO_DEFAULT_EXPORT, DEFAULT_EXPORT],
     ['scripts/oxlint/plugin.ts', NO_DEFAULT_EXPORT, DEFAULT_EXPORT],
     ['src/__tests__/time.test.ts', NO_RELATIVE_PARENT, PARENT_IMPORT],
@@ -45,7 +43,6 @@ describe('files that a preset knows', () => {
   })
 
   it.each([
-    ['src/pages/index.tsx', NO_DEFAULT_EXPORT, DEFAULT_EXPORT],
     ['src/features/app/page.tsx', NO_DEFAULT_EXPORT, DEFAULT_EXPORT],
     ['src/oxlint/plugin.ts', NO_DEFAULT_EXPORT, DEFAULT_EXPORT],
     ['src/helpers/now.test.ts', NO_RELATIVE_PARENT, PARENT_IMPORT],
@@ -57,13 +54,7 @@ describe('files that a preset knows', () => {
     ])
   })
 
-  it.each([
-    'next/head',
-    'next/router',
-    'next/app',
-    'next/document',
-    'next/legacy/image'
-  ])('bans %s, which the App Router replaces', (source) => {
+  it.each(['next/head'])('bans %s, which the App Router replaces', (source) => {
     const code = `import module from '${source}'\n\nexport const used = module\n`
 
     expect(

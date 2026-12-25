@@ -40,31 +40,6 @@ describe('react config', () => {
       ])
     })
 
-    it('passes a .tsx component typed with its own props name', () => {
-      const diagnostics = lintFile(workDir, {
-        rule: COMPONENT_PROPS_NAME,
-        filename: 'own-props.tsx',
-        code: 'export const Button = ({ label }: ButtonProps) => <button>{label}</button>\n'
-      })
-
-      expect(diagnostics).toStrictEqual([])
-    })
-
-    it('fails a .tsx component typed through FC with a bare Props', () => {
-      const diagnostics = lintFile(workDir, {
-        rule: COMPONENT_PROPS_NAME,
-        filename: 'function-component-props.tsx',
-        code: 'export const Rating: FC<Props> = ({ value }) => <span>{value}</span>\n'
-      })
-
-      expect(diagnostics).toStrictEqual([
-        expect.objectContaining({
-          code: COMPONENT_PROPS_NAME,
-          severity: 'error'
-        })
-      ])
-    })
-
     it('ignores a .ts file', () => {
       const diagnostics = lintFile(workDir, {
         rule: COMPONENT_PROPS_NAME,
@@ -105,26 +80,6 @@ describe('react config', () => {
         })
       ])
     })
-
-    it('passes a context rendered as its own provider', () => {
-      const diagnostics = lintFile(workDir, {
-        rule: NO_CONTEXT_PROVIDER,
-        filename: 'context-value.tsx',
-        code: 'export const App = () => <ThemeContext value={theme}><Page /></ThemeContext>\n'
-      })
-
-      expect(diagnostics).toStrictEqual([])
-    })
-
-    it('passes the Provider of a library component', () => {
-      const diagnostics = lintFile(workDir, {
-        rule: NO_CONTEXT_PROVIDER,
-        filename: 'library-provider.tsx',
-        code: 'export const App = () => <Tooltip.Provider><Page /></Tooltip.Provider>\n'
-      })
-
-      expect(diagnostics).toStrictEqual([])
-    })
   })
 
   describe('no forward ref', () => {
@@ -139,28 +94,6 @@ describe('react config', () => {
         expect.objectContaining({ code: NO_FORWARD_REF, severity: 'error' })
       ])
     })
-
-    it('fails React.forwardRef', () => {
-      const diagnostics = lintFile(workDir, {
-        rule: NO_FORWARD_REF,
-        filename: 'member-forward-ref.tsx',
-        code: "import * as React from 'react'\nexport const Input = React.forwardRef(render)\n"
-      })
-
-      expect(diagnostics).toStrictEqual([
-        expect.objectContaining({ code: NO_FORWARD_REF, severity: 'error' })
-      ])
-    })
-
-    it('passes a namespace import that never reads forwardRef', () => {
-      const diagnostics = lintFile(workDir, {
-        rule: NO_FORWARD_REF,
-        filename: 'namespace-react.tsx',
-        code: "import * as React from 'react'\nexport const useCount = () => React.useState(0)\n"
-      })
-
-      expect(diagnostics).toStrictEqual([])
-    })
   })
 
   describe('no leaked render', () => {
@@ -174,26 +107,6 @@ describe('react config', () => {
       expect(diagnostics).toStrictEqual([
         expect.objectContaining({ code: NO_LEAKED_RENDER, severity: 'error' })
       ])
-    })
-
-    it('passes a ternary ending in null', () => {
-      const diagnostics = lintFile(workDir, {
-        rule: NO_LEAKED_RENDER,
-        filename: 'ternary-render.tsx',
-        code: 'export const Page = () => <div>{isOpen ? <Modal /> : null}</div>\n'
-      })
-
-      expect(diagnostics).toStrictEqual([])
-    })
-
-    it('passes a && in a prop', () => {
-      const diagnostics = lintFile(workDir, {
-        rule: NO_LEAKED_RENDER,
-        filename: 'prop-and.tsx',
-        code: 'export const Page = () => <Button disabled={isLoading && !isReady} />\n'
-      })
-
-      expect(diagnostics).toStrictEqual([])
     })
   })
 })

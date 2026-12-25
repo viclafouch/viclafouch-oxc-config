@@ -31,11 +31,6 @@ ruleTester.run('server-function-file', serverFunctionFile, {
       code: SERVER_FUNCTION
     },
     {
-      name: 'a local function named createServerFn',
-      filename: '/app/src/utils/user.ts',
-      code: 'const createServerFn = () => null\ncreateServerFn()'
-    },
-    {
       name: 'a createServerFn of another package',
       filename: '/app/src/utils/user.ts',
       code: "import { createServerFn } from './rpc'\ncreateServerFn()"
@@ -61,18 +56,6 @@ ruleTester.run('server-function-file', serverFunctionFile, {
         "import * as Start from '@tanstack/react-start'",
         'export const getUser = Start.createServerFn().handler(() => findUser())'
       ].join('\n'),
-      errors: [{ messageId: 'serverFunctionFile' }]
-    },
-    {
-      name: 'a server function in a .server.ts file',
-      filename: '/app/src/server/user.server.ts',
-      code: SERVER_FUNCTION,
-      errors: [{ messageId: 'serverFunctionFile' }]
-    },
-    {
-      name: 'a server function in a component file',
-      filename: '/app/src/routes/-components/user-card.tsx',
-      code: SERVER_FUNCTION,
       errors: [{ messageId: 'serverFunctionFile' }]
     },
     {

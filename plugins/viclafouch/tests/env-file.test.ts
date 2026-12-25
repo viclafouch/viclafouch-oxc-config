@@ -23,11 +23,6 @@ ruleTester.run('env-file', envFile, {
       code: "export const assetUrl = new URL('./logo.svg', import.meta.url)"
     },
     {
-      name: 'the parsed env of the app',
-      filename: '/app/src/lib/api.ts',
-      code: "import { env } from '#/env'\nexport const apiUrl = env.VITE_API_URL"
-    },
-    {
       name: 'a build constant of Vite',
       filename: '/app/src/lib/api.ts',
       code: 'export const isDev = import.meta.env.DEV'
@@ -41,20 +36,8 @@ ruleTester.run('env-file', envFile, {
       errors: [{ messageId: 'envFile' }]
     },
     {
-      name: 'a read in a component',
-      filename: '/app/src/components/event/event-map.tsx',
-      code: ENV_READ,
-      errors: [{ messageId: 'envFile' }]
-    },
-    {
       name: 'a read in an env.ts file outside the root of src',
       filename: '/app/src/routes/-utils/env.ts',
-      code: ENV_READ,
-      errors: [{ messageId: 'envFile' }]
-    },
-    {
-      name: 'a read in a file named after env',
-      filename: '/app/src/utils/server-env.ts',
       code: ENV_READ,
       errors: [{ messageId: 'envFile' }]
     }

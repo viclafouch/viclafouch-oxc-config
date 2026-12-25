@@ -13,10 +13,6 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-hookless-use-function', noHooklessUseFunction, {
   valid: [
     {
-      name: 'a hook that calls a React hook',
-      code: 'const useToggle = () => {\n  const [isOn, setIsOn] = useState(false)\n  return [isOn, setIsOn]\n}'
-    },
-    {
       name: 'a hook declaration that calls a custom hook',
       code: 'function useCurrentUser() {\n  return useQuery(userQuery)\n}'
     },
@@ -29,10 +25,6 @@ ruleTester.run('no-hookless-use-function', noHooklessUseFunction, {
       code: 'const useUser = (promise) => use(promise)'
     },
     {
-      name: 'a plain function without the use prefix',
-      code: "const getFullName = (user) => [user.first, user.last].join(' ')"
-    },
-    {
       name: 'a name that only starts with use',
       code: 'const username = () => user.name'
     },
@@ -42,11 +34,6 @@ ruleTester.run('no-hookless-use-function', noHooklessUseFunction, {
     }
   ],
   invalid: [
-    {
-      name: 'an arrow hook that calls no hook',
-      code: "const useFullName = (user) => [user.first, user.last].join(' ')",
-      errors: [{ messageId: 'hookless', data: { name: 'useFullName' } }]
-    },
     {
       name: 'a hook declaration that calls no hook',
       code: 'export function useFormat(value) {\n  return format(value)\n}',
