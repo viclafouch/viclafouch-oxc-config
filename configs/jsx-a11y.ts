@@ -11,17 +11,10 @@ import type { OxlintConfig } from 'oxlint'
  */
 export default {
   plugins: ['jsx-a11y'],
-  settings: {
-    'jsx-a11y': {
-      attributes: {},
-      components: {},
-      polymorphicPropName: ''
-    }
-  },
   rules: {
     // Enforce alt text for elements that require it
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/alt-text.md
-    'jsx-a11y/alt-text': ['error', { 'input[type="image"]': [] }],
+    'jsx-a11y/alt-text': 'error',
 
     // Enforce anchors have content
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/anchor-has-content.md
@@ -29,10 +22,7 @@ export default {
 
     // Enforce valid anchor elements
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/anchor-is-valid.md
-    'jsx-a11y/anchor-is-valid': [
-      'error',
-      { aspects: ['noHref', 'invalidHref', 'preferButton'] }
-    ],
+    'jsx-a11y/anchor-is-valid': 'error',
 
     // Enforce aria-activedescendant has tabindex
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/aria-activedescendant-has-tabindex.md
@@ -60,7 +50,7 @@ export default {
 
     // Enforce heading has content
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/heading-has-content.md
-    'jsx-a11y/heading-has-content': ['error', { components: [] }],
+    'jsx-a11y/heading-has-content': 'error',
 
     // Enforce html element has lang
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/html-has-lang.md
@@ -96,18 +86,15 @@ export default {
 
     // Enforce no distracting elements
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/no-distracting-elements.md
-    'jsx-a11y/no-distracting-elements': [
-      'error',
-      { elements: ['marquee', 'blink'] }
-    ],
+    'jsx-a11y/no-distracting-elements': 'error',
 
     // Enforce redundant roles are not used
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/no-redundant-roles.md
     'jsx-a11y/no-redundant-roles': 'error',
 
-    // Enforce non-interactive elements have no role
+    // Require a role on a div or a span that handles a click or a key
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/no-static-element-interactions.md
-    'jsx-a11y/no-static-element-interactions': ['error', { handlers: [] }],
+    'jsx-a11y/no-static-element-interactions': 'error',
 
     // Enforce role attribute has required ARIA props
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/role-has-required-aria-props.md
@@ -139,22 +126,7 @@ export default {
 
     // Disallow adding interactive roles to non-interactive elements
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/no-noninteractive-element-to-interactive-role.md
-    'jsx-a11y/no-noninteractive-element-to-interactive-role': [
-      'error',
-      {
-        ul: ['menu', 'menubar', 'radiogroup', 'tablist', 'tree', 'treegrid'],
-        ol: ['menu', 'menubar', 'radiogroup', 'tablist', 'tree', 'treegrid'],
-        li: [
-          'menuitem',
-          'menuitemcheckbox',
-          'menuitemradio',
-          'row',
-          'tab',
-          'treeitem'
-        ],
-        fieldset: ['radiogroup', 'presentation']
-      }
-    ],
+    'jsx-a11y/no-noninteractive-element-to-interactive-role': 'error',
 
     // Disallow adding non-interactive roles to interactive elements
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/no-interactive-element-to-noninteractive-role.md
@@ -162,12 +134,7 @@ export default {
 
     // Disallow event handlers on non-interactive elements without a role
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/no-noninteractive-element-interactions.md
-    'jsx-a11y/no-noninteractive-element-interactions': [
-      'error',
-      {
-        handlers: []
-      }
-    ],
+    'jsx-a11y/no-noninteractive-element-interactions': 'error',
 
     // Require interactive controls to have an accessible label
     // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/control-has-associated-label.md

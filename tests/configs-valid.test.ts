@@ -66,7 +66,7 @@ function presetConfigLines(name: string): string[] {
 }
 
 describe('configs, rules and options validated by oxlint', () => {
-  it.concurrent.each(allConfigFiles)('%s', async (name) => {
+  it.each(allConfigFiles)('%s', async (name) => {
     expect(await validateConfig(name, presetConfigLines(name))).toBe('')
   })
 })
@@ -76,13 +76,10 @@ describe('presets after typescript', () => {
     return name !== 'typescript'
   })
 
-  it.concurrent.each(presets)(
-    '%s leaves categories to typescript',
-    async (name) => {
-      const preset = import(`../configs/${name}.ts`)
+  it.each(presets)('%s leaves categories to typescript', async (name) => {
+    const preset = import(`../configs/${name}.ts`)
 
-      await expect(preset).resolves.toHaveProperty('default')
-      await expect(preset).resolves.not.toHaveProperty('default.categories')
-    }
-  )
+    await expect(preset).resolves.toHaveProperty('default')
+    await expect(preset).resolves.not.toHaveProperty('default.categories')
+  })
 })

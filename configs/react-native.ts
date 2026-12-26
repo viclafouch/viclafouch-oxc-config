@@ -12,9 +12,6 @@ import { APP_ROUTE_FILES } from './globs/index.ts'
  */
 export default {
   jsPlugins: ['eslint-plugin-react-native'],
-  globals: {
-    __DEV__: 'readonly'
-  },
   rules: {
     // Detect unused StyleSheet rules in React Native
     // https://github.com/Intellicode/eslint-plugin-react-native/blob/master/docs/rules/no-unused-styles.md
@@ -22,13 +19,7 @@ export default {
 
     // Enforce using platform-specific filenames when necessary
     // https://github.com/Intellicode/eslint-plugin-react-native/blob/master/docs/rules/split-platform-components.md
-    'react-native/split-platform-components': [
-      'error',
-      {
-        androidPathRegex: '\\.android\\.[jt]sx?$',
-        iosPathRegex: '\\.ios\\.[jt]sx?$'
-      }
-    ],
+    'react-native/split-platform-components': 'error',
 
     // Detect inline styles in components
     // https://github.com/Intellicode/eslint-plugin-react-native/blob/master/docs/rules/no-inline-styles.md

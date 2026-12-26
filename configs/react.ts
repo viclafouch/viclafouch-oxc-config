@@ -23,13 +23,6 @@ const restrictedComponentTypes = {
 export default {
   plugins: ['react'],
   jsPlugins: [VICLAFOUCH_PLUGIN, REACT_DOCTOR_PLUGIN],
-  settings: {
-    react: {
-      componentWrapperFunctions: [],
-      formComponents: [],
-      linkComponents: []
-    }
-  },
   rules: {
     // Enforce boolean attributes notation in JSX
     // https://oxc.rs/docs/guide/usage/linter/rules/react/jsx-boolean-value.md
@@ -67,9 +60,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/react/jsx-no-target-blank.md
     'react/jsx-no-target-blank': 'error',
 
-    // Only .jsx files may have JSX (overridden to .tsx for TS files)
+    // Only a .tsx file may have JSX
     // https://oxc.rs/docs/guide/usage/linter/rules/react/jsx-filename-extension.md
-    'react/jsx-filename-extension': ['error', { extensions: ['.jsx'] }],
+    'react/jsx-filename-extension': ['error', { extensions: ['.tsx'] }],
 
     // Prevent accidental JS comments from being injected into JSX as text
     // https://oxc.rs/docs/guide/usage/linter/rules/react/jsx-no-comment-textnodes.md
@@ -511,13 +504,6 @@ export default {
     'react/require-render-return': 'off'
   },
   overrides: [
-    {
-      // JSX in .tsx files instead of .jsx
-      files: ['**/*.ts', '**/*.tsx'],
-      rules: {
-        'react/jsx-filename-extension': ['error', { extensions: ['.tsx'] }]
-      }
-    },
     {
       files: ['**/*.tsx'],
       rules: {
