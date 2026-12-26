@@ -5,7 +5,7 @@ import typescript from './configs/typescript.ts'
 import vitest from './configs/vitest.ts'
 
 export default defineConfig({
-  extends: [typescript, imports, vitest],
+  extends: [typescript, vitest, imports],
   overrides: [
     createNodeFilesOverride(['*.config.ts', 'configs/**', 'formatting/**']),
     {

@@ -1,6 +1,6 @@
 {
   "name": "@viclafouch/oxc-config",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "description": "Oxlint and Oxfmt configuration for modern TypeScript, React, Next.js, TanStack Start, and React Native projects.",
   "keywords": [
     "config",
@@ -45,12 +45,12 @@
   "scripts": {
     "build": "tsdown",
     "check": "pnpm run build && pnpm run --no-bail \"/^(typecheck|lint|format:check|fallow)$/\" && pnpm run test",
-    "typecheck": "tsrs --noEmit",
+    "typecheck": "tsrs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix && oxfmt",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "fallow": "fallow && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security",
+    "fallow": "fallow && fallow health --css && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security",
     "test": "vitest run",
     "prepublishOnly": "pnpm run check",
     "bump": "pnpm version minor",
@@ -58,34 +58,35 @@
   },
   "dependencies": {
     "@oxlint/plugins": "~1.99.0",
-    "oxlint-plugin-react-doctor": "^0.9.22"
+    "oxlint-plugin-react-doctor": "^0.9.23"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@inlang/paraglide-js": "^2.29.3",
-    "@tanstack/eslint-plugin-query": "^5.104.3",
-    "@tanstack/eslint-plugin-router": "^1.162.0",
+    "@tanstack/eslint-plugin-query": "^5.108.9",
+    "@tanstack/eslint-plugin-router": "^1.163.1",
     "@types/node": "^26.6.12",
     "@viclafouch/fallow-config": "^1.1.0",
-    "eslint-plugin-playwright": "^2.12.1",
+    "@viclafouch/tsconfig": "^1.1.0",
+    "eslint-plugin-playwright": "^2.12.3",
     "eslint-plugin-react-native": "^5.0.0",
     "eslint-plugin-storybook": "^11.1.0",
-    "eslint-plugin-testing-library": "^7.16.2",
-    "eslint-plugin-turbo": "^2.11.10",
+    "eslint-plugin-testing-library": "^7.16.3",
+    "eslint-plugin-turbo": "^2.11.17",
     "fallow": "~4.0.1",
     "lefthook": "^2.3.3",
     "oxfmt": "~0.84.0",
     "oxlint": "~1.99.0",
     "publint": "^0.3.25",
-    "tsdown": "^0.23.11",
+    "tsdown": "^0.23.12",
     "tsrs": "^7.1.0",
     "unplugin-unused": "^0.6.0",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@inlang/paraglide-js": ">= 2.29",
     "@tanstack/eslint-plugin-query": ">= 5",
-    "@tanstack/eslint-plugin-router": ">= 1.162",
+    "@tanstack/eslint-plugin-router": ">= 1.163",
     "eslint-plugin-playwright": ">= 2",
     "eslint-plugin-react-native": ">= 5",
     "eslint-plugin-storybook": ">= 11.1",
@@ -127,7 +128,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.30.1",
+      "version": "12.31.0",
       "onFail": "download"
     }
   },
