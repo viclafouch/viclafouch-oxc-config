@@ -20,7 +20,10 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    | React Router or Vite React | `typescript`, `react`, `hooks`, `jsxA11y`, `imports`                  |
    | TanStack Start             | `typescript`, `react`, `hooks`, `jsxA11y`, `tanstackStart`, `imports` |
    | React Native               | `typescript`, `react`, `hooks`, `reactNative`, `imports`              |
-   | Node.js or a library       | `typescript`, `imports`                                               |
+   | A library, with a bundler  | `typescript`, `imports`                                               |
+   | Node.js, with no bundler   | `typescript`, `imports`, `node`                                       |
+
+   `node` requires the full file name on each import, which Node.js needs to run TypeScript.
 
    Add the config of each tool that the project uses, before `imports`:
 
@@ -67,6 +70,8 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    })
    ```
 
+   `createTerminalFilesOverride` takes the files that write to the terminal, and allows `console` there. A `scripts/` folder outside `src/` needs nothing.
+
    Say why above each rule, override and ignored path that you add: `viclafouch/require-config-reason` refuses one without its comment.
    Change `max-lines` or `viclafouch/comment-policy` in an override: the presets set them by file, which beats a top-level rule.
 
@@ -98,8 +103,8 @@ Oxlint and oxfmt configuration for my TypeScript projects.
      ...oxfmtConfig,
      ignorePatterns: [
        ...oxfmtConfig.ignorePatterns,
-       // Written by TanStack Router
-       'src/routeTree.gen.ts'
+       // Written by Prisma
+       'src/generated/**'
      ]
    })
    ```
@@ -109,7 +114,7 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    ```json
    {
      "scripts": {
-       "typecheck": "tsrs --noEmit",
+       "typecheck": "tsrs",
        "lint": "oxlint",
        "lint:fix": "oxlint --fix && oxfmt",
        "format": "oxfmt",

@@ -23,3 +23,23 @@ export function createNodeFilesOverride(files: OxlintOverride['files']) {
     }
   } satisfies OxlintOverride
 }
+
+/**
+ * Allows `console` in the files that talk to the person who runs them.
+ * The `typescript` preset already covers a `scripts/` folder outside `src/`.
+ *
+ * @example
+ * ```ts
+ * overrides: [createTerminalFilesOverride(['tasks/**'])]
+ * ```
+ *
+ * @see https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-console.md
+ */
+export function createTerminalFilesOverride(files: OxlintOverride['files']) {
+  return {
+    files,
+    rules: {
+      'no-console': 'off'
+    }
+  } satisfies OxlintOverride
+}

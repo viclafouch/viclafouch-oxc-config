@@ -20,8 +20,8 @@ import type { OxfmtConfig } from 'oxfmt'
  *   ...oxfmtConfig,
  *   ignorePatterns: [
  *     ...oxfmtConfig.ignorePatterns,
- *     // Written by TanStack Router
- *     'src/routeTree.gen.ts'
+ *     // Written by Prisma
+ *     'src/generated/**'
  *   ]
  * })
  * ```
@@ -31,8 +31,12 @@ export const oxfmtConfig = {
   singleQuote: true,
   printWidth: 80,
   trailingComma: 'none',
-  // Oxfmt pads each table cell to the widest one: a long link stretches every line, and one edited cell rewrites the whole table
-  ignorePatterns: ['**/*.{md,mdx}'],
+  ignorePatterns: [
+    // Oxfmt pads each table cell to the widest one: a long link stretches every line, and one edited cell rewrites the whole table
+    '**/*.{md,mdx}',
+    // Written by TanStack Router
+    '**/routeTree.gen.ts'
+  ],
   sortImports: {
     newlinesBetween: false,
     customGroups: [

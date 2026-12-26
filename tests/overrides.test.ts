@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createLintWorkDir, lintFile } from './lint-file'
 
 const EXTENSIONS = 'import(extensions)'
+const NO_CONSOLE = 'eslint(no-console)'
 
 describe('createNodeFilesOverride', () => {
   let workDir: string
@@ -31,5 +32,33 @@ describe('createNodeFilesOverride', () => {
     ).toStrictEqual([
       expect.objectContaining({ code: EXTENSIONS, severity: 'error' })
     ])
+  })
+})
+
+describe('createTerminalFilesOverride', () => {
+  let workDir: string
+
+  beforeAll(() => {
+    workDir = createLintWorkDir('terminal-files', [
+      "import { defineConfig } from 'oxlint'",
+      "import typescript from '../configs/typescript.ts'",
+      "import { createTerminalFilesOverride } from '../configs/overrides/index.ts'",
+      '',
+      "export default defineConfig({ extends: [typescript], overrides: [createTerminalFilesOverride(['tasks/**'])] })"
+    ])
+  })
+
+  afterAll(() => {
+    rmSync(workDir, { recursive: true, force: true })
+  })
+
+  it('passes a console.log in a file that talks to a terminal', () => {
+    expect(
+      lintFile(workDir, {
+        rule: NO_CONSOLE,
+        filename: 'tasks/seed.ts',
+        code: "console.log('ready')\n"
+      })
+    ).toStrictEqual([])
   })
 })

@@ -1,6 +1,7 @@
 import type { OxlintConfig } from 'oxlint'
 import {
   CONFIG_PACKAGE_FILES,
+  DECLARATION_FILES,
   E2E_FILES,
   ENVIRONMENT_FILES,
   OXC_CONFIG_FILES,
@@ -155,7 +156,7 @@ export default {
 
     // Disallow fallthrough of case statements
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-fallthrough.md
-    'no-fallthrough': ['error', { commentPattern: 'falls?\\s?through' }],
+    'no-fallthrough': 'error',
 
     // Disallow reassignments of native objects or read-only globals
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-global-assign.md
@@ -163,7 +164,7 @@ export default {
 
     // Disallow implicit type conversions
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-implicit-coercion.md
-    'no-implicit-coercion': ['error', { allow: [] }],
+    'no-implicit-coercion': 'error',
 
     // The compiler already reports it: Disallow reassigning function declarations
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-func-assign.md
@@ -215,16 +216,7 @@ export default {
 
     // Disallow reassignment of function parameters
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-param-reassign.md
-    'no-param-reassign': [
-      'error',
-      {
-        ignorePropertyModificationsForRegex: [
-          'draft',
-          'context2D',
-          'canvasElement'
-        ]
-      }
-    ],
+    'no-param-reassign': 'error',
 
     // Disallow use of assignment in return statement
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-return-assign.md
@@ -348,11 +340,7 @@ export default {
 
     // Enforce shorthand syntax for object properties and methods
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/object-shorthand.md
-    'object-shorthand': [
-      'error',
-      'always',
-      { avoidQuotes: true, methodsIgnorePattern: '' }
-    ],
+    'object-shorthand': ['error', 'always', { avoidQuotes: true }],
 
     // Always require braces around arrow function bodies for readability
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/arrow-body-style.md
@@ -435,10 +423,7 @@ export default {
 
     // Suggest using const for variables that are never modified after declared
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-const.md
-    'prefer-const': [
-      'error',
-      { destructuring: 'any', ignoreReadBeforeAssign: true }
-    ],
+    'prefer-const': ['error', { ignoreReadBeforeAssign: true }],
 
     // Prefer destructuring from objects (array disabled: [, x] and ;[x] patterns are unreadable)
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-destructuring.md
@@ -488,7 +473,7 @@ export default {
 
     // Disallow use of constant expressions in conditions
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-constant-condition.md
-    'no-constant-condition': ['error', { checkLoops: 'allExceptWhileTrue' }],
+    'no-constant-condition': 'error',
 
     // Disallow use of debugger
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-debugger.md
@@ -896,7 +881,7 @@ export default {
 
     // Enforce the name `error` in catch clauses
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/catch-error-name.md
-    'unicorn/catch-error-name': ['error', { ignore: [] }],
+    'unicorn/catch-error-name': 'error',
 
     // Prefer .slice() over .substring() and .substr()
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-string-slice.md
@@ -1024,13 +1009,12 @@ export default {
     'no-unused-expressions': 'error',
 
     // Disallow unused variables. A using declaration is used by its disposal
+    // Oxlint drops its own `^_` pattern as soon as the rule has an option
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unused-vars.md
     'no-unused-vars': [
       'error',
       {
-        vars: 'all',
         ignoreUsingDeclarations: true,
-        args: 'after-used',
         caughtErrors: 'none',
         argsIgnorePattern: '^_',
         ignoreRestSiblings: true
@@ -1046,16 +1030,14 @@ export default {
     'typescript/ban-ts-comment': [
       'error',
       {
-        'ts-expect-error': 'allow-with-description',
         'ts-ignore': 'allow-with-description',
-        'ts-nocheck': 'allow-with-description',
-        'ts-check': false
+        'ts-nocheck': 'allow-with-description'
       }
     ],
 
     // Require consistently using T[] instead of Array<T>
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/array-type.md
-    'typescript/array-type': ['error', { readonly: 'array' }],
+    'typescript/array-type': 'error',
 
     // Enforce type definitions to consistently use type instead of interface
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-type-definitions.md
@@ -1113,7 +1095,7 @@ export default {
 
     // Disallow require() imports in TypeScript (use ESM imports)
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-require-imports.md
-    'typescript/no-require-imports': ['error', { allow: [] }],
+    'typescript/no-require-imports': 'error',
 
     // Require class properties that are never reassigned to be readonly
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-readonly.md
@@ -1232,7 +1214,7 @@ export default {
 
     // Enforce module.exports over exports in the few remaining .cjs files
     // https://oxc.rs/docs/guide/usage/linter/rules/node/exports-style.md
-    'node/exports-style': ['error', 'module.exports'],
+    'node/exports-style': 'error',
 
     // Rationale is require(esm) compatibility: moot in an ESM-only, bundled codebase
     // https://oxc.rs/docs/guide/usage/linter/rules/node/no-top-level-await.md
@@ -1248,10 +1230,7 @@ export default {
 
     // Enforce resolve/reject parameter names in new Promise()
     // https://oxc.rs/docs/guide/usage/linter/rules/promise/param-names.md
-    'promise/param-names': [
-      'error',
-      { resolvePattern: '^_?resolve$', rejectPattern: '^_?reject$' }
-    ],
+    'promise/param-names': 'error',
 
     // Disallow nested promise chains (use async/await or flat chaining)
     // https://oxc.rs/docs/guide/usage/linter/rules/promise/no-nesting.md
@@ -1376,9 +1355,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/escape-case.md
     'unicorn/escape-case': 'error',
 
-    // Enforce lowercase prefix in number literals (0xff not 0XFF)
+    // Enforce uppercase digits in a hexadecimal literal: oxfmt owns the case of a literal, and writes 0xff
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/number-literal-case.md
-    'unicorn/number-literal-case': 'error',
+    'unicorn/number-literal-case': 'off',
 
     // Detect useless case before default in switch
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-useless-switch-case.md
@@ -1622,7 +1601,6 @@ export default {
     'typescript/consistent-type-assertions': [
       'error',
       {
-        assertionStyle: 'as',
         objectLiteralTypeAssertions: 'allow-as-parameter',
         arrayLiteralTypeAssertions: 'allow-as-parameter'
       }
@@ -1674,7 +1652,7 @@ export default {
 
     // Enforce type argument on constructor call, not annotation
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-generic-constructors.md
-    'typescript/consistent-generic-constructors': ['error', 'constructor'],
+    'typescript/consistent-generic-constructors': 'error',
 
     // Prefer for-of when index is only used for element access
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-for-of.md
@@ -2203,6 +2181,14 @@ export default {
     'typescript/unbound-method': 'error'
   },
   overrides: [
+    {
+      // An interface merges with the one that a library declares, and a type cannot
+      // https://www.typescriptlang.org/docs/handbook/declaration-merging.html
+      files: [...DECLARATION_FILES],
+      rules: {
+        'typescript/consistent-type-definitions': 'off'
+      }
+    },
     {
       // A test file lists its cases one after the other, so it grows longer than a module
       files: [...TEST_FILES, ...E2E_FILES],
