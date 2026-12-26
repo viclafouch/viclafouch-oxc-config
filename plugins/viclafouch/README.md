@@ -441,8 +441,6 @@ return <h1>{videoQuery.data.title}</h1>
 
 In `oxlint.config.ts`, `oxfmt.config.ts` and `packages/oxlint-config/`, a comment on the line above says why the project adds a rule, an override or an ignored path to the shared config. One comment covers a whole override, or a whole `ignorePatterns` list.
 
-An exception that covers one line of code goes there instead, in an `oxlint-disable-next-line`: Oxlint reports a directive that no longer hides anything, and never an override.
-
 ```ts
 // Fails
 rules: {
