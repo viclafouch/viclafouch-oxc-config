@@ -12,6 +12,7 @@ My own lint config, for any of my projects: no other user to protect. Every proj
 - A rejected rule is `'off'`, with its one-line comment and its doc URL, so the next interview skips it.
 - Add a rule through an interview, one rule at a time: the rule, the code it catches with its fix, your recommendation, then the user's call.
 - A new convention looks for its rule in this order: a native oxlint rule, a rule of a JS plugin that a preset loads, a rule of a new JS plugin, then a `viclafouch` rule.
+- An exception for one line of code is an `oxlint-disable-next-line` with its reason. A consumer keeps an override for what covers several files, under its reason: `viclafouch/require-config-reason` holds it.
 - The same local override or local rule in two consumers is a defect of a preset: move it here.
 
 ## Build

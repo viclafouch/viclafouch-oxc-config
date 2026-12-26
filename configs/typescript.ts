@@ -1,5 +1,13 @@
 import type { OxlintConfig } from 'oxlint'
-import { ENVIRONMENT_FILES, TERMINAL_FILES } from './globs/index.ts'
+import {
+  CONFIG_PACKAGE_FILES,
+  E2E_FILES,
+  ENVIRONMENT_FILES,
+  OXC_CONFIG_FILES,
+  TERMINAL_FILES,
+  TEST_FILES,
+  TOOL_CONFIG_FILES
+} from './globs/index.ts'
 import { VICLAFOUCH_PLUGIN } from './js-plugins/index.ts'
 
 /**
@@ -1872,9 +1880,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/init-declarations.md
     'init-declarations': 'error',
 
-    // Keep each file under 700 lines
+    // Keep each module under 400 lines, and each test file under 700, below
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/max-lines.md
-    'max-lines': ['error', { max: 700 }],
+    'max-lines': ['error', { max: 400 }],
 
     // Too low at 10 statements: complexity covers the real risk
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/max-statements.md
@@ -2195,6 +2203,28 @@ export default {
     'typescript/unbound-method': 'error'
   },
   overrides: [
+    {
+      // A test file lists its cases one after the other, so it grows longer than a module
+      files: [...TEST_FILES, ...E2E_FILES],
+      rules: {
+        'max-lines': ['error', { max: 700 }]
+      }
+    },
+    {
+      // No name can say why a tool is set up this way, so a config file takes comments. A disable for the whole file stays refused
+      files: [...TOOL_CONFIG_FILES, ...CONFIG_PACKAGE_FILES],
+      rules: {
+        'viclafouch/comment-policy': ['error', { allowComments: true }]
+      }
+    },
+    {
+      files: [...OXC_CONFIG_FILES],
+      rules: {
+        // Say why above each rule, override and ignored path that a project adds to the presets
+        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#require-config-reason
+        'viclafouch/require-config-reason': 'error'
+      }
+    },
     {
       // A script talks to the person who runs it. A src/scripts folder holds code of the app
       files: [...TERMINAL_FILES],

@@ -24,6 +24,7 @@ The `viclafouch` plugin holds the frontend conventions that no native oxlint rul
 | `no-javascript`                      | `typescript`    | All files           |
 | `no-known-value-widening`            | `typescript`    | All files           |
 | `no-leaked-render`                   | `react`         | All files, with JSX |
+| `no-link-as-button`                  | `react`         | All files, with JSX |
 | `no-module-store`                    | `tanstackStart` | All files           |
 | `no-noop-subscribe`                  | `hooks`         | All files           |
 | `no-real-time-wait-in-tests`         | `vitest`        | Test files          |
@@ -33,6 +34,7 @@ The `viclafouch` plugin holds the frontend conventions that no native oxlint rul
 | `optional-last`                      | `typescript`    | All files           |
 | `params-type-name`                   | `typescript`    | All files           |
 | `query-naming`                       | `tanstackQuery` | All files           |
+| `require-config-reason`              | `typescript`    | Oxc config files    |
 | `require-suppression-reason`         | `typescript`    | All files           |
 | `server-function-file`               | `tanstackStart` | All files           |
 
@@ -83,6 +85,8 @@ const [isVisible, setIsVisible] = React.useState(false)
 ## comment-policy
 
 The code ships zero comments: the naming carries the intent. The rule accepts the tool directives, such as `@ts-expect-error`, `/// <reference>`, a shebang and `oxlint-disable-next-line`. A directive disables a rule on one line, never on a whole file, except `no-console`. `require-suppression-reason` asks the reason of each directive.
+
+A config file takes comments, through the `allowComments` option that the `typescript` config sets on `*.config.ts`, `.storybook/` and `packages/*-config/`: no name can say why a tool is set up this way. A disable for the whole file stays refused there.
 
 ```ts
 // Fails
@@ -288,6 +292,18 @@ A component renders a condition with a ternary that ends in `: null`, never with
 <p>{count > 0 ? <Badge count={count} /> : null}</p>
 ```
 
+## no-link-as-button
+
+A link that looks like a button stays a link. A button that renders an `<a>` or a `<Link>` with `nativeButton={false}` gives it the `button` role, so a screen reader announces a button.
+
+```tsx
+// Fails
+<Button nativeButton={false} render={<Link to="/settings" />}>Settings</Button>
+
+// Passes
+<Link to="/settings" className={buttonVariants()}>Settings</Link>
+```
+
 ## no-module-store
 
 A TanStack store lives inside the React tree: at module scope, the server shares it between the requests it renders.
@@ -419,6 +435,25 @@ const videoQuery = useSuspenseQuery(videoQueryOptions(id))
 const saveMutation = useMutation(saveVideoMutationOptions())
 
 return <h1>{videoQuery.data.title}</h1>
+```
+
+## require-config-reason
+
+In `oxlint.config.ts`, `oxfmt.config.ts` and `packages/oxlint-config/`, a comment on the line above says why the project adds a rule, an override or an ignored path to the shared config. One comment covers a whole override, or a whole `ignorePatterns` list.
+
+An exception that covers one line of code goes there instead, in an `oxlint-disable-next-line`: Oxlint reports a directive that no longer hides anything, and never an override.
+
+```ts
+// Fails
+rules: {
+  'viclafouch/app-folders': 'off'
+}
+
+// Passes
+rules: {
+  // The folders of src/ are older than the rule: helpers, emails, db
+  'viclafouch/app-folders': 'off'
+}
 ```
 
 ## require-suppression-reason

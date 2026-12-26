@@ -16,6 +16,7 @@ import { noHooklessUseFunction } from './rules/no-hookless-use-function'
 import { noJavascript } from './rules/no-javascript'
 import { noKnownValueWidening } from './rules/no-known-value-widening'
 import { noLeakedRender } from './rules/no-leaked-render'
+import { noLinkAsButton } from './rules/no-link-as-button'
 import { noModuleStore } from './rules/no-module-store'
 import { noNoopSubscribe } from './rules/no-noop-subscribe'
 import { noRealTimeWaitInTests } from './rules/no-real-time-wait-in-tests'
@@ -25,6 +26,7 @@ import { noWallClockInTests } from './rules/no-wall-clock-in-tests'
 import { optionalLast } from './rules/optional-last'
 import { paramsTypeName } from './rules/params-type-name'
 import { queryNaming } from './rules/query-naming'
+import { requireConfigReason } from './rules/require-config-reason'
 import { requireSuppressionReason } from './rules/require-suppression-reason'
 import { serverFunctionFile } from './rules/server-function-file'
 
@@ -48,6 +50,7 @@ export default definePlugin({
     'no-javascript': noJavascript,
     'no-known-value-widening': noKnownValueWidening,
     'no-leaked-render': noLeakedRender,
+    'no-link-as-button': noLinkAsButton,
     'no-module-store': noModuleStore,
     'no-noop-subscribe': noNoopSubscribe,
     'no-real-time-wait-in-tests': noRealTimeWaitInTests,
@@ -57,6 +60,7 @@ export default definePlugin({
     'optional-last': optionalLast,
     'params-type-name': paramsTypeName,
     'query-naming': queryNaming,
+    'require-config-reason': requireConfigReason,
     'require-suppression-reason': requireSuppressionReason,
     'server-function-file': serverFunctionFile
   }

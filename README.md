@@ -67,6 +67,21 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    })
    ```
 
+   Say why above each rule, override and ignored path that you add: `viclafouch/require-config-reason` refuses one without its comment.
+   Change `max-lines` or `viclafouch/comment-policy` in an override: the presets set them by file, which beats a top-level rule.
+
+   ```typescript
+   export default defineConfig({
+     overrides: [
+       {
+         // React Email reads the default export of each email
+         files: ['src/emails/*.tsx'],
+         rules: { 'import/no-default-export': 'off' }
+       }
+     ]
+   })
+   ```
+
 5. Create `oxfmt.config.ts`:
 
    ```typescript
@@ -74,6 +89,19 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    import { oxfmtConfig } from '@viclafouch/oxc-config/formatting'
 
    export default defineConfig(oxfmtConfig)
+   ```
+
+   Your own `ignorePatterns` replaces the shared one, so spread it first:
+
+   ```typescript
+   export default defineConfig({
+     ...oxfmtConfig,
+     ignorePatterns: [
+       ...oxfmtConfig.ignorePatterns,
+       // Written by TanStack Router
+       'src/routeTree.gen.ts'
+     ]
+   })
    ```
 
 6. Add the scripts to `package.json`:
