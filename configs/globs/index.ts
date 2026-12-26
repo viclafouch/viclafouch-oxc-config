@@ -7,6 +7,16 @@ export const TOOL_CONFIG_FILES = [
   '**/.storybook/**'
 ] as const satisfies readonly string[]
 
+// A package of a monorepo that holds a shared config, such as packages/oxlint-config
+export const CONFIG_PACKAGE_FILES = [
+  '**/packages/*-config/**'
+] as const satisfies readonly string[]
+
+export const OXC_CONFIG_FILES = [
+  '**/{oxlint,oxfmt}.config.{ts,mts}',
+  '**/packages/oxlint-config/**'
+] as const satisfies readonly string[]
+
 export const STORY_FILES = [
   '**/*.stories.{ts,tsx}'
 ] as const satisfies readonly string[]

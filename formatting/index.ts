@@ -16,7 +16,14 @@ import type { OxfmtConfig } from 'oxfmt'
  * With overrides:
  *
  * ```ts
- * export default defineConfig({ ...oxfmtConfig, printWidth: 100 })
+ * export default defineConfig({
+ *   ...oxfmtConfig,
+ *   ignorePatterns: [
+ *     ...oxfmtConfig.ignorePatterns,
+ *     // Written by TanStack Router
+ *     'src/routeTree.gen.ts'
+ *   ]
+ * })
  * ```
  */
 export const oxfmtConfig = {
@@ -24,6 +31,8 @@ export const oxfmtConfig = {
   singleQuote: true,
   printWidth: 80,
   trailingComma: 'none',
+  // Oxfmt pads each table cell to the widest one: a long link stretches every line, and one edited cell rewrites the whole table
+  ignorePatterns: ['**/*.{md,mdx}'],
   sortImports: {
     newlinesBetween: false,
     customGroups: [

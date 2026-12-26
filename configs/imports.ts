@@ -51,11 +51,18 @@ export default {
     'import/no-dynamic-require': 'error',
 
     // Disallow side-effect imports without assignment
+    // The reflect-metadata package only installs a polyfill, so its import has no name to assign
     // https://oxc.rs/docs/guide/usage/linter/rules/import/no-unassigned-import.md
     'import/no-unassigned-import': [
       'error',
       {
-        allow: ['server-only', 'client-only', '**/*.css', '**/*.scss']
+        allow: [
+          'server-only',
+          'client-only',
+          'reflect-metadata',
+          '**/*.css',
+          '**/*.scss'
+        ]
       }
     ],
 

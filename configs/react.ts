@@ -450,6 +450,10 @@ export default {
     // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-context-provider
     'viclafouch/no-context-provider': 'error',
 
+    // Style a link as a button instead of rendering it through a button: a screen reader would announce a button
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-link-as-button
+    'viclafouch/no-link-as-button': 'error',
+
     // Pass `ref` as a prop, never through `forwardRef` from react
     // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-forward-ref
     'viclafouch/no-forward-ref': 'error',

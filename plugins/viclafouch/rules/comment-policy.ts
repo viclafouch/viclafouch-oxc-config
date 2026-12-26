@@ -1,4 +1,4 @@
-import { defineRule, type Comment } from '@oxlint/plugins'
+import { defineRule, type Comment, type Context } from '@oxlint/plugins'
 
 const DISABLE_DIRECTIVE = /^\s*oxlint-disable(?<scope>-next-line|-line)?\b/u
 const TYPESCRIPT_DIRECTIVE = /^\s*@ts-/u
@@ -20,6 +20,15 @@ const getDisabledRules = (value: string) => {
   return rules.trim()
 }
 
+const matchIsCommentAllowed = ([options]: Context['options']) => {
+  return (
+    typeof options === 'object' &&
+    options !== null &&
+    'allowComments' in options &&
+    options.allowComments === true
+  )
+}
+
 export const commentPolicy = defineRule({
   meta: {
     type: 'suggestion',
@@ -28,10 +37,17 @@ export const commentPolicy = defineRule({
       fileLevelDisable:
         'Disable a rule on one line with `oxlint-disable-next-line`, never for the whole file (only `no-console` may be).'
     },
-    schema: []
+    schema: [
+      {
+        type: 'object',
+        properties: { allowComments: { type: 'boolean' } },
+        additionalProperties: false
+      }
+    ],
+    defaultOptions: [{ allowComments: false }]
   },
   createOnce(context) {
-    const checkComment = (comment: Comment) => {
+    const checkComment = (comment: Comment, isCommentAllowed: boolean) => {
       if (matchIsToolDirective(comment)) {
         return
       }
@@ -39,7 +55,9 @@ export const commentPolicy = defineRule({
       const directive = DISABLE_DIRECTIVE.exec(comment.value)
 
       if (directive === null) {
-        context.report({ node: comment, messageId: 'comment' })
+        if (!isCommentAllowed) {
+          context.report({ node: comment, messageId: 'comment' })
+        }
 
         return
       }
@@ -54,8 +72,10 @@ export const commentPolicy = defineRule({
 
     return {
       Program() {
+        const isCommentAllowed = matchIsCommentAllowed(context.options)
+
         for (const comment of context.sourceCode.getAllComments()) {
-          checkComment(comment)
+          checkComment(comment, isCommentAllowed)
         }
       }
     }

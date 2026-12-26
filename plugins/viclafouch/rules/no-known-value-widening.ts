@@ -1,39 +1,28 @@
+import { defineRule, type ESTree, type Variable } from '@oxlint/plugins'
+import { findEnclosingFunction, resolveVariable } from './helpers/ast'
+import { matchIsKnownEvidence, unwrapExpression } from './helpers/expression'
 import {
-  defineRule,
-  type ESTree,
-  type SourceCode,
-  type Variable
-} from '@oxlint/plugins'
-import { resolveVariable } from './helpers/ast'
+  findLocalFunction,
+  findPredicateSubjectIndex,
+  findVariableAnnotation,
+  getOwnerName,
+  getKeyName,
+  getParameterAnnotation,
+  getParameterName
+} from './helpers/function-signature'
 import { createTypeBindings } from './helpers/type-bindings'
+import type { TypeEnvironment } from './helpers/type-resolution'
 import {
   classifyWideningTarget,
   collectTopLevelInterfaces,
   matchIsInformativeType,
-  matchIsKnownEvidence,
-  unwrapExpression,
-  type TypeEnvironment,
   type WideningTarget
 } from './helpers/widening-target'
-
-type FunctionNode = ESTree.ArrowFunctionExpression | ESTree.Function
-
-const FUNCTION_TYPES = new Set([
-  'ArrowFunctionExpression',
-  'FunctionDeclaration',
-  'FunctionExpression',
-  'TSDeclareFunction',
-  'TSEmptyBodyFunctionExpression'
-])
 
 const ACCUMULATOR_TARGETS = new Set<WideningTarget>([
   'open dictionary',
   'generic container'
 ])
-
-function matchIsFunction(node: ESTree.Node): node is FunctionNode {
-  return FUNCTION_TYPES.has(node.type)
-}
 
 function findDeclarator(variable: Variable) {
   const [definition] = variable.defs
@@ -55,45 +44,6 @@ function findStableInitializer(variable: Variable) {
   return isStable ? declarator.init : null
 }
 
-function getParameterAnnotation(
-  parameter: ESTree.ParamPattern
-): ESTree.TSTypeAnnotation | null | undefined {
-  if (parameter.type === 'TSParameterProperty') {
-    return getParameterAnnotation(parameter.parameter)
-  }
-  if (parameter.type === 'RestElement') {
-    return (
-      parameter.typeAnnotation ?? getParameterAnnotation(parameter.argument)
-    )
-  }
-  if (parameter.type === 'AssignmentPattern') {
-    return parameter.typeAnnotation ?? getParameterAnnotation(parameter.left)
-  }
-  return parameter.typeAnnotation
-}
-
-function getParameterName(
-  parameter: ESTree.ParamPattern,
-  sourceCode: SourceCode
-): string {
-  if (parameter.type === 'TSParameterProperty') {
-    return getParameterName(parameter.parameter, sourceCode)
-  }
-  if (parameter.type === 'AssignmentPattern') {
-    return getParameterName(parameter.left, sourceCode)
-  }
-  if (parameter.type === 'RestElement') {
-    return getParameterName(parameter.argument, sourceCode)
-  }
-  if (parameter.type === 'Identifier') {
-    return parameter.name
-  }
-  const text = sourceCode.getText(parameter)
-  return parameter.typeAnnotation
-    ? text.slice(0, parameter.typeAnnotation.start - parameter.start).trimEnd()
-    : text
-}
-
 function matchIsUnknownType(type: ESTree.TSType): boolean {
   if (type.type === 'TSParenthesizedType') {
     return matchIsUnknownType(type.typeAnnotation)
@@ -102,109 +52,6 @@ function matchIsUnknownType(type: ESTree.TSType): boolean {
     return type.types.some(matchIsUnknownType)
   }
   return type.type === 'TSUnknownKeyword'
-}
-
-function findLocalFunction(sourceCode: SourceCode, callee: ESTree.Expression) {
-  const unwrapped = unwrapExpression(callee)
-  if (matchIsFunction(unwrapped)) {
-    return unwrapped
-  }
-  const variable =
-    unwrapped.type === 'Identifier'
-      ? resolveVariable(sourceCode, unwrapped)
-      : null
-  const [definition] = variable?.defs ?? []
-  if (!variable || variable.defs.length !== 1 || !definition) {
-    return null
-  }
-  if (definition.type === 'FunctionName' && matchIsFunction(definition.node)) {
-    return definition.node
-  }
-  const initializer =
-    definition.type === 'Variable' &&
-    definition.node.type === 'VariableDeclarator' &&
-    definition.node.init
-      ? unwrapExpression(definition.node.init)
-      : null
-  return initializer && matchIsFunction(initializer) ? initializer : null
-}
-
-function findVariableAnnotation(sourceCode: SourceCode, variable: Variable) {
-  const [definition] = variable.defs
-  if (variable.defs.length !== 1 || !definition) {
-    return null
-  }
-  if (
-    definition.type === 'Variable' &&
-    definition.node.type === 'VariableDeclarator' &&
-    definition.node.id.type === 'Identifier'
-  ) {
-    return definition.node.id.typeAnnotation ?? null
-  }
-  if (definition.type !== 'Parameter' || !matchIsFunction(definition.node)) {
-    return null
-  }
-  const parameter = definition.node.params.find((candidate) => {
-    return getParameterName(candidate, sourceCode) === variable.name
-  })
-  return parameter ? (getParameterAnnotation(parameter) ?? null) : null
-}
-
-function findPredicateSubjectIndex(
-  sourceCode: SourceCode,
-  owner: FunctionNode
-) {
-  const predicate = owner.returnType?.typeAnnotation
-  if (
-    predicate?.type !== 'TSTypePredicate' ||
-    predicate.parameterName.type !== 'Identifier'
-  ) {
-    return null
-  }
-  const subjectName = predicate.parameterName.name
-  const index = owner.params.findIndex((parameter) => {
-    return getParameterName(parameter, sourceCode) === subjectName
-  })
-  return index === -1 ? null : index
-}
-
-function findEnclosingFunction(node: ESTree.Node) {
-  let current: ESTree.Node | null = node.parent
-  while (current && current.type !== 'Program') {
-    if (
-      current.type === 'ArrowFunctionExpression' ||
-      current.type === 'FunctionDeclaration' ||
-      current.type === 'FunctionExpression'
-    ) {
-      return current
-    }
-    current = current.parent
-  }
-  return null
-}
-
-function getKeyName(sourceCode: SourceCode, key: ESTree.PropertyKey) {
-  if (key.type === 'Identifier' || key.type === 'PrivateIdentifier') {
-    return key.name
-  }
-  return key.type === 'Literal' ? String(key.value) : sourceCode.getText(key)
-}
-
-function getFunctionName(sourceCode: SourceCode, owner: FunctionNode | null) {
-  if (owner?.id) {
-    return owner.id.name
-  }
-  const parent = owner?.parent
-  if (
-    parent?.type === 'VariableDeclarator' &&
-    parent.id.type === 'Identifier'
-  ) {
-    return parent.id.name
-  }
-  if (parent?.type === 'MethodDefinition') {
-    return getKeyName(sourceCode, parent.key)
-  }
-  return 'anonymous function'
 }
 
 function matchIsEmptyObject(expression: ESTree.Expression) {
@@ -440,7 +287,7 @@ export const noKnownValueWidening = defineRule({
               node: argument,
               messageId: 'widening',
               data: {
-                subject: `the argument \`${getParameterName(parameter, context.sourceCode)}\` of \`${getFunctionName(context.sourceCode, owner)}\``,
+                subject: `the argument \`${getParameterName(parameter, context.sourceCode)}\` of \`${getOwnerName(context.sourceCode, owner)}\``,
                 target: 'unknown'
               }
             })
@@ -453,7 +300,7 @@ export const noKnownValueWidening = defineRule({
           checkAnnotatedFlow(
             node.argument,
             owner?.returnType,
-            `the return value of \`${getFunctionName(context.sourceCode, owner)}\``
+            `the return value of \`${getOwnerName(context.sourceCode, owner)}\``
           )
         }
       },
@@ -462,7 +309,7 @@ export const noKnownValueWidening = defineRule({
           checkAnnotatedFlow(
             node.body,
             node.returnType,
-            `the return value of \`${getFunctionName(context.sourceCode, node)}\``
+            `the return value of \`${getOwnerName(context.sourceCode, node)}\``
           )
         }
       },

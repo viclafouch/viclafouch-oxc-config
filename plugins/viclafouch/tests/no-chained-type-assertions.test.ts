@@ -1,10 +1,5 @@
 import { RuleTester } from 'oxlint/plugins-dev'
-import { describe, it } from 'vitest'
 import { noChainedTypeAssertions } from '../rules/no-chained-type-assertions'
-
-// oxlint-disable-next-line typescript/strict-void-return -- the oxlint RuleTester docs assign the vitest describe as is
-RuleTester.describe = describe
-RuleTester.it = it
 
 const ruleTester = new RuleTester({
   languageOptions: { parserOptions: { lang: 'ts' } }
