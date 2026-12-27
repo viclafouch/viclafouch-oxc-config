@@ -19,6 +19,10 @@ My own lint config, for any of my projects: no other user to protect. Every proj
 
 The presets load the `viclafouch` plugin from `dist/`, through the self-reference `@viclafouch/oxc-config/plugins/viclafouch`. Run `pnpm build` after a change in `plugins/`, before you run `oxlint`.
 
+## Release
+
+The title of a pull request picks the next version: `fix:`, `feat:` or `feat!:`. The merge of the release pull request sends that version to npm, where it waits until I run `pnpm stage approve`. Read its number before that merge: a `BREAKING CHANGE:` line in a description makes it a major.
+
 ## oxc versions
 
 `oxlint` and `oxfmt` stay pinned to one minor version (`~`) in `devDependencies` and `peerDependencies`, and `@oxlint/plugins` stays on the minor of `oxlint` in `dependencies`. Suggest `/oxc-update` when the work touches the oxlint or oxfmt version or a new rule.

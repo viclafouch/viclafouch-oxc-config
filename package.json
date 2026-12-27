@@ -52,9 +52,7 @@
     "format:check": "oxfmt --check",
     "fallow": "fallow --skip-analyses health && fallow health --css --complexity --format compact && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security",
     "test": "vitest run",
-    "prepublishOnly": "pnpm run check",
-    "bump": "pnpm version minor",
-    "release": "pnpm publish"
+    "prepublishOnly": "pnpm run check"
   },
   "dependencies": {
     "@oxlint/plugins": "~1.99.0",
