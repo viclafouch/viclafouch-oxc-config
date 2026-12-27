@@ -21,4 +21,4 @@ The presets load the `viclafouch` plugin from `dist/`, through the self-referenc
 
 ## oxc versions
 
-`oxlint` and `oxfmt` stay pinned to one minor version (`~`) in `devDependencies` and `peerDependencies`, and `@oxlint/plugins` stays on the minor of `oxlint` in `dependencies`. Suggest `/oxc-update` when the work touches the oxlint or oxfmt version or a new rule.
+Suggest `/oxc-update` when the work touches the oxlint or oxfmt version or a new rule.
