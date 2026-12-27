@@ -117,7 +117,7 @@ Order matters: bump versions first, install, then edit configs, then verify.
 
 ### 3. Documentation
 
-- Update `README.md`: a version bump updates the `oxlint` and `oxfmt` versions of **Requirements**, and a new config gets its row in a table of **Setup**, with its plugin
+- A new config gets its row in a table of `README.md`, with its plugin. What a config covers goes in the comment at the top of its file.
 
 ### 4. Verification (run in parallel)
 

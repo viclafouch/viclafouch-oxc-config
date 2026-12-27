@@ -39,8 +39,6 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    | A library, with a bundler  | `typescript`, `imports`                                               |
    | Node.js, with no bundler   | `typescript`, `imports`, `node`                                       |
 
-   `node` requires the full file name on each import, which Node.js needs to run TypeScript.
-
    Add the config of each tool that the project uses, before `imports`:
 
    | Tool                         | Config                              | Plugin to install               |
@@ -56,9 +54,7 @@ Oxlint and oxfmt configuration for my TypeScript projects.
 
    `tanstackStart` needs `@tanstack/eslint-plugin-router`, and `reactNative` needs `eslint-plugin-react-native`.
 
-   `react` refuses the libraries and most of the syntax that make the React Compiler skip a component, even in a project that does not run the compiler.
-
-   `vitest` lints the `*.test.ts` files and the `*.eval.ts` files of [vitest-evals](https://vitest-evals.sentry.dev), and `playwright` lints the `*.spec.ts` files and the `e2e/` folder.
+   The comment at the top of each file of [`configs/`](configs) says what it covers.
 
 6. Create `oxlint.config.ts`, here for Next.js:
 
@@ -88,7 +84,7 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    })
    ```
 
-   `createTerminalFilesOverride` takes the files that write to the terminal, and allows `console` there. A `scripts/` folder outside `src/` needs nothing.
+   `createTerminalFilesOverride` takes the files that write to the terminal, and allows `console` there.
 
    Say why above each rule, override and ignored path that you add: `viclafouch/require-config-reason` refuses one without its comment.
    Change `max-lines` or `viclafouch/comment-policy` in an override: the presets set them by file, which beats a top-level rule.
@@ -143,9 +139,4 @@ Oxlint and oxfmt configuration for my TypeScript projects.
 
 Run `pnpm typecheck` and `pnpm lint` to check the project.
 
-## Requirements
-
-- Node.js >= 26
-- `oxlint` 1.99 and `oxfmt` 0.84
-- `tsrs` 7.1 or later, the Rust port of TypeScript: Oxlint runs the type-aware rules through it
-- `oxlint-disable` comments: no other disable comment counts
+The versions it needs are the `engines` and the `peerDependencies` of [`package.json`](package.json). Only `oxlint-disable` comments count.

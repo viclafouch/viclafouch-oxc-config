@@ -14,6 +14,7 @@ const restrictedComponentTypes = {
 /**
  * React rules for JSX, components, and patterns.
  * Formatting rules (jsx-indent, jsx-spacing, etc.) are handled by oxfmt.
+ * Refuses the libraries and most of the syntax that make the React Compiler skip a component, even in a project that does not run the compiler.
  *
  * @example
  * ```ts

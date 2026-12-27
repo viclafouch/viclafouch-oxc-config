@@ -4,7 +4,7 @@ import { VICLAFOUCH_PLUGIN } from './js-plugins/index.ts'
 
 /**
  * Vitest testing rules (test quality, mocking patterns, assertion style).
- * Uses the native oxlint vitest plugin.
+ * Uses the native oxlint vitest plugin, on the files of `TEST_FILES`: the tests, and the evals of https://vitest-evals.sentry.dev.
  *
  * @example
  * ```ts

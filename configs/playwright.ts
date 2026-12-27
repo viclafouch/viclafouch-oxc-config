@@ -2,7 +2,7 @@ import type { OxlintConfig } from 'oxlint'
 import { E2E_FILES } from './globs/index.ts'
 
 /**
- * Playwright e2e testing rules.
+ * Playwright e2e testing rules, on the files of `E2E_FILES`.
  * Requires `eslint-plugin-playwright` as a peer dependency.
  *
  * @example
