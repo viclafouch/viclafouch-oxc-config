@@ -99,6 +99,18 @@ describe('vitest config', () => {
     ])
   })
 
+  it('fails an expect() outside a test in an eval suite', () => {
+    const diagnostics = lintFile(workDir, {
+      rule: NO_STANDALONE_EXPECT,
+      filename: 'refund.eval.ts',
+      code: "import { expect } from 'vitest'\nimport { describeEval } from 'vitest-evals'\n\ndescribeEval('refund agent', {}, () => {\n  expect(1 + 1).toBe(2)\n})\n"
+    })
+
+    expect(diagnostics).toStrictEqual([
+      expect.objectContaining({ code: NO_STANDALONE_EXPECT, severity: 'error' })
+    ])
+  })
+
   it('leaves the top-level call of a script alone', () => {
     const diagnostics = lintFile(workDir, {
       rule: REQUIRE_HOOK,

@@ -142,11 +142,24 @@ export default {
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/prefer-to-have-length.md
         'vitest/prefer-to-have-length': 'error',
 
-        // Prevent expect() outside test blocks. The it of an eval suite is a parameter of describeEval, which the rule does not see as a test
+        // Prevent expect() outside test blocks. The it of an eval suite is a parameter of describeEval, so each form is named here
+        // The it.only form stays out: no-focused-tests does not see it in an eval suite, and this rule then refuses it
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/no-standalone-expect.md
         'vitest/no-standalone-expect': [
           'error',
-          { additionalTestBlockFunctions: ['describeEval'] }
+          {
+            additionalTestBlockFunctions: [
+              'it',
+              'it.for',
+              'it.each',
+              'it.skip',
+              'it.skipIf',
+              'it.runIf',
+              'it.concurrent',
+              'it.concurrent.for',
+              'it.concurrent.each'
+            ]
+          }
         ],
 
         // Ensure describe callback is sync, has no params, and no return
