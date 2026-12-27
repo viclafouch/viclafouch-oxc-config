@@ -1614,6 +1614,10 @@ export default {
     // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-unknown-returns
     'viclafouch/no-unknown-returns': 'error',
 
+    // Look a computed key up with Object.hasOwn(): `in` also finds the keys of the prototype
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-dynamic-in
+    'viclafouch/no-dynamic-in': 'error',
+
     // Disallow an explicit broad or anonymous type over a value TypeScript already knows: infer it
     // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-known-value-widening
     'viclafouch/no-known-value-widening': 'error',
