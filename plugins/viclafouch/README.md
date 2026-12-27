@@ -19,6 +19,7 @@ The `viclafouch` plugin holds the frontend conventions that no native oxlint rul
 | `no-chained-type-assertions`         | `typescript`    | All files           |
 | `no-context-provider`                | `react`         | All files, with JSX |
 | `no-dom-test-environment`            | `vitest`        | Test files          |
+| `no-dynamic-in`                      | `typescript`    | All files           |
 | `no-forward-ref`                     | `react`         | All files           |
 | `no-hookless-use-function`           | `hooks`         | All files           |
 | `no-javascript`                      | `typescript`    | All files           |
@@ -217,6 +218,19 @@ A test file picks no environment and imports no DOM emulator. The `projects` of 
 import { JSDOM } from 'jsdom'
 // Passes
 import { render } from 'vitest-browser-react'
+```
+
+## no-dynamic-in
+
+A computed key is looked up with `Object.hasOwn()`. The `in` operator also finds the keys of the prototype, so `constructor` passes for a known key. A literal key keeps `in`, which narrows a union.
+
+```ts
+// Fails
+const isCategory = slug in CATEGORIES
+
+// Passes
+const isCategory = Object.hasOwn(CATEGORIES, slug)
+const isUser = 'id' in value
 ```
 
 ## no-forward-ref

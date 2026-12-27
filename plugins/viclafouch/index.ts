@@ -11,6 +11,7 @@ import { jsxBlankLine } from './rules/jsx-blank-line'
 import { noChainedTypeAssertions } from './rules/no-chained-type-assertions'
 import { noContextProvider } from './rules/no-context-provider'
 import { noDomTestEnvironment } from './rules/no-dom-test-environment'
+import { noDynamicIn } from './rules/no-dynamic-in'
 import { noForwardRef } from './rules/no-forward-ref'
 import { noHooklessUseFunction } from './rules/no-hookless-use-function'
 import { noJavascript } from './rules/no-javascript'
@@ -45,6 +46,7 @@ export default definePlugin({
     'no-chained-type-assertions': noChainedTypeAssertions,
     'no-context-provider': noContextProvider,
     'no-dom-test-environment': noDomTestEnvironment,
+    'no-dynamic-in': noDynamicIn,
     'no-forward-ref': noForwardRef,
     'no-hookless-use-function': noHooklessUseFunction,
     'no-javascript': noJavascript,
