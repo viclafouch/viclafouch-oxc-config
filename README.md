@@ -56,7 +56,9 @@ Oxlint and oxfmt configuration for my TypeScript projects.
 
    `tanstackStart` needs `@tanstack/eslint-plugin-router`, and `reactNative` needs `eslint-plugin-react-native`.
 
-   `vitest` lints the `*.test.ts` files, and `playwright` lints the `*.spec.ts` files and the `e2e/` folder.
+   `react` refuses the libraries and most of the syntax that make the React Compiler skip a component, even in a project that does not run the compiler.
+
+   `vitest` lints the `*.test.ts` files and the `*.eval.ts` files of [vitest-evals](https://vitest-evals.sentry.dev), and `playwright` lints the `*.spec.ts` files and the `e2e/` folder.
 
 6. Create `oxlint.config.ts`, here for Next.js:
 

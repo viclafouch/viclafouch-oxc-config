@@ -43,7 +43,7 @@ export const ENVIRONMENT_FILES = [
 ] as const satisfies readonly string[]
 
 export const TEST_FILES: OxlintOverride['files'] = [
-  '**/*.{test,test-d,fixture}.{ts,tsx,mts,cts}',
+  '**/*.{test,test-d,eval,fixture}.{ts,tsx,mts,cts}',
   '**/tests/**',
   '**/__tests__/**',
   '**/__mocks__/**'

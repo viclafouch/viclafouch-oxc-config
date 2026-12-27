@@ -142,9 +142,25 @@ export default {
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/prefer-to-have-length.md
         'vitest/prefer-to-have-length': 'error',
 
-        // Prevent expect() outside test blocks
+        // Prevent expect() outside test blocks. The it of an eval suite is a parameter of describeEval, so each form is named here
+        // The it.only form stays out: no-focused-tests does not see it in an eval suite, and this rule then refuses it
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/no-standalone-expect.md
-        'vitest/no-standalone-expect': 'error',
+        'vitest/no-standalone-expect': [
+          'error',
+          {
+            additionalTestBlockFunctions: [
+              'it',
+              'it.for',
+              'it.each',
+              'it.skip',
+              'it.skipIf',
+              'it.runIf',
+              'it.concurrent',
+              'it.concurrent.for',
+              'it.concurrent.each'
+            ]
+          }
+        ],
 
         // Ensure describe callback is sync, has no params, and no return
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/valid-describe-callback.md
@@ -154,11 +170,11 @@ export default {
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/require-to-throw-message.md
         'vitest/require-to-throw-message': 'error',
 
-        // Enforce setup/teardown code in hooks, not at scope level. A rule tester declares its own tests
+        // Enforce setup/teardown code in hooks, not at scope level. A rule tester and an eval suite declare their own tests
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/require-hook.md
         'vitest/require-hook': [
           'error',
-          { allowedFunctionCalls: ['ruleTester.run'] }
+          { allowedFunctionCalls: ['ruleTester.run', 'describeEval'] }
         ],
 
         // The vitest/require-hook rule moves the setup into a hook, so a let that beforeAll assigns has no initial value
