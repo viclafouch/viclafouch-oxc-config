@@ -26,6 +26,10 @@ export const APP_ROUTE_FILES = [
   '{,apps/*/}{,src/}app/**'
 ] as const satisfies readonly string[]
 
+export const DECLARATION_FILES = [
+  '**/*.d.ts'
+] as const satisfies readonly string[]
+
 export const LINT_PLUGIN_FILES = [
   '**/scripts/oxlint/plugin.ts'
 ] as const satisfies readonly string[]

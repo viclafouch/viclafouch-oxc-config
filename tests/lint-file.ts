@@ -4,9 +4,11 @@ import { dirname, join, resolve } from 'node:path'
 
 const ROOT = resolve(import.meta.dirname, '..')
 
-type Diagnostic = { code: string; severity: string; filename: string }
+export type Diagnostic = { code: string; severity: string; filename: string }
 
-type LintFileParams = { filename: string; code: string; rule?: string }
+type LintedFile = { filename: string; code: string }
+
+type LintFileParams = LintedFile & { rule?: string }
 
 type ProcessOutput = { stdout: string; stderr: string }
 
@@ -52,17 +54,22 @@ export function createLintWorkDir(name: string, configLines: string[]): string {
   return workDir
 }
 
-export function lintFile(
+export function lintFiles(
   workDir: string,
-  { rule, filename, code }: LintFileParams
+  files: readonly LintedFile[]
 ): Diagnostic[] {
-  const filePath = join(workDir, filename)
-  mkdirSync(dirname(filePath), { recursive: true })
-  writeFileSync(filePath, code)
+  for (const { filename, code } of files) {
+    const filePath = join(workDir, filename)
+    mkdirSync(dirname(filePath), { recursive: true })
+    writeFileSync(filePath, code)
+  }
+  const filenames = files.map(({ filename }) => {
+    return filename
+  })
   try {
     execFileSync(
       'oxlint',
-      ['-c', 'oxlint.config.ts', '--format=json', filename],
+      ['-c', 'oxlint.config.ts', '--format=json', ...filenames],
       { cwd: workDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }
     )
     return []
@@ -74,8 +81,15 @@ export function lintFile(
     if (!matchIsLintReport(report)) {
       throw error
     }
-    return report.diagnostics.filter((diagnostic) => {
-      return rule === undefined || diagnostic.code === rule
-    })
+    return report.diagnostics
   }
+}
+
+export function lintFile(
+  workDir: string,
+  { rule, filename, code }: LintFileParams
+): Diagnostic[] {
+  return lintFiles(workDir, [{ filename, code }]).filter((diagnostic) => {
+    return rule === undefined || diagnostic.code === rule
+  })
 }

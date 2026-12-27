@@ -247,9 +247,9 @@ export default {
         // https://github.com/playwright-community/eslint-plugin-playwright/blob/main/docs/rules/no-restricted-locators.md
         'playwright/no-restricted-locators': 'off',
 
-        // Disallow specific matchers & modifiers
+        // Disallow specific matchers & modifiers: no list to give it
         // https://github.com/playwright-community/eslint-plugin-playwright/blob/main/docs/rules/no-restricted-matchers.md
-        'playwright/no-restricted-matchers': 'error',
+        'playwright/no-restricted-matchers': 'off',
 
         // Disallow specific roles in getByRole()
         // https://github.com/playwright-community/eslint-plugin-playwright/blob/main/docs/rules/no-restricted-roles.md

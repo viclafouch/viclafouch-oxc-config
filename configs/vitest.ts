@@ -53,9 +53,9 @@ export default {
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/consistent-vitest-vi.md
         'vitest/consistent-vitest-vi': 'error',
 
-        // Prefer vi.importActual() inside vi.mock() over external imports
+        // Require vi.mock(import('./time')) over a path in a string, so the compiler types the mock
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/prefer-import-in-mock.md
-        'vitest/prefer-import-in-mock': ['error', { fixable: false }],
+        'vitest/prefer-import-in-mock': 'error',
 
         // Exact inverse of prefer-called-times: enabling both rejects every spelling, leaving no valid way to assert a single call
         // https://github.com/oxc-project/oxc/issues/19312
@@ -187,18 +187,7 @@ export default {
 
         // Enforce valid titles, and accept a function as the describe() title
         // https://oxc.rs/docs/guide/usage/linter/rules/vitest/valid-title.md
-        'vitest/valid-title': [
-          'error',
-          {
-            ignoreSpaces: false,
-            ignoreTypeOfTestName: false,
-            ignoreTypeOfDescribeName: false,
-            allowArguments: true,
-            disallowedWords: [],
-            mustNotMatch: {},
-            mustMatch: {}
-          }
-        ],
+        'vitest/valid-title': ['error', { allowArguments: true }],
 
         // Ensure expect calls in promise chains are properly awaited or returned
         // https://oxc.rs/docs/guide/usage/linter/rules/jest/valid-expect-in-promise.md

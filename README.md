@@ -4,15 +4,31 @@ Oxlint and oxfmt configuration for my TypeScript projects.
 
 ## Setup
 
-1. Install the packages:
+1. Add `node_modules/` and the build folder to `.gitignore`: Oxlint and oxfmt read it to know what to skip.
 
-   ```bash
-   pnpm add -D @viclafouch/oxc-config oxlint oxfmt tsrs
+   ```
+   node_modules/
+   dist/
    ```
 
-2. Set `"type": "module"` in `package.json`.
+2. Install the packages:
 
-3. Pick the configs of your stack:
+   ```bash
+   pnpm add -D @viclafouch/oxc-config @viclafouch/tsconfig oxlint oxfmt tsrs
+   ```
+
+3. Create `tsconfig.json` from the [config of your stack](https://github.com/viclafouch/tsconfig#readme), here for Next.js. It sets `noEmit`: without it, `tsrs` writes a `.js` file beside each source.
+
+   ```json
+   {
+     "extends": "@viclafouch/tsconfig/next.json",
+     "include": ["**/*.ts", "**/*.tsx"]
+   }
+   ```
+
+4. Set `"type": "module"` in `package.json`.
+
+5. Pick the configs of your stack:
 
    | Stack                      | Configs                                                               |
    | -------------------------- | --------------------------------------------------------------------- |
@@ -20,7 +36,10 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    | React Router or Vite React | `typescript`, `react`, `hooks`, `jsxA11y`, `imports`                  |
    | TanStack Start             | `typescript`, `react`, `hooks`, `jsxA11y`, `tanstackStart`, `imports` |
    | React Native               | `typescript`, `react`, `hooks`, `reactNative`, `imports`              |
-   | Node.js or a library       | `typescript`, `imports`                                               |
+   | A library, with a bundler  | `typescript`, `imports`                                               |
+   | Node.js, with no bundler   | `typescript`, `imports`, `node`                                       |
+
+   `node` requires the full file name on each import, which Node.js needs to run TypeScript.
 
    Add the config of each tool that the project uses, before `imports`:
 
@@ -39,7 +58,7 @@ Oxlint and oxfmt configuration for my TypeScript projects.
 
    `vitest` lints the `*.test.ts` files, and `playwright` lints the `*.spec.ts` files and the `e2e/` folder.
 
-4. Create `oxlint.config.ts`, here for Next.js:
+6. Create `oxlint.config.ts`, here for Next.js:
 
    ```typescript
    import { defineConfig } from 'oxlint'
@@ -67,6 +86,8 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    })
    ```
 
+   `createTerminalFilesOverride` takes the files that write to the terminal, and allows `console` there. A `scripts/` folder outside `src/` needs nothing.
+
    Say why above each rule, override and ignored path that you add: `viclafouch/require-config-reason` refuses one without its comment.
    Change `max-lines` or `viclafouch/comment-policy` in an override: the presets set them by file, which beats a top-level rule.
 
@@ -82,7 +103,7 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    })
    ```
 
-5. Create `oxfmt.config.ts`:
+7. Create `oxfmt.config.ts`:
 
    ```typescript
    import { defineConfig } from 'oxfmt'
@@ -98,18 +119,18 @@ Oxlint and oxfmt configuration for my TypeScript projects.
      ...oxfmtConfig,
      ignorePatterns: [
        ...oxfmtConfig.ignorePatterns,
-       // Written by TanStack Router
-       'src/routeTree.gen.ts'
+       // Written by Prisma
+       'src/generated/**'
      ]
    })
    ```
 
-6. Add the scripts to `package.json`:
+8. Add the scripts to `package.json`:
 
    ```json
    {
      "scripts": {
-       "typecheck": "tsrs --noEmit",
+       "typecheck": "tsrs",
        "lint": "oxlint",
        "lint:fix": "oxlint --fix && oxfmt",
        "format": "oxfmt",
