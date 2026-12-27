@@ -273,6 +273,10 @@ export const BAD_EXAMPLES = {
       code: "import { expect, it } from 'vitest'\n\nit.for([1])('adds %s', (step) => {\n  expect(step).toBe(1)\n})\n",
       filename: 'src/each.test.ts'
     },
+    'vitest/no-standalone-expect': {
+      code: "import { describe, expect } from 'vitest'\n\ndescribe('sum', () => {\n  expect(1 + 1).toBe(2)\n})\n",
+      filename: 'src/standalone.test.ts'
+    },
     'vitest/require-hook': {
       code: "import { it } from 'vitest'\n\nstart()\n\nit('adds', () => {})\n",
       filename: 'src/hook.test.ts'
