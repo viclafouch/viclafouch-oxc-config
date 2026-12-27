@@ -21,7 +21,7 @@ The presets load the `viclafouch` plugin from `dist/`, through the self-referenc
 
 ## Release
 
-The title of a pull request picks the next version: `fix:`, `feat:` or `feat!:`. The merge of the release pull request sends that version to npm, where it waits until I run `pnpm stage approve`. Read its number before that merge: a `BREAKING CHANGE:` line in a description makes it a major.
+The title of a pull request picks the next version: `fix:`, `feat:` or `feat!:`. The merge of the release pull request sends that version to npm, where it waits until I run `pnpm stage approve`. GitHub holds the checks of that pull request until I approve them. Read its number before the merge: a `BREAKING CHANGE:` line in a description makes it a major.
 
 ## oxc versions
 
