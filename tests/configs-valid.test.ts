@@ -1,31 +1,16 @@
 import { execFile } from 'node:child_process'
-import { readdirSync } from 'node:fs'
 import { unlink, writeFile } from 'node:fs/promises'
-import { resolve, basename } from 'node:path'
+import { resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { describe, it, expect } from 'vitest'
+import { allConfigFiles, toCamelCase } from './config-files'
 import { matchIsProcessOutput } from './lint-file'
 
 // oxlint-disable-next-line typescript/strict-void-return -- promisify reads the custom promisified execFile, as the Node docs show
 const execFileAsync = promisify(execFile)
 
 const ROOT = resolve(import.meta.dirname, '..')
-const CONFIGS_DIR = resolve(ROOT, 'configs')
 const DUMMY_FILE = resolve(ROOT, 'index.ts')
-
-const allConfigFiles = readdirSync(CONFIGS_DIR)
-  .filter((file) => {
-    return file.endsWith('.ts')
-  })
-  .map((file) => {
-    return basename(file, '.ts')
-  })
-
-function toCamelCase(kebab: string): string {
-  return kebab.replaceAll(/-([a-z])/gu, (_, char: string) => {
-    return char.toUpperCase()
-  })
-}
 
 function tmpConfigPath(name: string): string {
   return resolve(ROOT, `.oxlint.test-${name}.ts`)

@@ -9,6 +9,7 @@ My own lint config, for any of my projects: no other user to protect. Every proj
 - Every rule of each loaded plugin is declared, at `'error'` or `'off'`: a rule never runs through `categories` alone, and `tests/declared-rules.test.ts` names a missing one of a native plugin. A JS plugin has no such list: compare its docs. `react-doctor` is the exception: it holds too many rules to list, and one that no preset names stays off.
 - A taken rule is `'error'` alone. Write an option only when its value differs from the default.
 - Each rule keeps a one-line comment and its doc URL, in its `.md` variant when the site serves one.
+- What a config covers lives in the comment at the top of its file: the README tells how to set a project up, and changes with the setup alone.
 - A rejected rule is `'off'`, with its one-line comment and its doc URL, so the next interview skips it.
 - Add a rule through an interview, one rule at a time: the rule, the code it catches with its fix, your recommendation, then the user's call.
 - A new convention looks for its rule in this order: a native oxlint rule, a rule of a JS plugin that a preset loads, a rule of a new JS plugin, then a [`viclafouch` rule](plugins/viclafouch/README.md#add-a-rule).
