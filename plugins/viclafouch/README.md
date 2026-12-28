@@ -14,6 +14,7 @@ The `viclafouch` plugin holds the frontend conventions that no native oxlint rul
 | `component-props-name`               | `react`         | `.tsx`              |
 | `destructure-in-signature`           | `typescript`    | All files           |
 | `env-file`                           | `tanstackStart` | All files           |
+| `fetch-signal`                       | `tanstackStart` | Server files        |
 | `functional-update`                  | `hooks`         | All files           |
 | `jsx-blank-line`                     | `react`         | All files, with JSX |
 | `no-chained-type-assertions`         | `typescript`    | All files           |
@@ -145,6 +146,21 @@ const endpoint = import.meta.env.VITE_API_URL
 import { env } from '#/env'
 
 const endpoint = env.VITE_API_URL
+```
+
+## fetch-signal
+
+A `fetch` of the server takes a `signal`, such as `AbortSignal.timeout()`. Without one, a service that never answers holds the request for minutes. The signal goes in the call to `fetch`, even for a `Request` that has its own. The rule accepts options that it cannot read, such as a spread or a variable.
+
+```ts
+// Fails
+const response = await fetch(url, { headers })
+
+// Passes
+const response = await fetch(url, {
+  headers,
+  signal: AbortSignal.timeout(TIMEOUT_MS)
+})
 ```
 
 ## functional-update

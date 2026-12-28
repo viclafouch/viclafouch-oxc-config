@@ -87,7 +87,7 @@ Oxlint and oxfmt configuration for my TypeScript projects.
    `createTerminalFilesOverride` takes the files that write to the terminal, and allows `console` there.
 
    Say why above each rule, override and ignored path that you add: `viclafouch/require-config-reason` refuses one without its comment.
-   Change `max-lines` or `viclafouch/comment-policy` in an override: the presets set them by file, which beats a top-level rule.
+   Change `max-lines`, `viclafouch/comment-policy` or `viclafouch/fetch-signal` in an override: the presets set them by file, which beats a top-level rule.
 
    ```typescript
    export default defineConfig({

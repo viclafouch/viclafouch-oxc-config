@@ -6,6 +6,7 @@ import { createLintWorkDir, lintFile } from './lint-file'
 const FILENAME_CASE = 'unicorn(filename-case)'
 const ONLY_EXPORT_COMPONENTS = 'react(only-export-components)'
 const NO_DEFAULT_EXPORT = 'import(no-default-export)'
+const FETCH_SIGNAL = 'viclafouch(fetch-signal)'
 const DYNAMIC_MESSAGE = 'paraglide(no-dynamic-message-access)'
 
 const ROUTE_WITH_COMPONENT = [
@@ -38,6 +39,36 @@ describe('tanstackStart config', () => {
 
   afterAll(() => {
     rmSync(workDir, { recursive: true, force: true })
+  })
+
+  describe('a fetch without a limit', () => {
+    const CODE = "export const ping = () => fetch('https://example.com')\n"
+
+    it.each([
+      'src/server/platforms/bunny.server.ts',
+      'src/server/meme/meme.functions.ts',
+      'src/server/auth/session.middleware.ts',
+      'src/server.ts',
+      'src/routes/api/health.ts',
+      'src/routes/sitemap[.]xml.ts',
+      'src/routes/faq/-server/faq.functions.ts',
+      'src/routes/faq/-server/faq.ts'
+    ])('fails in %s', (filename) => {
+      expect(lintAppFile(FETCH_SIGNAL, filename, CODE)).toStrictEqual([
+        expect.objectContaining({ code: FETCH_SIGNAL, severity: 'error' })
+      ])
+    })
+
+    it.each([
+      'src/lib/video.ts',
+      'src/routes/index.tsx',
+      'src/routes/api/-hooks/use-health.ts',
+      'src/routes/-download.ts',
+      'src/server/__tests__/bunny.server.ts',
+      'e2e/db.server.ts'
+    ])('passes in %s', (filename) => {
+      expect(lintAppFile(FETCH_SIGNAL, filename, CODE)).toStrictEqual([])
+    })
   })
 
   describe('file names', () => {
