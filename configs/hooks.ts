@@ -36,15 +36,15 @@ export default {
     'react/no-deriving-state-in-effects': 'error',
 
     // Disallow a `use` function that calls no hook: rename it to a plain function
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-hookless-use-function
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-hookless-use-function.ts
     'viclafouch/no-hookless-use-function': 'error',
 
     // Give useSyncExternalStore a subscribe that registers its listener, never a no-op
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-noop-subscribe
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-noop-subscribe.ts
     'viclafouch/no-noop-subscribe': 'error',
 
     // Derive the next state from the previous one: setCount((previous) => previous + 1), never setCount(count + 1)
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#functional-update
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/functional-update.ts
     'viclafouch/functional-update': 'error',
 
     // Superseded by react/hooks (React Compiler), off upstream too

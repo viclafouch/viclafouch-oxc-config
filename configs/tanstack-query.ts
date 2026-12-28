@@ -52,7 +52,7 @@ export default {
     '@tanstack/query/prefer-query-options': 'error',
 
     // Keep a query result whole and name it *Query, and name a mutation *Mutation
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#query-naming
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/query-naming.ts
     'viclafouch/query-naming': 'error',
 
     // Disallow mutateAsync: call mutate, and the mutation reports its errors through its callbacks
