@@ -1,4 +1,5 @@
 import type { OxlintConfig } from 'oxlint'
+import { E2E_FILES, SERVER_FILES, TEST_FILES } from './globs/index.ts'
 import { REACT_DOCTOR_PLUGIN, VICLAFOUCH_PLUGIN } from './js-plugins/index.ts'
 
 /**
@@ -159,6 +160,29 @@ export default {
       files: ['**/src/env.server.ts'],
       rules: {
         'node/no-process-env': 'off'
+      }
+    },
+    {
+      // Limit each fetch of the server: a service that never answers holds the request of a person
+      // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#fetch-signal
+      files: [...SERVER_FILES],
+      excludeFiles: [...TEST_FILES, ...E2E_FILES],
+      rules: {
+        'viclafouch/fetch-signal': 'error'
+      }
+    },
+    {
+      // A `.tsx` route stays out, even with a server handler: its component fetches from the browser. The router skips a file or a folder that starts with `-`
+      // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#fetch-signal
+      files: ['**/src/routes/**/*.ts'],
+      excludeFiles: [
+        ...TEST_FILES,
+        ...E2E_FILES,
+        '**/src/routes/**/-*',
+        '**/src/routes/**/-*/**'
+      ],
+      rules: {
+        'viclafouch/fetch-signal': 'error'
       }
     },
     {

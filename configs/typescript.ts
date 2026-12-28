@@ -10,6 +10,7 @@ import {
   TOOL_CONFIG_FILES
 } from './globs/index.ts'
 import { VICLAFOUCH_PLUGIN } from './js-plugins/index.ts'
+import { RESTRICTED_PROPERTIES } from './restricted-properties/index.ts'
 
 /**
  * Required base config. TypeScript, core, unicorn, oxc, node and promise rules.
@@ -182,7 +183,7 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-iterator.md
     'no-iterator': 'error',
 
-    // Disallow use of __proto__ (deprecated, use Object.getPrototypeOf/setPrototypeOf)
+    // Disallow use of __proto__ (deprecated, use a class or Object.getPrototypeOf)
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-proto.md
     'no-proto': 'error',
 
@@ -1148,9 +1149,9 @@ export default {
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/require-unicode-regexp.md
     'require-unicode-regexp': 'error',
 
-    // Disallow specific properties on specific objects: configure downstream
+    // Disallow Object.create() and Object.setPrototypeOf(): braces and classes replace them since ES2015
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-restricted-properties.md
-    'no-restricted-properties': 'off',
+    'no-restricted-properties': ['error', ...RESTRICTED_PROPERTIES],
 
     // Enforce logical assignment operator shorthand (||=, &&=, ??=)
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/logical-assignment-operators.md

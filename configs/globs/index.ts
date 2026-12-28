@@ -42,6 +42,14 @@ export const ENVIRONMENT_FILES = [
   '**/src/env.ts'
 ] as const satisfies readonly string[]
 
+// What the server of TanStack Start runs, next to its routes
+export const SERVER_FILES = [
+  '**/*.{server,functions}.{ts,tsx}',
+  '**/src/server/**',
+  '**/src/routes/**/-server/**',
+  '**/src/{server,start}.ts'
+] as const satisfies readonly string[]
+
 export const TEST_FILES: OxlintOverride['files'] = [
   '**/*.{test,test-d,eval,fixture}.{ts,tsx,mts,cts}',
   '**/tests/**',

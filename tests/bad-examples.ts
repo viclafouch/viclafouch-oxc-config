@@ -153,6 +153,9 @@ export const BAD_EXAMPLES = {
     }
   },
   typescript: {
+    'no-restricted-properties': {
+      code: 'export const repair = (error: Error) => {\n  Object.setPrototypeOf(error, null)\n}\n'
+    },
     'array-callback-return': {
       code: 'export const read = (names: string[]) => names.map((name) => {\n  name.trim()\n})\n'
     },

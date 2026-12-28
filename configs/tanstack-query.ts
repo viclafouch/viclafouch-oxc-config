@@ -1,5 +1,6 @@
 import type { OxlintConfig } from 'oxlint'
 import { REACT_DOCTOR_PLUGIN, VICLAFOUCH_PLUGIN } from './js-plugins/index.ts'
+import { RESTRICTED_PROPERTIES } from './restricted-properties/index.ts'
 
 /**
  * TanStack Query rules.
@@ -58,6 +59,7 @@ export default {
     // https://tkdodo.eu/blog/mastering-mutations-in-react-query#mutate-or-mutateasync
     'no-restricted-properties': [
       'error',
+      ...RESTRICTED_PROPERTIES,
       {
         property: 'mutateAsync',
         message:

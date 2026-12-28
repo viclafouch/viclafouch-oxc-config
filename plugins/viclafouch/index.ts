@@ -6,6 +6,7 @@ import { commentPolicy } from './rules/comment-policy'
 import { componentPropsName } from './rules/component-props-name'
 import { destructureInSignature } from './rules/destructure-in-signature'
 import { envFile } from './rules/env-file'
+import { fetchSignal } from './rules/fetch-signal'
 import { functionalUpdate } from './rules/functional-update'
 import { jsxBlankLine } from './rules/jsx-blank-line'
 import { noChainedTypeAssertions } from './rules/no-chained-type-assertions'
@@ -41,6 +42,7 @@ export default definePlugin({
     'component-props-name': componentPropsName,
     'destructure-in-signature': destructureInSignature,
     'env-file': envFile,
+    'fetch-signal': fetchSignal,
     'functional-update': functionalUpdate,
     'jsx-blank-line': jsxBlankLine,
     'no-chained-type-assertions': noChainedTypeAssertions,
