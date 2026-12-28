@@ -30,19 +30,19 @@ export default {
     '@tanstack/router/create-route-property-order': 'error',
 
     // Declare createServerFn in a *.functions.ts file, which the client imports safely
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#server-function-file
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/server-function-file.ts
     'viclafouch/server-function-file': 'error',
 
     // Create a TanStack store inside the React tree: a module store holds one state for every request of the server
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-module-store
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-module-store.ts
     'viclafouch/no-module-store': 'error',
 
     // Put each file of src/ in one of the shared folders, or in a `-` folder of the same name under its route
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#app-folders
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/app-folders.ts
     'viclafouch/app-folders': 'error',
 
     // Read import.meta.env in src/env.ts only, where one schema checks every variable of the client
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#env-file
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/env-file.ts
     'viclafouch/env-file': 'error',
 
     // Throw the redirect() and notFound() of TanStack Router, which the router catches
@@ -164,7 +164,7 @@ export default {
     },
     {
       // Limit each fetch of the server: a service that never answers holds the request of a person
-      // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#fetch-signal
+      // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/fetch-signal.ts
       files: [...SERVER_FILES],
       excludeFiles: [...TEST_FILES, ...E2E_FILES],
       rules: {
@@ -173,7 +173,7 @@ export default {
     },
     {
       // A `.tsx` route stays out, even with a server handler: its component fetches from the browser. The router skips a file or a folder that starts with `-`
-      // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#fetch-signal
+      // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/fetch-signal.ts
       files: ['**/src/routes/**/*.ts'],
       excludeFiles: [
         ...TEST_FILES,

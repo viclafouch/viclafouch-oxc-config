@@ -437,23 +437,23 @@ export default {
     ],
 
     // Render a conditional child with `cond ? <X /> : null`, never `&&`: a falsy `0` renders
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-leaked-render
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-leaked-render.ts
     'viclafouch/no-leaked-render': 'error',
 
     // Render a context as `<ThemeContext value={x}>`, never `<ThemeContext.Provider>`
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-context-provider
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-context-provider.ts
     'viclafouch/no-context-provider': 'error',
 
     // Style a link as a button instead of rendering it through a button: a screen reader would announce a button
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-link-as-button
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-link-as-button.ts
     'viclafouch/no-link-as-button': 'error',
 
     // Pass `ref` as a prop, never through `forwardRef` from react
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-forward-ref
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-forward-ref.ts
     'viclafouch/no-forward-ref': 'error',
 
     // Keep sibling JSX elements on consecutive lines, with no blank line between them
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#jsx-blank-line
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/jsx-blank-line.ts
     'viclafouch/jsx-blank-line': 'error',
 
     // React Doctor: the Effects that the React Compiler rules do not see
@@ -509,7 +509,7 @@ export default {
       files: ['**/*.tsx'],
       rules: {
         // Name the props type of a component after it: `ButtonProps` for `Button`
-        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#component-props-name
+        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/component-props-name.ts
         'viclafouch/component-props-name': 'error'
       }
     }

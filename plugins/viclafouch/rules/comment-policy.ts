@@ -3,6 +3,7 @@ import { defineRule, type Comment, type Context } from '@oxlint/plugins'
 const DISABLE_DIRECTIVE = /^\s*oxlint-disable(?<scope>-next-line|-line)?\b/u
 const TYPESCRIPT_DIRECTIVE = /^\s*@ts-/u
 const TRIPLE_SLASH_REFERENCE = '/ <reference'
+const WORKAROUND = /^[\s*]*WORKAROUND\(https:\/\/[^\s)]+\):[\s*]+[^\s*]/u
 const FILE_LEVEL_DISABLE_ALLOWED_RULE = 'no-console'
 
 const matchIsToolDirective = (comment: Comment) => {
@@ -33,7 +34,8 @@ export const commentPolicy = defineRule({
   meta: {
     type: 'suggestion',
     messages: {
-      comment: 'Ship zero comments: name the intent in the code.',
+      comment:
+        'Ship zero comments: name the intent in the code. Only the workaround of a bug you do not own takes one, with its report: `WORKAROUND(https://…): why, and when to delete it`, in one `/* */` block when it is long.',
       fileLevelDisable:
         'Disable a rule on one line with `oxlint-disable-next-line`, never for the whole file (only `no-console` may be).'
     },
@@ -55,7 +57,7 @@ export const commentPolicy = defineRule({
       const directive = DISABLE_DIRECTIVE.exec(comment.value)
 
       if (directive === null) {
-        if (!isCommentAllowed) {
+        if (!isCommentAllowed && !WORKAROUND.test(comment.value)) {
           context.report({ node: comment, messageId: 'comment' })
         }
 

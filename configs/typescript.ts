@@ -1608,51 +1608,51 @@ export default {
     ],
 
     // Disallow a chain of type assertions such as `as unknown as User`
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-chained-type-assertions
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-chained-type-assertions.ts
     'viclafouch/no-chained-type-assertions': 'error',
 
     // Disallow `unknown` and `Promise<unknown>` as a return type
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-unknown-returns
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-unknown-returns.ts
     'viclafouch/no-unknown-returns': 'error',
 
     // Look a computed key up with Object.hasOwn(): `in` also finds the keys of the prototype
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-dynamic-in
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-dynamic-in.ts
     'viclafouch/no-dynamic-in': 'error',
 
     // Disallow an explicit broad or anonymous type over a value TypeScript already knows: infer it
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-known-value-widening
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-known-value-widening.ts
     'viclafouch/no-known-value-widening': 'error',
 
     // Require the reason of each disable directive: `// oxlint-disable-next-line <rule> -- <reason>`
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#require-suppression-reason
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/require-suppression-reason.ts
     'viclafouch/require-suppression-reason': 'error',
 
     // Write each file in TypeScript: no compiler reads a JavaScript file
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-javascript
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-javascript.ts
     'viclafouch/no-javascript': 'error',
 
-    // Ship zero comments, and disable a rule on one line, never on a whole file: the naming carries the intent
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#comment-policy
+    // Ship zero comments but the workaround of an outside bug, and disable a rule on one line, never on a whole file: the naming carries the intent
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/comment-policy.ts
     'viclafouch/comment-policy': 'error',
 
     // Name a boolean is*, has*, should* or can*
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#boolean-name
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/boolean-name.ts
     'viclafouch/boolean-name': 'error',
 
     // Name a type guard matchIs*, matchAs* or matchHas*
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#boolean-function-name
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/boolean-function-name.ts
     'viclafouch/boolean-function-name': 'error',
 
     // Put the optional properties of a *Params or *Props type after the required ones
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#optional-last
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/optional-last.ts
     'viclafouch/optional-last': 'error',
 
     // Name the params object type of a function *Params, instead of an inline type
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#params-type-name
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/params-type-name.ts
     'viclafouch/params-type-name': 'error',
 
     // Destructure the params in the function signature, not in its body
-    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#destructure-in-signature
+    // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/destructure-in-signature.ts
     'viclafouch/destructure-in-signature': 'error',
 
     // Enforce type argument on constructor call, not annotation
@@ -2212,7 +2212,7 @@ export default {
       files: [...OXC_CONFIG_FILES],
       rules: {
         // Say why above each rule, override and ignored path that a project adds to the presets
-        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#require-config-reason
+        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/require-config-reason.ts
         'viclafouch/require-config-reason': 'error'
       }
     },

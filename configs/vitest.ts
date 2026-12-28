@@ -374,19 +374,19 @@ export default {
         'promise/prefer-await-to-then': 'off',
 
         // Disallow a per-test timeout or retry, and a skip without its ticket
-        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-test-timeout-or-unreasoned-skip
+        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-test-timeout-or-unreasoned-skip.ts
         'viclafouch/no-test-timeout-or-unreasoned-skip': 'error',
 
         // Disallow a real clock reading, such as Date.now(), new Date() or process.hrtime(), in a test that does not fake the clock
-        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-wall-clock-in-tests
+        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-wall-clock-in-tests.ts
         'viclafouch/no-wall-clock-in-tests': 'error',
 
         // Disallow a sleep on a real timer in a test that does not fake the timers
-        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-real-time-wait-in-tests
+        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-real-time-wait-in-tests.ts
         'viclafouch/no-real-time-wait-in-tests': 'error',
 
         // Disallow a per-file environment and a DOM emulator: a DOM test runs in Vitest browser mode
-        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/README.md#no-dom-test-environment
+        // https://github.com/viclafouch/viclafouch-oxc-config/blob/main/plugins/viclafouch/rules/no-dom-test-environment.ts
         'viclafouch/no-dom-test-environment': 'error'
       }
     }
